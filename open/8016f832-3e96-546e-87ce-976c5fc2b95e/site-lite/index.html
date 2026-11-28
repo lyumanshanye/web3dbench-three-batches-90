@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#160d09" />
+  <title>The Long Table</title>
+  <meta name="description" content="A dreamlike dining hall where every plate is an invitation." />
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <script type="module" crossorigin src="/web3dbench-three-batches-90/open/8016f832-3e96-546e-87ce-976c5fc2b95e/site-lite/assets/index-DxDVyB8b.js"></script>
+  <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/8016f832-3e96-546e-87ce-976c5fc2b95e/site-lite/assets/index-BJLv4ThF.css">
+</head>
+<body>
+  <div id="app"></div>
+  <header class="masthead">
+    <a class="brand" href="#" aria-label="The Long Table home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v24M4 14h20M7 7l14 14M21 7L7 21" stroke="currentColor" stroke-width="1"/><circle cx="14" cy="14" r="2.2" fill="currentColor"/></svg>
+      <span>THE LONG TABLE</span>
+    </a>
+    <div class="masthead-note">An invitation, kept burning</div>
+  </header>
+
+  <main class="intro" id="intro">
+    <div class="eyebrow"><span></span> A family supper that never ends <span></span></div>
+    <h1>Come, sit.<br><em>There is always room.</em></h1>
+    <p>Somewhere past the last chair, the table keeps going. Light a candle. Pass a plate. Stay a while.</p>
+    <button class="enter" id="enter">
+      <span class="enter-ring"><span></span></span>
+      <span>Enter the hall</span>
+    </button>
+    <div class="intro-foot">
+      <span class="dot"></span>
+      <span>Best with sound</span>
+      <span class="rule"></span>
+      <span>Move to look · Click to tend the table</span>
+    </div>
+  </main>
+
+  <div class="ui" id="ui" aria-hidden="true">
+    <div class="ui-top">
+      <div class="seal">
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M17 6v22M7 17h20M10 10l14 14M24 10L10 24" stroke="currentColor" stroke-width=".5"/><circle cx="17" cy="17" r="2" fill="currentColor"/></svg>
+        <span>THE LONG TABLE</span>
+      </div>
+      <div class="counter">
+        <span class="counter-label">Places set</span>
+        <span class="counter-value"><b id="set-count">00</b> <i>/</i> <span id="total-count">00</span></span>
+      </div>
+      <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound" aria-pressed="true">
+        <span class="sound-bars"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-text">Sound on</span>
+      </button>
+    </div>
+
+    <div class="hint" id="hint">
+      <span class="hint-line"></span>
+      <span>Choose a plate to light a candle or serve a dish</span>
+    </div>
+
+    <div class="ui-bottom">
+      <div class="legend">
+        <div><span class="legend-icon candle-icon"></span><span>Light a candle</span></div>
+        <div><span class="legend-icon dish-icon"></span><span>Serve a dish</span></div>
+      </div>
+      <div class="drift">
+        <span>Drift through the hall</span>
+        <div class="drift-lines"><i></i><i></i><i></i></div>
+      </div>
+      <div class="chapter"><span id="chapter-num">I</span><span id="chapter-name">The north end</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18M4.6 4.6l12.8 12.8M17.4 4.6L4.6 17.4" stroke="currentColor" stroke-width=".8"/></svg>
+    <div><strong id="toast-title">A candle catches</strong><span id="toast-sub">The room grows a little softer.</span></div>
+  </div>
+
+  <div class="plate-card" id="plate-card" aria-hidden="true">
+    <button class="card-close" id="card-close" aria-label="Close">×</button>
+    <div class="card-kicker" id="card-kicker">PLACE NO. 07</div>
+    <h2 id="card-title">Set the table</h2>
+    <p id="card-copy">A quiet place waits between the plates.</p>
+    <div class="card-actions" id="card-actions">
+      <button class="card-action" data-action="candle">
+        <span class="action-symbol">✦</span><span><b>Light a candle</b><small>Bring a little warmth</small></span>
+      </button>
+      <button class="card-action" data-action="dish">
+        <span class="action-symbol">◌</span><span><b>Serve a dish</b><small>Pass something good</small></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="cursor-label" id="cursor-label"><span></span><span id="cursor-label-text">A place waits</span></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="fade" id="fade"></div>
+<div style="position:fixed;z-index:100000;bottom:8px;left:8px;background:#171717dd;color:#fff;font:12px system-ui;padding:8px 12px;border-radius:6px">轻量预览 · 已降低渲染负载并修复空引用，不用于评测评分 · <a style="color:#cce0ff" href="../site/index.html">原始版本</a></div></body>
+</html>
