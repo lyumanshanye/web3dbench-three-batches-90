@@ -1,0 +1,203 @@
+{
+  "group": "author",
+  "number": 28,
+  "id": "creation-4743b51a9d83",
+  "title": "Depth Reprojection Inspector",
+  "instruction": "Build a single-page Three.js app called “Depth Reprojection Inspector” from the provided clean starter. Use only local code and procedural geometry; make no network requests and do not use a webcam. The app must render a deterministic 6×4 depth frame as a 3D point cloud and let the user inspect individual points with the mouse. 1. Depth fixture and reprojection. Use the following row-major depth array (6 columns, 4 rows), with values in [0,1]: [0.20,0.20,0.20,0.20,0.20,0.20, 0.20,0.40,0.40,0.40,0.40,0.20, 0.20,0.40,0.60,0.60,0.40,0.20, 0.20,0.20,0.20,0.20,0.20,0.20]. For pixel (col,row), compute u=(col+0.5)/6-0.5, v=0.5-(row+0.5)/4, z=1+4*d, and world position (u*z, v*z, -z). Use XtoZ=YtoZ=1.0. Create exactly 24 points in a THREE.Points object with a BufferGeometry; point size 0.08 and color each point by depth from blue (d=0.2) to red (d=0.6). The point at col=2,row=1 must be at (-0.217, 0.325, -2.600) within 0.01. 2. Camera and orbit. Use a perspective camera with fov 50, near 0.1, far 100. Start at (0,0,5) looking at (0,0,-2.6). Provide orbit-style dragging that rotates the camera around that target; wheel zoom is optional. The target must remain (0,0,-2.6) after a drag. 3. Picking and readout. On a primary click, raycast from the camera through the pointer against the point cloud with a ray threshold of 0.15. If a point is hit, highlight it (e.g., larger size or white color) and show a text readout with its column, row, depth value to 3 decimals, and world position to 3 decimals. If no point is hit, clear the readout and remove the highlight. Clicking the point at col=2,row=2 must report depth 0.600 and position (-0.283, -0.425, -3.400) within 0.01. 4. Reset and resize. Add a “Reset view” button that restores the initial camera position and target and clears any selection. Handle window resize by updating camera aspect and renderer size. The app must run from a static local server with no console errors.",
+  "type": "creation",
+  "source": "huningxin/depthcam_three.js",
+  "source_commit": "64de4c9e42a9a83697ecfc85eca9633fc1412384",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "The point at col=2,row=1 must be at (-0.217, 0.325, -2.600) within 0.01.",
+      "action": "Load the app and inspect the point cloud geometry and vertex positions.",
+      "expected": "Exactly 24 points exist; the point for col=2,row=1 is at (-0.217, 0.325, -2.600) within 0.01.",
+      "observation": "geometry",
+      "tolerance": "±0.01 world units; exact count 24",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "Start at (0,0,5) looking at (0,0,-2.6).",
+      "action": "Read camera.position and the orbit target immediately after load.",
+      "expected": "Camera position is (0,0,5) and target is (0,0,-2.6) within 0.01.",
+      "observation": "camera",
+      "tolerance": "±0.01 world units",
+      "critical": false
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Clicking the point at col=2,row=2 must report depth 0.600 and position (-0.283, -0.425, -3.400) within 0.01.",
+      "action": "Project the point at col=2,row=2 to screen coordinates, click it, and read the readout.",
+      "expected": "Readout shows col=2, row=2, depth=0.600, and position (-0.283, -0.425, -3.400) within 0.01; the point is highlighted.",
+      "observation": "picking",
+      "tolerance": "±0.01 world units; text rounded to 3 decimals",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "If no point is hit, clear the readout and remove the highlight.",
+      "action": "Click an empty area of the canvas away from all projected points.",
+      "expected": "The readout is empty and no point remains highlighted.",
+      "observation": "ui_state",
+      "tolerance": "qualitative",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Provide orbit-style dragging that rotates the camera around that target",
+      "action": "Drag horizontally across the canvas and inspect camera position and target.",
+      "expected": "Camera position changes while the target remains (0,0,-2.6) within 0.01.",
+      "observation": "camera",
+      "tolerance": "±0.01 for target; qualitative for rotation",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "The app must run from a static local server with no console errors.",
+      "action": "Serve the page locally, load it, and check the console and network panel.",
+      "expected": "The point cloud renders; no console errors and no network requests beyond local files.",
+      "observation": "runtime",
+      "tolerance": "qualitative",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "Add a “Reset view” button that restores the initial camera position and target and clears any selection.",
+      "action": "Select a point, drag the camera, then click the Reset view button.",
+      "expected": "Camera returns to (0,0,5) and target (0,0,-2.6) within 0.01; readout clears and highlight is removed.",
+      "observation": "transforms",
+      "tolerance": "±0.01 world units",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-4743b51a9d83",
+    "task_type": "creation",
+    "source_name": "huningxin/depthcam_three.js",
+    "source_commit": "64de4c9e42a9a83697ecfc85eca9633fc1412384",
+    "status": "draft",
+    "reason": "The source provides a depth-to-point-cloud reprojection demo with camera interaction, supporting a deterministic creation task in the cameras_picking family.",
+    "source_evidence": [
+      {
+        "path": "index.html",
+        "quote": "const float XtoZ = 1.11146; // tan( 1.0144686 / 2.0 ) * 2.0;",
+        "supports": "Shows the source's fixed pinhole intrinsics used to reproject depth pixels into 3D."
+      },
+      {
+        "path": "index.html",
+        "quote": "depth = 0.299 * color.r + 0.587* color.g + 0.114 * color.b;",
+        "supports": "Shows the source derives normalized depth from the luma channel of the video texture."
+      },
+      {
+        "path": "index.html",
+        "quote": "camera.position.x += ( mouse.x - camera.position.x ) * 0.05;",
+        "supports": "Shows the source's camera follows the pointer with a 0.05 lerp rather than true orbit controls."
+      },
+      {
+        "path": "index.html",
+        "quote": "var width = 640, height = 480;",
+        "supports": "Shows the source hard-codes a 640×480 depth frame, motivating a deterministic fixture in the task."
+      }
+    ],
+    "task": {
+      "title": "Depth Reprojection Inspector",
+      "family": "cameras_picking",
+      "variation": "technical",
+      "requires_vision": false,
+      "candidate_instruction": "Build a single-page Three.js app called “Depth Reprojection Inspector” from the provided clean starter. Use only local code and procedural geometry; make no network requests and do not use a webcam. The app must render a deterministic 6×4 depth frame as a 3D point cloud and let the user inspect individual points with the mouse. 1. Depth fixture and reprojection. Use the following row-major depth array (6 columns, 4 rows), with values in [0,1]: [0.20,0.20,0.20,0.20,0.20,0.20, 0.20,0.40,0.40,0.40,0.40,0.20, 0.20,0.40,0.60,0.60,0.40,0.20, 0.20,0.20,0.20,0.20,0.20,0.20]. For pixel (col,row), compute u=(col+0.5)/6-0.5, v=0.5-(row+0.5)/4, z=1+4*d, and world position (u*z, v*z, -z). Use XtoZ=YtoZ=1.0. Create exactly 24 points in a THREE.Points object with a BufferGeometry; point size 0.08 and color each point by depth from blue (d=0.2) to red (d=0.6). The point at col=2,row=1 must be at (-0.217, 0.325, -2.600) within 0.01. 2. Camera and orbit. Use a perspective camera with fov 50, near 0.1, far 100. Start at (0,0,5) looking at (0,0,-2.6). Provide orbit-style dragging that rotates the camera around that target; wheel zoom is optional. The target must remain (0,0,-2.6) after a drag. 3. Picking and readout. On a primary click, raycast from the camera through the pointer against the point cloud with a ray threshold of 0.15. If a point is hit, highlight it (e.g., larger size or white color) and show a text readout with its column, row, depth value to 3 decimals, and world position to 3 decimals. If no point is hit, clear the readout and remove the highlight. Clicking the point at col=2,row=2 must report depth 0.600 and position (-0.283, -0.425, -3.400) within 0.01. 4. Reset and resize. Add a “Reset view” button that restores the initial camera position and target and clears any selection. Handle window resize by updating camera aspect and renderer size. The app must run from a static local server with no console errors.",
+      "source_rationale": "The source is a depth-camera point-cloud demo: it converts luma to depth and reprojects pixels with pinhole intrinsics. The task keeps that core 3D reprojection idea but replaces the unavailable webcam stream with a deterministic 6×4 fixture and adds camera orbit and point picking, matching the cameras_picking family.",
+      "baseline_observations": [
+        "The source demo reprojects a 640×480 depth frame in a vertex shader using fixed XtoZ/YtoZ intrinsics and luma-derived depth.",
+        "The source camera follows the mouse with a 0.05 lerp and looks at a fixed center at z=-1000.",
+        "The provided starter is a clean Three.js page with no depth fixture, point cloud, or picking logic."
+      ],
+      "candidate_inputs": [
+        "Clean Three.js starter with local three module and OrbitControls available.",
+        "The 6×4 depth fixture and reprojection formula are embedded in the brief.",
+        "No remote assets, webcam, or network access."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "The point at col=2,row=1 must be at (-0.217, 0.325, -2.600) within 0.01.",
+          "action": "Load the app and inspect the point cloud geometry and vertex positions.",
+          "expected": "Exactly 24 points exist; the point for col=2,row=1 is at (-0.217, 0.325, -2.600) within 0.01.",
+          "observation": "geometry",
+          "tolerance": "±0.01 world units; exact count 24",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "Start at (0,0,5) looking at (0,0,-2.6).",
+          "action": "Read camera.position and the orbit target immediately after load.",
+          "expected": "Camera position is (0,0,5) and target is (0,0,-2.6) within 0.01.",
+          "observation": "camera",
+          "tolerance": "±0.01 world units",
+          "critical": false
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "Clicking the point at col=2,row=2 must report depth 0.600 and position (-0.283, -0.425, -3.400) within 0.01.",
+          "action": "Project the point at col=2,row=2 to screen coordinates, click it, and read the readout.",
+          "expected": "Readout shows col=2, row=2, depth=0.600, and position (-0.283, -0.425, -3.400) within 0.01; the point is highlighted.",
+          "observation": "picking",
+          "tolerance": "±0.01 world units; text rounded to 3 decimals",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "If no point is hit, clear the readout and remove the highlight.",
+          "action": "Click an empty area of the canvas away from all projected points.",
+          "expected": "The readout is empty and no point remains highlighted.",
+          "observation": "ui_state",
+          "tolerance": "qualitative",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "Provide orbit-style dragging that rotates the camera around that target",
+          "action": "Drag horizontally across the canvas and inspect camera position and target.",
+          "expected": "Camera position changes while the target remains (0,0,-2.6) within 0.01.",
+          "observation": "camera",
+          "tolerance": "±0.01 for target; qualitative for rotation",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "The app must run from a static local server with no console errors.",
+          "action": "Serve the page locally, load it, and check the console and network panel.",
+          "expected": "The point cloud renders; no console errors and no network requests beyond local files.",
+          "observation": "runtime",
+          "tolerance": "qualitative",
+          "critical": false
+        },
+        {
+          "id": "T07",
+          "requirement_quote": "Add a “Reset view” button that restores the initial camera position and target and clears any selection.",
+          "action": "Select a point, drag the camera, then click the Reset view button.",
+          "expected": "Camera returns to (0,0,5) and target (0,0,-2.6) within 0.01; readout clears and highlight is removed.",
+          "observation": "transforms",
+          "tolerance": "±0.01 world units",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Load the page and inspect scene.children for a THREE.Points with 24 vertices. Read the vertex for col=2,row=1 (index 8) and compare to (-0.217,0.325,-2.600). Project the col=2,row=2 point to screen, click it, and verify the readout and highlight. Drag to confirm the target stays fixed, click empty space to clear, and use Reset view to restore the camera.",
+      "preparation_requirements": [
+        "Provide a clean starter page that loads Three.js and OrbitControls locally.",
+        "Serve the page from a static local HTTP server for evaluation.",
+        "Ensure the canvas fills the window and the page has no external network dependencies."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "The task uses a synthetic depth fixture; no real depth camera or video stream is required.",
+        "Color mapping is specified but not scored beyond point positions and picking readout."
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

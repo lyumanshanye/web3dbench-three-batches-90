@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ground grid, hover tile inspector, and traffic wrap fix for the looping city</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 11 / 30</p><h1>Ground grid, hover tile inspector, and traffic wrap fix for the looping city</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">95/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/editing-14eb6632904c/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>You are extending the `looping_city` three.js demo (three.js r93, global scripts, no build step). The app places glTF city tiles on a 60-unit grid at `(x*60, 0, z*60)`, wraps the camera and cars by `LEAP = 240`, and animates cars with a forward raycast. Keep the existing tile grid, MapControls pan-only configuration, camera wrap thresholds (`x &gt; 130`, `x &lt; -120`, `z &gt; 130`, `z &lt; -120`), and car simulation intact except where changed below.
+
+1. Procedural ground grid. In `initCity()`, add a `THREE.GridHelper` named `groundGrid` at `y = 0`, with 60-unit cell spacing, spanning at least `x, z ∈ [-360, 360]` (e.g., size 720 with 12 divisions), and a distinct center line color. It must not cast or receive shadows. Add it to the scene.
+
+2. Hover tile inspector. Store each loaded `gltf.scene` in a module-level array (e.g. `tileList`). Reuse the existing `raycaster` and `mouse` vector. Each frame in `render()`, after `raycaster.setFromCamera(mouse, camera)`, call `raycaster.intersectObjects(tileList, true)` (recursive, so the child meshes of each glTF scene are tested). When a tile is hit, compute `gx = Math.round(tile.position.x / 60)` and `gz = Math.round(tile.position.z / 60)` and store them in a module-level `hovered = { gx, gz }`; when nothing is hit, set `hovered = null`. Highlight the hovered tile by setting its `scale` to `1.05` on all axes, and reset the previously hovered tile to `1.0` when it is no longer hovered.
+
+3. State logger. Expose `window.log_stat()` returning a JSON-serializable object `{ camera: {x, y, z}, tileCount, carCount, hovered, cars: [{x, z, speed}] }`. `camera` is the live camera position; `tileCount` is the number of tile scenes added to the scene; `carCount` is `carList.length`; `hovered` is the current hovered object or `null`; `cars` lists each car&#x27;s `position.x`, `position.z`, and `speed`, each rounded to 3 decimals.
+
+4. Fix the car wrap bug. In `render()`, the z-bound wrap checks currently modify `car.position.x`; change them to modify `car.position.z`. Preserve the thresholds (`z &lt; -320`, `z &gt; 160`) and the `LEAP * 2` shift. Do not change the x-bound checks.
+
+5. Preserve behavior. Do not alter the camera wrap thresholds, `LEAP`, the `cluster` grid, or the MapControls configuration.
+</pre>
+
+<p>来源：github liemhy-dev/looping_city · 类型：editing</p>
+<p class="muted">案例 ID：a9f4b9c1-4492-5dac-9239-49bcbe2d462f</p>
+<details><summary>评分 95/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>4/4</td><td>All stated requirements are delivered coherently: ground grid with required size/spacing/colors/no shadows, recursive hover inspector with gx/gz, 1.05 hover highlight with reset, log_stat with camera/tileCount/carCount/hovered/3-decimal cars, corrected z-axis car wrap with 480 shift, and preserved camera wrap thresholds, LEAP, tile grid and pan-only MapControls (enableRotate=false, enableZoom=false, enablePan=true).</td></tr><tr><td>交互体验</td><td>3/4</td><td>Required and repeated flows work reliably: panning, keyboard panning, hover tracking with correct gx/gz and scale reset, camera wrap, and reload recovery. Minor local discoverability issue: the 5% hover scale is nearly imperceptible on screen and no cursor/UI feedback indicates the inspector is active, so the interaction&#x27;s feedback is weak even though state changes are correct.</td></tr><tr><td>三维表现</td><td>4/4</td><td>Genuine 3D city geometry with consistent scale, depth, occlusion and lighting across three views; the ground grid is correctly placed at y=0 over the full 720-unit extent, and hover scaling operates in world space without breaking tile placement.</td></tr><tr><td>实现稳定性</td><td>4/4</td><td>Stable across desktop and mobile layouts, extended panning with multiple camera wraps, repeated hover changes and reload. Zero console errors, all 27 requests 200, stats overlay renders at ~1-2 FPS reported but no freezes or blocking failures observed during the full session.</td></tr><tr><td>视觉设计</td><td>4/4</td><td>Purposeful low-poly city style with coherent color (green parks, gray roads, colored vehicles), consistent cast shadows and clear hierarchy of roads/buildings. The overlay is minimal and nonintrusive; the small stats box is legible. The only nit is the nearly invisible ground grid, which doesn&#x27;t detract from the overall expression.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;editing-14eb6632904c&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T03&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;add a `THREE.GridHelper` named `groundGrid` at `y = 0`, with 60-unit cell spacing, spanning at least `x, z ∈ [-360, 360]` (e.g., size 720 with 12 divisions), and a distinct center line color.&quot;,
+      &quot;action&quot;: &quot;Inspect the live scene for an object named `groundGrid`; read its position.y, its size/divisions, its bounding extent in x and z, and the two colors passed to the GridHelper constructor (center line vs. grid line).&quot;,
+      &quot;expected&quot;: &quot;A GridHelper named `groundGrid` exists at y=0 with 60-unit spacing (size/divisions = 60) and spans at least ±360 in x and z; its center line color differs from its grid line color; it does not cast or receive shadows. (Tolerance: ±0.5 units on position and extent; spacing exact; colors must differ)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;Expose `window.log_stat()` returning a JSON-serializable object&quot;,
+      &quot;action&quot;: &quot;Call `window.log_stat()` and compare its `camera` field to the live camera position; check the presence and types of `tileCount`, `carCount`, `hovered`, and `cars`.&quot;,
+      &quot;expected&quot;: &quot;`log_stat()` returns an object whose `camera` matches the live camera position, with numeric `tileCount` and `carCount`, `hovered` either null or `{gx, gz}`, and `cars` an array of `{x, z, speed}`. (Tolerance: camera ±0.01 units; structure exact)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;the z-bound wrap checks currently modify `car.position.x`; change them to modify `car.position.z`&quot;,
+      &quot;action&quot;: &quot;Inspect the z-bound wrap branches in `render()` and, if cars are loaded, drive a car past z &lt; -320 or z &gt; 160 and observe which coordinate changes.&quot;,
+      &quot;expected&quot;: &quot;The z-bound branches adjust `car.position.z` (not `car.position.x`) by `LEAP * 2`, keeping thresholds z &lt; -320 and z &gt; 160. (Tolerance: exact coordinate axis; shift = 480 units)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;compute `gx = Math.round(tile.position.x / 60)` and `gz = Math.round(tile.position.z / 60)`&quot;,
+      &quot;action&quot;: &quot;Move the pointer over a loaded tile (picking must use the recursive `intersectObjects(tileList, true)` call) and read `log_stat().hovered`; compare gx/gz to the tile&#x27;s world position divided by 60.&quot;,
+      &quot;expected&quot;: &quot;When a tile is under the pointer, `hovered` equals `{gx: round(x/60), gz: round(z/60)}` for that tile; when the pointer is off all tiles, `hovered` is null. (Tolerance: exact integers)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;Highlight the hovered tile by setting its `scale` to `1.05` on all axes&quot;,
+      &quot;action&quot;: &quot;Hover a tile and read its scale; move off and read the previously hovered tile&#x27;s scale.&quot;,
+      &quot;expected&quot;: &quot;The hovered tile&#x27;s scale is 1.05 on all axes; the previously hovered tile returns to 1.0. (Tolerance: ±0.01)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;each rounded to 3 decimals&quot;,
+      &quot;action&quot;: &quot;Call `window.log_stat()` and inspect each entry of `cars`; compare `x`, `z`, and `speed` against the live car objects&#x27; `position.x`, `position.z`, and `speed`.&quot;,
+      &quot;expected&quot;: &quot;Every `cars[i].x`, `cars[i].z`, and `cars[i].speed` equals the corresponding live value rounded to exactly 3 decimal places (e.g. 12.346, not 12.3456789). (Tolerance: exact to 3 decimals)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;log_stat&quot;,
+      &quot;signature&quot;: &quot;window.log_stat()&quot;,
+      &quot;description&quot;: &quot;Returns a JSON-serializable snapshot of scene state: camera position, tileCount, carCount, hovered grid coordinates, and per-car positions/speeds rounded to 3 decimals.&quot;,
+      &quot;returns&quot;: &quot;{ camera: {x, y, z}, tileCount: number, carCount: number, hovered: {gx, gz} | null, cars: Array&lt;{x, z, speed}&gt; }&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

@@ -1,0 +1,105 @@
+{
+  "group": "rollout",
+  "number": 22,
+  "id": "8206c5be-c849-550b-952e-e336e07203e1",
+  "title": "Procedural AO Ray-Distance Viewer with Pole-Safe Orbit",
+  "instruction": "I'd like a little Three.js playground inspired by a 3D baking tool's ambient-occlusion settings. Build a single-page app (no network, no external assets) that shows a procedurally generated scene: a ground plane at y=0 and a cluster of a few boxes and spheres sitting on it, all built in code. Then give me a slider called \"Ray Search Distance\" that goes from 0.1 to 5.0 world units, starting at 1.5. When I move it, each surface point should probe outward up to that distance to see if something else is in the way, and the shading should get darker where it's more occluded — so a bigger distance should visibly darken the crevices between the objects. Please make it actually recompute, not just tint the whole scene.\n\nI also want to orbit around with the mouse, and it should never flip upside down when I drag all the way up or down over the top — the camera should just stop smoothly at the poles instead of snapping. And add a checkbox for \"Mirrored Tangents\" that greys out and can't be turned on whenever a rigged/animated mesh is present in the scene (I'll toggle a demo animated mesh on and off to check). Keep it all in one HTML file and make sure the camera framing fits the whole scene on load.\n",
+  "type": "creation",
+  "source": "marmoset",
+  "cohort": "fubin",
+  "status": "执行超时",
+  "grade": null,
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-96643d223c38",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T02",
+      "T03"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "a slider called \"Ray Search Distance\" that goes from 0.1 to 5.0 world units, starting at 1.5",
+        "action": "Load the page and read the slider's min, max, and initial value from the DOM/state.",
+        "expected": "Slider min=0.1, max=5.0, initial value=1.5. (Tolerance: exact)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T02",
+        "requirement": "a bigger distance should visibly darken the crevices between the objects",
+        "action": "Set the slider to 0.1, sample a crevice surface point's shade, then set it to 5.0 and resample the same point.",
+        "expected": "The crevice point's shade value is strictly lower (darker) at distance 5.0 than at 0.1, and the change is localized rather than a uniform whole-scene tint.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "it should never flip upside down when I drag all the way up or down over the top",
+        "action": "Orbit the camera to the maximum and minimum polar angles and inspect the camera up vector and orientation.",
+        "expected": "The camera up vector does not invert (no sign flip) and the polar angle is clamped short of the exact poles.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "a checkbox for \"Mirrored Tangents\" that greys out and can't be turned on whenever a rigged/animated mesh is present",
+        "action": "Toggle the demo animated mesh on, then attempt to enable the Mirrored Tangents checkbox; then toggle the mesh off and retry.",
+        "expected": "With the animated mesh present the checkbox is disabled and cannot be enabled; with it absent the checkbox is enabled and can be toggled.",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "make sure the camera framing fits the whole scene on load",
+        "action": "On initial load, check that all scene objects project inside the viewport bounds.",
+        "expected": "Every object's projected bounds lie within the visible viewport on load.",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": null,
+  "preview_note": "尚无完整网页归档。",
+  "source_url": "https://docs.marmoset.co/docs/version-3-06/",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-96643d223c38/result.json",
+  "author_status": "draft"
+}

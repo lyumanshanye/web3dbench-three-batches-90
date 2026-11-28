@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 18,
+  "id": "d5cf9437-5931-5117-9198-82627c14253f",
+  "title": "Backcountry Avalanche Safety Field Guide",
+  "instruction": "Design an information-rich Three.js website for a backcountry avalanche safety field guide. Present a stylized 3D mountain slope with snow layers exposed in cross-section, letting users pick a slope aspect to see a plain-language risk summary and checklist. The tone should feel authoritative and instructional, using bright hazard-coded colors, clean sans-serif text, and generous spacing so the content reads easily.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "74f5fb40239ba73ad15ad0fc3f4c7062a9c0b86789b743c8a413b27c7a2acf4d",
+  "preview_url": "open/d5cf9437-5931-5117-9198-82627c14253f/site/index.html",
+  "preview_bytes": 858141,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "为一个野外雪崩安全指南设计一个信息丰富的 Three.js 网站。呈现一座风格化的 3D 山坡，以剖面展示雪层，让用户选择坡向以查看通俗的风险摘要与清单。整体语气应权威且具指导性，使用明亮的危险等级配色、简洁的无衬线字体与充足留白，让内容易于阅读。\n"
+}

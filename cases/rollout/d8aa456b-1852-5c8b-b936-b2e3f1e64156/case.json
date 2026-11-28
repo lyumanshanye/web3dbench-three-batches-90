@@ -1,0 +1,167 @@
+{
+  "group": "rollout",
+  "number": 7,
+  "id": "d8aa456b-1852-5c8b-b936-b2e3f1e64156",
+  "title": "Tabletop Grab Bench",
+  "instruction": "I’d like a small Three.js workbench where I can grab three colored blocks on a tabletop with the mouse and slide them around. When I press on a block, it should highlight and follow my pointer; when I let go, the highlight should turn off and the block should stay where I dropped it. The mouse wheel should push the grabbed block farther away or pull it closer while I’m dragging—scrolling up should push it farther from the camera and scrolling down should pull it closer. Clicking empty space should not grab anything. Please add a reset button that puts all three blocks back in their starting spots. Keep everything local and procedural—no models, textures, or network requests. The three colored blocks should sit above the tabletop, and the camera should let me see the whole table and all three blocks.\n",
+  "type": "creation",
+  "source": "extraymond/aframe-mouse-dragndrop",
+  "cohort": "github",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 75.0,
+    "browser_calls": 56,
+    "end_to_end_Q_vlm": 75.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-40-092Z.jpeg",
+          "evidence/page-2026-11-27T19-09-33-801Z.jpeg",
+          "evidence/page-2026-11-27T19-09-23-373Z.jpeg"
+        ],
+        "reason": "The core grab, move, wheel-depth, empty-space, reset, and procedural tabletop flows work, but the explicitly requested highlight does not turn off after release.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-44-414Z.jpeg",
+          "evidence/page-2026-11-27T19-09-16-061Z.jpeg",
+          "evidence/page-2026-11-27T19-10-13-331Z.jpeg",
+          "evidence/page-2026-11-27T19-10-22-065Z.jpeg"
+        ],
+        "reason": "Grab, pointer following, wheel depth control, invalid empty-space rejection, repeated reset, and reload all work. The persistent post-release outline makes the final transition and highlight state unreliable, though the overall sequence remains usable.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-01-987Z.jpeg",
+          "evidence/page-2026-11-27T19-09-07-053Z.jpeg",
+          "evidence/page-2026-11-27T19-09-44-157Z.jpeg"
+        ],
+        "reason": "Block shape, tabletop placement, camera perspective, depth scaling, occlusion, and shadows are coherent in desktop views. The narrow viewport crops the subject, a local key-view defect.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-09-44-157Z.jpeg",
+          "evidence/page-2026-11-27T19-09-56-277Z.jpeg",
+          "evidence/page-2026-11-27T19-10-22-065Z.jpeg"
+        ],
+        "reason": "App resources load, WebGL is available, repeated drag and reset cycles work, and reload recovers cleanly. Mobile framing is materially cropped, and the favicon 404 is nonblocking.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-34-567Z.jpeg",
+          "evidence/page-2026-11-27T19-09-44-157Z.jpeg",
+          "evidence/page-2026-11-27T19-10-13-331Z.jpeg"
+        ],
+        "reason": "The compact instruction, restrained controls, warm tabletop, colored blocks, and soft shadows create a coherent workbench expression. The narrow layout loses composition and the outline state is misleading after drop.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 11
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-9301dc1ed531",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "When I press on a block, it should highlight and follow my pointer; when I let go, the highlight should turn off and the block should stay where I dropped it.",
+        "action": "Click and hold the center of one block, move the pointer across the canvas, then release.",
+        "expected": "The grabbed block shows a visible highlight while held, its world position changes during the drag, the highlight clears on release, and the block remains at the release position above the tabletop.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "Clicking empty space should not grab anything.",
+        "action": "Click and drag on empty canvas space away from all blocks.",
+        "expected": "No block becomes grabbed, highlighted, or moved; the scene state remains unchanged.",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T03",
+        "requirement": "The mouse wheel should push the grabbed block farther away or pull it closer while I’m dragging—scrolling up should push it farther from the camera and scrolling down should pull it closer.",
+        "action": "While holding a block, scroll the mouse wheel up several notches, then scroll down several notches.",
+        "expected": "Scrolling up increases the grabbed block's distance from the camera and scrolling down decreases it, while the block stays grabbed and highlighted.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "Please add a reset button that puts all three blocks back in their starting spots.",
+        "action": "Move one or more blocks, then activate the reset button.",
+        "expected": "All three blocks return to their initial starting positions.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T05",
+        "requirement": "The three colored blocks should sit above the tabletop, and the camera should let me see the whole table and all three blocks.",
+        "action": "Inspect the initial scene before any interaction.",
+        "expected": "Three distinct colored block meshes sit above a visible tabletop, and the initial camera view contains the whole tabletop and all three blocks.",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-github100-rollouts/creation-9301dc1ed531/site/index.html",
+  "preview_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+  "source_url": "https://github.com/extraymond/aframe-mouse-dragndrop/tree/cc7eefe515fd5720e8a4f6574dfccca6c04a939d",
+  "author_origin": "Web3DBench/dev/synthesis-ecc8882-100-20261127/generation-topup/samples/creation-9301dc1ed531/result.json",
+  "author_status": "draft"
+}

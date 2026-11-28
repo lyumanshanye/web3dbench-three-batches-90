@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050b0a" />
+    <meta
+      name="description"
+      content="Lumen Passage is a 120-metre walkthrough tunnel where whispers become ribbons of light. Explore four zones, listen to the ambient audio guide, and plan your visit."
+    />
+    <title>Lumen Passage — Where whispers become light</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/d49057b7-4f81-5570-81fc-53a670d1176c/site/assets/index-fa2hCP_t.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/d49057b7-4f81-5570-81fc-53a670d1176c/site/assets/index-Bj1XEdfv.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="An interactive 3D walkthrough of a curving stone tunnel filled with luminous whispers"></canvas>
+
+      <div class="scene-wash" aria-hidden="true"></div>
+      <div class="scene-grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="brand" id="brandHome" type="button" aria-label="Lumen Passage overview">
+          <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M21 4C13.82 4 8 9.82 8 17v16c0 2.76 2.24 5 5 5s5-2.24 5-5V17a3 3 0 1 1 6 0v16c0 2.76 2.24 5 5 5s5-2.24 5-5V17c0-7.18-5.82-13-13-13Z" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="21" cy="31.5" r="2.2" fill="currentColor"/>
+          </svg>
+          <span class="brand-copy">
+            <span>Lumen Passage</span>
+            <small>Lower Vault · Walkthrough 04</small>
+          </span>
+        </button>
+
+        <p class="topbar-note">A 120-metre listening walk<br />beneath the old quarter</p>
+
+        <div class="topbar-actions">
+          <button class="route-toggle" id="routeToggle" type="button" aria-expanded="false" aria-controls="infoPanel">
+            Route &amp; visit
+            <span class="route-toggle-icon" aria-hidden="true"></span>
+          </button>
+          <div class="open-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span><small>Open today</small><strong>Until 19:30</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="experience">
+        <section class="hero-copy" aria-live="polite" aria-atomic="true">
+          <p class="kicker" id="heroKicker"><span>Walkthrough 04</span><i aria-hidden="true"></i><span>Four movements</span></p>
+          <h1 id="heroTitle">Where whispers<br /><em>become light.</em></h1>
+          <p class="hero-intro" id="heroIntro">
+            Beneath the old quarter, voices gather along a curving stone corridor. Walk slowly. The walls are listening.
+          </p>
+
+          <div class="hero-actions">
+            <button class="button-primary" id="walkButton" type="button">
+              <span>Begin the walk</span>
+              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+            <button class="button-audio" id="heroAudio" type="button">
+              <span class="mini-equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Play audio guide</span>
+            </button>
+          </div>
+
+          <div class="walk-hint">
+            <span class="mouse-mark" aria-hidden="true"><i></i></span>
+            <span>Scroll to walk<br />Hover a ribbon to pause it</span>
+          </div>
+        </section>
+
+        <div class="route-scrim" id="routeScrim" hidden></div>
+
+        <aside class="info-panel" id="infoPanel" aria-label="Tunnel route and visitor information">
+          <div class="panel-section route-section">
+            <div class="panel-heading">
+              <span>Your route</span>
+              <span><b id="routeMeters">000</b> / 120 m</span>
+            </div>
+
+            <ol class="zone-list" id="zoneList">
+              <li>
+                <button class="zone-button is-active" type="button" data-zone="0" aria-current="true">
+                  <span class="zone-number">01</span>
+                  <span class="zone-name"><strong>Threshold</strong><small>0–28 m · Arrival</small></span>
+                  <span class="zone-swatch teal" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="zone-button" type="button" data-zone="1">
+                  <span class="zone-number">02</span>
+                  <span class="zone-name"><strong>Echo Gallery</strong><small>28–62 m · Memory</small></span>
+                  <span class="zone-swatch amber" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="zone-button" type="button" data-zone="2">
+                  <span class="zone-number">03</span>
+                  <span class="zone-name"><strong>The Hush</strong><small>62–94 m · Stillness</small></span>
+                  <span class="zone-swatch teal" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button class="zone-button" type="button" data-zone="3">
+                  <span class="zone-number">04</span>
+                  <span class="zone-name"><strong>Amber Mouth</strong><small>94–120 m · Return</small></span>
+                  <span class="zone-swatch amber" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ol>
+
+            <div class="route-track" aria-hidden="true"><span id="routeProgress"></span></div>
+
+            <div class="ribbon-legend">
+              <span><i class="teal" aria-hidden="true"></i>Visitor whisper</span>
+              <span><i class="amber" aria-hidden="true"></i>Stone reply</span>
+            </div>
+          </div>
+
+          <section class="panel-section visit-section" id="visit">
+            <div class="panel-heading">
+              <span>Opening hours</span>
+              <span>GMT+0</span>
+            </div>
+            <dl class="hours-grid">
+              <div><dt>Tue — Sun</dt><dd>10:00 — 19:30</dd></div>
+              <div><dt>Thursday late</dt><dd>Until 21:00</dd></div>
+              <div><dt>Last entry</dt><dd>45 min before close</dd></div>
+            </dl>
+            <p class="visit-note">Closed Mondays. Entry includes the ambient audio guide and all four zones.</p>
+            <div class="visit-meta">
+              <span>14 Kiln Lane<br />Lower Vault</span>
+              <span class="visit-distance">4 min<br />from Mill St.</span>
+            </div>
+          </section>
+        </aside>
+
+        <div class="now-card" aria-live="polite">
+          <span class="now-label">Now entering</span>
+          <span class="now-name" id="nowName">01 / Threshold</span>
+          <span class="now-light teal" id="nowLight" aria-hidden="true"></span>
+        </div>
+      </main>
+
+      <section class="audio-dock" id="audio" aria-label="Audio guide controls">
+        <button class="play-button" id="playButton" type="button" aria-label="Play audio guide" aria-pressed="false">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 9 6-9 6V6Z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 6.5v11M15.5 6.5v11" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+
+        <div class="audio-title">
+          <span>Audio guide · Chapter <b id="chapterNumber">01</b></span>
+          <strong id="trackName">Threshold Choir</strong>
+        </div>
+
+        <button class="waveform" id="waveform" type="button" aria-label="Seek within audio guide">
+          <span class="waveform-bars" id="waveformBars" aria-hidden="true"></span>
+          <span class="waveform-fill" id="waveformFill" aria-hidden="true"></span>
+        </button>
+
+        <div class="audio-time"><span id="elapsedTime">00:00</span><span class="time-divider">/</span><span id="durationTime">04:12</span></div>
+
+        <div class="audio-meta">
+          <span><i class="audio-live" aria-hidden="true"></i> Spatial soundscape</span>
+          <span>18 min · 4 chapters</span>
+        </div>
+      </section>
+
+      <aside class="whisper-card" id="whisperCard" hidden>
+        <div class="whisper-topline">
+          <span id="whisperKind">Visitor whisper</span>
+          <span class="pause-state"><i aria-hidden="true"></i>Paused</span>
+        </div>
+        <h2 id="whisperTitle">A first breath</h2>
+        <p id="whisperNote">A greeting caught at the threshold. It loops softly while you hold it in view.</p>
+        <div class="whisper-footer">
+          <span id="whisperZone">Zone 01 · Threshold</span>
+          <span class="legend-label">Ribbon legend</span>
+        </div>
+      </aside>
+
+      <div class="webgl-fallback" id="webglFallback" hidden>
+        <p>This walkthrough needs WebGL. You can still explore the route and opening hours in the panel.</p>
+      </div>
+
+      <div class="mobile-scrim" id="mobileScrim" hidden></div>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b1a" />
+    <title>Mango Moon Night Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/d6eae578-ad9b-5b3d-aace-e0453849ae31/site/assets/index-CL5YXpDa.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/d6eae578-ad9b-5b3d-aace-e0453849ae31/site/assets/index-fDb8tpCi.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive floating night market"></canvas>
+      <div class="vignette"></div>
+      <header class="brand">
+        <div class="brand-mark"><span>✦</span></div>
+        <div>
+          <p class="eyebrow">Every night on the canal</p>
+          <h1>Mango Moon <em>Market</em></h1>
+        </div>
+      </header>
+      <div class="status-pill" id="status-pill"><span class="live-dot"></span><span id="status-text">The docks are swaying…</span></div>
+      <div class="score-card">
+        <p class="eyebrow">Crate tower</p>
+        <div class="score-line"><span id="score">0</span><span class="score-unit">crates high</span></div>
+        <div class="best-line"><span>Best tonight</span><strong id="best">0</strong></div>
+      </div>
+      <aside class="instructions">
+        <span class="drag-icon"><i></i><i></i><i></i></span>
+        <div><strong>Build it sky-high</strong><p>Drag crates from the dock onto the stack. Balance beats speed.</p></div>
+      </aside>
+      <div class="height-label" id="height-label"><span class="height-bracket"></span><b id="height-value">0.8</b><span>m</span></div>
+      <div class="toast" id="toast" role="status"></div>
+      <button class="reset-button" id="reset-button" type="button" aria-label="Reset the crate tower">
+        <span>↻</span> Start over
+      </button>
+      <div class="drag-hint" id="drag-hint">✥ <span>Drag me</span></div>
+      <div class="tip-chip" id="tip-chip">↗ Stack it <b>high</b></div>
+      <footer class="footer-note"><span class="wave">〰</span> A little market, a big wobble</footer>
+    </div>
+  </body>
+</html>

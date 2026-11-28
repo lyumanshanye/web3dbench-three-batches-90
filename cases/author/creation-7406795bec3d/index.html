@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portrait Pick Rig</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">① 新管线造题草稿 · 25 / 30</p><h1>Portrait Pick Rig</h1>
+<p><span class="badge">造题草稿 · 未接该次草稿的 rollout</span> <span class="badge">未评分</span></p>
+<p class="muted">这批是 400 请求试跑中的草稿，不存在对应的已生成网页。</p><p><span class="unavailable">没有可用的作品网页</span></p>
+<h2>题目原文</h2><pre>Build a single-page Three.js application called &#x27;Portrait Pick Rig&#x27; in the provided clean starter. Use only procedural geometry and local code; do not load models, textures, fonts, or network assets. Work in meters, Y-up, with the XZ plane as the ground.
+
+1. Create five box-shaped inspection pods with IDs P1-P5. Each pod is 0.8 m wide, 1.2 m tall, and 0.8 m deep, centered at y = 0.6 m. Place their centers at P1 (4, 0.6, 0), P2 (1.236, 0.6, 3.804), P3 (-3.236, 0.6, 2.351), P4 (-3.236, 0.6, -2.351), and P5 (1.236, 0.6, -3.804). Give each a distinct solid color and a visible ID label made from procedural geometry or a canvas texture generated in code.
+
+2. Add a perspective orbit camera with fov 45, near 0.1, far 100, initial position (7, 6, 9), and orbit target (0, 0.6, 0). Use OrbitControls with damping disabled so the initial view is deterministic. Add a second fixed &#x27;portrait&#x27; camera at (0, 2.2, 8) looking at (0, 0.6, 0), fov 35, near 0.1, far 100. A UI control must switch the active camera between &#x27;orbit&#x27; and &#x27;portrait&#x27;; the HUD must show the active camera name.
+
+3. Implement pointer picking with THREE.Raycaster against the five pods using the active camera. On a click that hits a pod, select it, tint it with a clear highlight color, and update the HUD with its ID, world position, distance from the active camera, and screen-space x/y in CSS pixels. On a click that hits nothing, clear the selection and show &#x27;none&#x27; in the HUD. Picking must work in both camera modes.
+
+4. Provide camera presets for the orbit camera: &#x27;front&#x27; at (0, 3, 10), &#x27;top&#x27; at (0, 12, 0.001), and &#x27;iso&#x27; at (7, 6, 9), all looking at (0, 0.6, 0). Expose window.setCameraPreset(name) to apply a preset and window.getPickReport() to return a JSON object with activeCamera, selectedId, screenX, screenY, and distance. Invalid preset names must leave the camera unchanged and return false.
+
+5. Keep the scene responsive to window resize by updating camera aspect and renderer size. Do not reset the selected pod or active camera on resize.</pre>
+
+<p>来源： timkurvers/dota2-model-viewer · 类型：creation</p>
+<p class="muted">案例 ID：creation-7406795bec3d</p>
+<details><summary>评分 未评分 · 展开五维评分和验收规则</summary>
+<p>运行：未评测 · 三维：未评测 · 必做：未评测</p>
+<p>本题没有有效的作品质量评分。未评分不等于 0 分。</p>
+<details><summary>Specific rubric / 具体检查项</summary><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Create five box-shaped inspection pods with IDs P1-P5.&quot;,
+    &quot;action&quot;: &quot;Inspect the live scene graph, locate the five pod meshes by their specified positions, and read each mesh&#x27;s world position and bounding-box dimensions.&quot;,
+    &quot;expected&quot;: &quot;Exactly five pod meshes exist, each 0.8 m wide, 1.2 m tall, 0.8 m deep, with centers at the five specified coordinates within 0.01 m.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;0.01 m&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;initial position (7, 6, 9), and orbit target (0, 0.6, 0)&quot;,
+    &quot;action&quot;: &quot;Read the active orbit camera position, fov, near, far, and OrbitControls target immediately after load.&quot;,
+    &quot;expected&quot;: &quot;Camera position is (7, 6, 9), fov 45, near 0.1, far 100, and target is (0, 0.6, 0) within 0.01.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;0.01&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;On a click that hits a pod, select it, tint it with a clear highlight color, and update the HUD with its ID, world position, distance from the active camera, and screen-space x/y in CSS pixels.&quot;,
+    &quot;action&quot;: &quot;From the initial orbit view, project P1&#x27;s center to screen coordinates, dispatch a click at that point, then call window.getPickReport() and inspect the P1 material color and HUD text.&quot;,
+    &quot;expected&quot;: &quot;P1 becomes selected, its material color changes from its base color, HUD contains P1 and its world position, and getPickReport() returns selectedId &#x27;P1&#x27;, screenX/screenY within 2 CSS px of the projected point, and distance within 0.05 m of the camera-to-P1 distance.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;2 CSS px; 0.05 m&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;On a click that hits nothing, clear the selection and show &#x27;none&#x27; in the HUD.&quot;,
+    &quot;action&quot;: &quot;Click a background pixel that does not intersect any pod, then read the HUD and window.getPickReport().&quot;,
+    &quot;expected&quot;: &quot;No pod is highlighted, HUD shows &#x27;none&#x27;, and getPickReport().selectedId is null.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact string/state&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Expose window.setCameraPreset(name) to apply a preset and window.getPickReport() to return a JSON object with activeCamera, selectedId, screenX, screenY, and distance.&quot;,
+    &quot;action&quot;: &quot;Call window.setCameraPreset(&#x27;top&#x27;), then read the orbit camera position and target; call window.getPickReport() and inspect its keys.&quot;,
+    &quot;expected&quot;: &quot;Orbit camera moves to (0, 12, 0.001) looking at (0, 0.6, 0) within 0.01, and getPickReport() returns an object containing activeCamera, selectedId, screenX, screenY, and distance.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;0.01&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;Invalid preset names must leave the camera unchanged and return false.&quot;,
+    &quot;action&quot;: &quot;Record the orbit camera position, call window.setCameraPreset(&#x27;missing&#x27;), and compare the return value and camera position.&quot;,
+    &quot;expected&quot;: &quot;The call returns false and the camera position is unchanged within 0.001.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;0.001&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;Do not reset the selected pod or active camera on resize.&quot;,
+    &quot;action&quot;: &quot;Select P1, switch to the portrait camera, resize the viewport, and read window.getPickReport() plus the active camera aspect.&quot;,
+    &quot;expected&quot;: &quot;selectedId remains &#x27;P1&#x27;, activeCamera remains &#x27;portrait&#x27;, and the active camera aspect equals the new width/height within 0.001.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;0.001&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

@@ -1,0 +1,172 @@
+{
+  "group": "rollout",
+  "number": 27,
+  "id": "cfaccd6d-26ea-530f-8ade-ab5e960a55ed",
+  "title": "Virtual Memory Budget Sandbox",
+  "instruction": "I keep crashing my 3D painting app because my virtual memory is too low, and I want a little 3D sandbox that shows me the problem visually. Build me a Three.js page with a wireframe box in the middle that represents my paging file, sized to a 16 GB budget. Use a simple mapping of 1 GB = 1 world unit, so the 16 GB box is 16 units on each side (a 16x16x16 cube centered at the origin). Then let me drop in a handful of colored blocks that each stand for some memory usage, and if a block sticks out of the box I want it to turn red so I can see it's over budget. I'd like a slider to change the budget (say from 4 to 64 GB) and the box should grow or shrink to match, so at 4 GB the box is 4 units on a side and at 64 GB it's 64 units on a side, and blocks that no longer fit should light up red. There should be a button to auto-manage the paging file that uniformly rescales and repositions all the blocks so they all fit inside the box with a small margin and none are red. I want to orbit around with the mouse and see it all clearly. Keep it simple and make the numbers add up so I can trust what I'm looking at.\n",
+  "type": "creation",
+  "source": "substance",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 77.5,
+    "browser_calls": 90,
+    "end_to_end_Q_vlm": 77.5,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-42-901Z.jpeg",
+          "evidence/page-2026-11-27T19-26-00-120Z.jpeg",
+          "evidence/page-2026-11-27T19-26-29-699Z.jpeg",
+          "evidence/page-2026-11-27T19-26-10-069Z.jpeg"
+        ],
+        "reason": "Core flows are present and coherent: the budget cube, colored memory blocks, red overflow feedback, endpoint budget resizing, auto-manage, and orbit controls all work. The auto-manage result is visually misleading at a tight budget due to distortions/overlap and a reported-success state that does not represent the stated uniform rescale cleanly.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-26-03-771Z.jpeg",
+          "evidence/page-2026-11-27T19-26-29-699Z.jpeg",
+          "evidence/page-2026-11-27T19-27-05-754Z.jpeg",
+          "evidence/page-2026-11-27T19-28-10-606Z.jpeg"
+        ],
+        "reason": "Slider, add/remove block controls, auto-manage, reset, orbit, zoom, keyboard slider operation, and mobile lower controls were exercised successfully. Repeat and reload behavior were stable. Local discoverability/clarity issues remain at extreme scales and in the overlapping auto-managed result, but no required primary action failed.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-51-536Z.jpeg",
+          "evidence/page-2026-11-27T19-26-45-101Z.jpeg",
+          "evidence/page-2026-11-27T19-28-15-502Z.jpeg",
+          "evidence/page-2026-11-27T19-28-23-326Z.jpeg"
+        ],
+        "reason": "Geometry, depth, occlusion, and camera motion are genuine and generally coherent, with correct cube-size changes and visible overflow. Local spatial defects are significant: at 64 GB the blocks become tiny and illegible, tight auto-manage distorts/overlaps blocks, and steep orbit angles can move the subject largely offscreen.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-42-901Z.jpeg",
+          "evidence/page-2026-11-27T19-26-52-550Z.jpeg",
+          "evidence/page-2026-11-27T19-26-58-185Z.jpeg",
+          "evidence/page-2026-11-27T19-27-49-618Z.jpeg"
+        ],
+        "reason": "The page loaded reliably at both viewport sizes, repeated slider/auto-manage/reset actions remained responsive, mobile scrolling exposed all lower controls, and reload restored a working scene. Only a nonblocking favicon 404 appeared; all substantive assets loaded.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-42-901Z.jpeg",
+          "evidence/page-2026-11-27T19-27-49-618Z.jpeg",
+          "evidence/page-2026-11-27T19-28-23-326Z.jpeg",
+          "evidence/page-2026-11-27T19-26-29-699Z.jpeg"
+        ],
+        "reason": "The composition, typography, color coding, wireframe styling, and control hierarchy form a coherent technical expression. Minor-to-moderate legibility problems occur at the 64 GB endpoint, and auto-managed blocks can merge into a flat pile with overlaps that weaken state interpretation.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 19
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-e482166f7c70",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "a wireframe box in the middle that represents my paging file, sized to a 16 GB budget",
+        "action": "Load the page and inspect the scene graph for a wireframe box object at the origin.",
+        "expected": "A wireframe box mesh exists centered at the origin with side length 16 units (1 GB = 1 unit mapping), i.e. a 16x16x16 cube. (Tolerance: box center within 0.01 units of origin; each side length within 2% of 16 units)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "if a block sticks out of the box I want it to turn red",
+        "action": "Place a block whose extent exceeds the box bounds and read its material color.",
+        "expected": "The out-of-bounds block's material color is red (or a clearly red-dominant color), while in-bounds blocks are not red.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "a slider to change the budget (say from 4 to 64 GB) and the box should grow or shrink to match",
+        "action": "Move the budget slider across its range and observe the box dimensions.",
+        "expected": "The box side length equals the budget in units (1 GB = 1 unit): 4 units at 4 GB and 64 units at 64 GB, scaling monotonically, and blocks that no longer fit become red. (Tolerance: box side length within 2% of the budget value at both endpoints (4 and 64 units))",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "a button to auto-manage the paging file that uniformly rescales and repositions all the blocks so they all fit inside the box with a small margin and none are red",
+        "action": "Click the auto-manage button after creating over-budget blocks.",
+        "expected": "All block world-space bounding boxes lie inside the box bounds with at least a 0.01 unit margin, and none are red. (Tolerance: all block world-space bounding boxes inside box bounds with >= 0.01 unit margin)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T05",
+        "requirement": "I want to orbit around with the mouse and see it all clearly",
+        "action": "Drag the mouse to orbit the camera.",
+        "expected": "The camera orbits around the scene center and the box and blocks remain visible.",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-e482166f7c70/site/index.html",
+  "preview_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/technical-support/technical-issues/stability-issues/crash-with-low-virtual-memory",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-e482166f7c70/result.json",
+  "author_status": "draft"
+}

@@ -1,0 +1,173 @@
+{
+  "group": "rollout",
+  "number": 25,
+  "id": "77dc19c7-1823-5dc1-bf98-da43fcb6c13c",
+  "title": "For-Each-Element Building Generator in Three.js",
+  "instruction": "Build a single-page Three.js app (no build step, no network) that emulates a \"For Each Element\" zone: it iterates over the faces of an input grid and generates one unique building per selected face, then combines them into one output group. Use a perspective camera, OrbitControls-style orbit (you may implement simple orbit yourself), and a fixed directional light plus ambient light.\n\n1. Input geometry: a flat grid on the XZ plane (y = 0) with 4 columns and 3 rows of square cells, each cell 2 units wide, so the grid spans x in [0, 8] and z in [0, 6]. Each cell is one quad face; number faces row-major starting at 0 (row 0 is z in [0, 2], row 1 is z in [2, 4], row 2 is z in [4, 6]).\n\n2. Selection: a per-face boolean attribute `selected`. Initialize it to true for faces whose index is even and false for odd indices. Only selected faces are iterated; unselected faces produce no building.\n\n3. Per-element generation: for each selected face with index i, build a box building centered on that face's center (x = 2*col + 1, z = 2*row + 1), sitting on y = 0 (base at y = 0). Building height h(i) = 1 + ((i * 7) mod 5) * 0.5 units. Footprint is 1.2 x 1.2 units (x and z), so the box spans center +/- 0.6 in x and z. Give each building a distinct color derived deterministically from i (e.g., hue = (i * 47) mod 360 degrees).\n\n4. Attribute propagation: on each generated building, store the source face index as `elementIndex` and copy the `selected` value; expose these via a `window.log_stat()` function that returns a JSON-serializable object: `{ totalFaces: 12, selectedCount: <n>, buildings: [ { elementIndex, height, centerX, centerZ, colorHue } ... ] }` sorted by elementIndex ascending.\n\n5. Combined output: all buildings live in one THREE.Group named `buildings`. Provide a UI toggle (checkbox or button) that flips the `selected` attribute for all faces (invert selection) and rebuilds the group; after inversion the number of buildings must equal 12 minus the previous count.\n\n6. Camera: frame the whole grid so all buildings are visible on load; camera target near the grid center (4, 0, 3).\n\nAll numeric values above are exact; heights and centers must match to within 1e-6.\n",
+  "type": "creation",
+  "source": "blender",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 60.0,
+    "browser_calls": 31,
+    "end_to_end_Q_vlm": 60.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-38-436Z.jpeg",
+          "evidence/page-2026-11-27T19-32-05-259Z.jpeg"
+        ],
+        "reason": "Core flow (selection iteration and building group rebuild) works, but a main numeric requirement is broken: building heights do not follow the exact height formula, a substantial requested contract.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-32-05-259Z.jpeg",
+          "evidence/page-2026-11-27T19-32-09-797Z.jpeg",
+          "evidence/page-2026-11-27T19-32-22-299Z.jpeg"
+        ],
+        "reason": "Required invert flow, repeat and reverse via button and keyboard shortcut all work reliably with clear scene and panel feedback; only minor discoverability/layout issues (attribute detail hidden on mobile).",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-38-436Z.jpeg",
+          "evidence/page-2026-11-27T19-32-05-259Z.jpeg",
+          "evidence/page-2026-11-27T19-32-18-835Z.jpeg"
+        ],
+        "reason": "Initial view is coherent with correct centers and colors, but operation reveals major spatial errors: building heights are inconsistent with the specified formula, so vertical proportions are wrong.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-59-929Z.jpeg",
+          "evidence/page-2026-11-27T19-32-22-299Z.jpeg"
+        ],
+        "reason": "Reliable tested flows and repeat inversion on desktop; local nonblocking favicon 404; mobile narrow layout clips scene and hides lower panel content.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-38-436Z.jpeg",
+          "evidence/page-2026-11-27T19-32-22-299Z.jpeg"
+        ],
+        "reason": "Composition, typography, color and 3D form a coherent expression on desktop; mobile layout clipping introduces some obvious inconsistency.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 6
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-5bcfb651ce07",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "Initialize it to true for faces whose index is even and false for odd indices.",
+        "action": "Load the page and call window.log_stat().",
+        "expected": "totalFaces is 12, selectedCount is 6, and buildings contain exactly the even elementIndex values 0,2,4,6,8,10. (Tolerance: exact set of indices)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "Building height h(i) = 1 + ((i * 7) mod 5) * 0.5 units.",
+        "action": "Read heights from log_stat() and compare to the formula for each elementIndex.",
+        "expected": "Each height equals 1 + ((i*7) mod 5)*0.5, e.g. i=0 ->1.0, i=2 ->1.0, i=4 ->1.0, i=6 ->1.0, i=8 ->1.0, i=10 ->1.0 (all even i give (i*7) mod 5 = 0). (Tolerance: 1e-6)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "build a box building centered on that face's center (x = 2*col + 1, z = 2*row + 1)",
+        "action": "Inspect building world positions and the buildings group in the live scene.",
+        "expected": "Each building center matches (2*col+1, 2*row+1) for its face, base at y=0, footprint 1.2x1.2, and all buildings are children of a group named 'buildings'. (Tolerance: 1e-6)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "Provide a UI toggle (checkbox or button) that flips the `selected` attribute for all faces (invert selection) and rebuilds the group",
+        "action": "Activate the invert-selection toggle, then call log_stat().",
+        "expected": "selectedCount becomes 6 and buildings now contain the odd elementIndex values 1,3,5,7,9,11; toggling again restores the even set. (Tolerance: exact set of indices)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "Give each building a distinct color derived deterministically from i (e.g., hue = (i * 47) mod 360 degrees).",
+        "action": "Read colorHue values from log_stat() and compare to the formula.",
+        "expected": "Each colorHue equals (i*47) mod 360 for its elementIndex. (Tolerance: 1e-6)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T06",
+        "requirement": "frame the whole grid so all buildings are visible on load; camera target near the grid center (4, 0, 3)",
+        "action": "Inspect the camera on load.",
+        "expected": "Camera target is within 0.5 of (4,0,3) and the grid corners project inside the viewport. (Tolerance: 0.5 units on target)",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-5bcfb651ce07/site/index.html",
+  "preview_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/utilities/for_each_geometry_zone.html",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-5bcfb651ce07/result.json",
+  "author_status": "draft"
+}

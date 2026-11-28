@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Click-to-focus orbit highlight and live angle readout in SolarSys</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">① 新管线造题草稿 · 24 / 30</p><h1>Click-to-focus orbit highlight and live angle readout in SolarSys</h1>
+<p><span class="badge">造题草稿 · 未接该次草稿的 rollout</span> <span class="badge">未评分</span></p>
+<p class="muted">这批是 400 请求试跑中的草稿，不存在对应的已生成网页。</p><p><span class="unavailable">没有可用的作品网页</span></p>
+<h2>题目原文</h2><pre>Hey, I&#x27;m playing with the SolarSys demo and I&#x27;d love a simple focus-a-planet mode. When I click a planet in the 3D view, please make that planet&#x27;s orbit line stand out in a warm orange color (#ff8800) while the other orbit lines stay as they are, and show a small label with the planet&#x27;s name and its current orbital angle in degrees. Clicking empty space should clear the focus and put the orbit line back to normal. Keep that angle updating while the simulation runs, and make sure the existing camera dropdown and orbit lines keep working. To make it easy to test, please expose `window.selectBody(name)` that selects a body by its existing name (for example `&#x27;Earth&#x27;`) and `window.getSelectedBodyInfo()` that returns `{ name, angleDeg }` for the current selection, or `null` when nothing is selected. The angle should be the same orbital angle the app already uses for that body, in degrees. Thanks!</pre>
+
+<p>来源： solarcg/SolarSys · 类型：editing</p>
+<p class="muted">案例 ID：editing-22942485ebd2</p>
+<details><summary>评分 未评分 · 展开五维评分和验收规则</summary>
+<p>运行：未评测 · 三维：未评测 · 必做：未评测</p>
+<p>本题没有有效的作品质量评分。未评分不等于 0 分。</p>
+<details><summary>Specific rubric / 具体检查项</summary><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;please expose `window.selectBody(name)` that selects a body by its existing name&quot;,
+    &quot;action&quot;: &quot;Call window.selectBody(&#x27;Earth&#x27;) from the browser console, then read window.getSelectedBodyInfo().&quot;,
+    &quot;expected&quot;: &quot;Returns an object with name &#x27;Earth&#x27; and a finite numeric angleDeg; Earth&#x27;s orbit line uses #ff8800 as its visible color.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;Exact name match; color exact #ff8800; angleDeg finite number.&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;When I click a planet in the 3D view, please make that planet&#x27;s orbit line stand out in a warm orange color (#ff8800)&quot;,
+    &quot;action&quot;: &quot;Project Earth&#x27;s world position to screen coordinates and dispatch a click at that point in the live scene.&quot;,
+    &quot;expected&quot;: &quot;Earth becomes selected and its orbit line uses #ff8800 while other orbit lines keep their baseline colors.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;Click within 5 px of projected center; color exact.&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;Clicking empty space should clear the focus and put the orbit line back to normal.&quot;,
+    &quot;action&quot;: &quot;With Earth selected, click a screen point that does not hit any celestial body.&quot;,
+    &quot;expected&quot;: &quot;window.getSelectedBodyInfo() returns null and Earth&#x27;s orbit line returns to its pre-selection visible color.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;Exact null; color equality to baseline.&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;show a small label with the planet&#x27;s name and its current orbital angle in degrees&quot;,
+    &quot;action&quot;: &quot;Select Earth, record angleDeg and label text, advance animation by at least 1 second, then read both again.&quot;,
+    &quot;expected&quot;: &quot;Label contains &#x27;Earth&#x27; and a degree value; angleDeg changes between samples while the simulation is running.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;Angle change &gt; 0.01 degrees; label text contains &#x27;Earth&#x27;.&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;the existing camera dropdown and orbit lines keep working&quot;,
+    &quot;action&quot;: &quot;Use the existing Camera dropdown to switch to Mars, then inspect the orbit lines.&quot;,
+    &quot;expected&quot;: &quot;Camera target changes to Mars and all baseline orbit lines remain present.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;Camera target equals &#x27;Mars&#x27;; orbitDraw keys unchanged.&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

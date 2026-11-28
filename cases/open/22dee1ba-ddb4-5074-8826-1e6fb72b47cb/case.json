@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 29,
+  "id": "22dee1ba-ddb4-5074-8826-1e6fb72b47cb",
+  "title": "Rooftop Yoga Retreat Experience",
+  "instruction": "Create a Three.js experience for a rooftop yoga and wellness retreat, guiding the user through a serene high-altitude sanctuary. Show a wooden platform surrounded by water features, soft greenery, and a minimal canopy, with dawn light and drifting mist. The journey should feel calm yet focused, letting visitors move between zones and reveal a short daily class schedule. Keep the visual identity elegant and airy, with restrained color and gentle motion throughout.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "a5c3309f278a7fbd93dbed5c040b4a73feb8d4b31e08dfd954d3b26636bc4919",
+  "preview_url": "open/22dee1ba-ddb4-5074-8826-1e6fb72b47cb/site/index.html",
+  "preview_bytes": 1508855,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "为一家屋顶瑜伽与康养静修打造 Three.js 体验，引导用户穿行于宁静的高空圣所。展示一个被水景、柔和绿植和极简顶棚环绕的木质平台，沐浴在晨光与飘动的薄雾中。旅程应平静而专注，让访客在区域之间移动，并揭示简短的每日课程安排。保持视觉识别优雅而通透，克制用色，并在整个过程中运用轻柔动态。\n"
+}

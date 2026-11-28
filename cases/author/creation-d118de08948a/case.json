@@ -1,0 +1,179 @@
+{
+  "group": "author",
+  "number": 1,
+  "id": "creation-d118de08948a",
+  "title": "Qubit Spin Playground",
+  "instruction": "I'd like a little Bloch-sphere toy I can spin around with the mouse. Picture a unit-radius wireframe sphere with X, Y and Z axis lines through it, and one arrow starting at the center pointing straight up along +Y — that's the |0⟩ state. Give me buttons for the X, H and Z gates, plus a reset. When I click a gate the arrow should swing smoothly to its new direction over about half a second rather than snapping, while still letting me orbit the camera. Under the sphere, print the current θ and φ in degrees, where θ is the angle away from the +Y pole and φ is measured in the XZ plane from +X toward +Z, along with the two complex amplitudes. I want to check the math myself: X from |0⟩ should end pointing straight down at |1⟩, H from |0⟩ should end along +X, and H twice should bring it back to the top. Also expose window.getBlochState() so I can read the arrow's unit direction and θ/φ from the console.",
+  "type": "creation",
+  "source": "Teddy55Codes/BlochSphere",
+  "source_commit": "731a7ce2f33cd7f7ae8de2f732348195e15673cc",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "Picture a unit-radius wireframe sphere with X, Y and Z axis lines through it",
+      "action": "Load the page and inspect the scene graph for the sphere outline and axis line objects.",
+      "expected": "A wireframe sphere outline of radius 1.0 centered at the origin, plus three axis lines (or thin axis arrows) aligned with X, Y and Z passing through the origin.",
+      "observation": "geometry",
+      "tolerance": "qualitative",
+      "critical": false
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "one arrow starting at the center pointing straight up along +Y",
+      "action": "On first load, read the state arrow's world-space direction and its origin.",
+      "expected": "The arrow starts at the origin and its unit direction is (0, 1, 0) within tolerance, i.e. the |0⟩ pole.",
+      "observation": "transforms",
+      "tolerance": "±0.02 on each unit-direction component",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "the arrow should swing smoothly to its new direction over about half a second rather than snapping",
+      "action": "Click the H gate and sample the arrow's world direction on several consecutive animation frames.",
+      "expected": "The arrow is observed at intermediate orientations between (0,1,0) and (1,0,0) across multiple frames, and only reaches the final direction after a visible sweep rather than in a single frame.",
+      "observation": "animation",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "H from |0⟩ should end along +X, and H twice should bring it back to the top",
+      "action": "From the initial |0⟩ state, click H, wait for the swing to settle, then click H again and wait.",
+      "expected": "After the first H the arrow's unit direction is (1, 0, 0); after the second H it is back to (0, 1, 0). Clicking X from |0⟩ instead yields (0, -1, 0).",
+      "observation": "transforms",
+      "tolerance": "±0.02 on each unit-direction component",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Also expose window.getBlochState() so I can read the arrow's unit direction and θ/φ from the console.",
+      "action": "Call window.getBlochState() at the initial state, after H, and after the reset button.",
+      "expected": "Returns an object with the arrow's unit direction plus theta and phi in degrees: initial {theta: 0, phi: 0}, after H {theta: 90, phi: 0}, and after reset back to {theta: 0, phi: 0}.",
+      "observation": "runtime",
+      "tolerance": "θ and φ within ±1°",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-d118de08948a",
+    "task_type": "creation",
+    "source_name": "Teddy55Codes/BlochSphere",
+    "source_commit": "731a7ce2f33cd7f7ae8de2f732348195e15673cc",
+    "status": "draft",
+    "reason": "The repository is a browser Three.js Bloch-sphere widget with a real 3D scene, a state arrow driven by qubit math, and gate matrices. That supports a casual creation brief for a deterministic, animated qubit-state visualizer with checkable geometry, transforms, and animation, without any image or network dependency.",
+    "source_evidence": [
+      {
+        "path": "InteractiveBlochSphere.js",
+        "quote": "this.qubitAnchor.setRotationFromAxisAngle(new THREE.Vector3(0, 1, 0), azimuthal);",
+        "supports": "Baseline orients the state arrow with a nested group rotation about Y plus an inner rotation about X, which is the transform structure a candidate must reproduce."
+      },
+      {
+        "path": "Qubit.js",
+        "quote": "const theta = 2 * Math.acos(alpha.magnitude());",
+        "supports": "Baseline derives the polar angle from the amplitude magnitude, grounding the theta readout the brief asks for."
+      },
+      {
+        "path": "InteractiveBlochSphere.js",
+        "quote": "const sphereRadius = 15;",
+        "supports": "Baseline draws the sphere outline from a single radius constant, showing the wireframe-sphere geometry the brief re-specifies at unit radius."
+      },
+      {
+        "path": "Gates.js",
+        "quote": "export const HGate = [[new Complex(Math.SQRT1_2, 0), new Complex(Math.SQRT1_2, 0)],",
+        "supports": "Baseline defines gates as literal 2x2 complex matrices, grounding the X/H/Z gate buttons and the expected post-gate arrow directions."
+      }
+    ],
+    "task": {
+      "title": "Qubit Spin Playground",
+      "family": "animation_data",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "I'd like a little Bloch-sphere toy I can spin around with the mouse. Picture a unit-radius wireframe sphere with X, Y and Z axis lines through it, and one arrow starting at the center pointing straight up along +Y — that's the |0⟩ state. Give me buttons for the X, H and Z gates, plus a reset. When I click a gate the arrow should swing smoothly to its new direction over about half a second rather than snapping, while still letting me orbit the camera. Under the sphere, print the current θ and φ in degrees, where θ is the angle away from the +Y pole and φ is measured in the XZ plane from +X toward +Z, along with the two complex amplitudes. I want to check the math myself: X from |0⟩ should end pointing straight down at |1⟩, H from |0⟩ should end along +X, and H twice should bring it back to the top. Also expose window.getBlochState() so I can read the arrow's unit direction and θ/φ from the console.",
+      "source_rationale": "The upstream project already renders a Bloch sphere in Three.js with a state arrow, gate matrices, and a theta/phi readout, but the arrow teleports between orientations with no interpolation. This brief keeps the domain (single-qubit state on a sphere) and the gate math while making the arrow motion a real, inspectable animation and pinning the sphere to unit radius so the geometry is checkable from numbers alone.",
+      "baseline_observations": [
+        "The baseline scene builds three great-circle outlines from a single `sphereRadius` constant of 15 and adds six labelled basis dots plus six axis arrows.",
+        "The state arrow is a `THREE.ArrowHelper` inside a `THREE.Group`; the group is rotated about Y by the azimuthal angle and the arrow about X by the polar angle.",
+        "`refreshArrowPosition()` recomputes the orientation and rewrites the info text immediately, so the arrow jumps to the new direction with no interpolation or delta-time.",
+        "Gates are literal 2x2 complex matrices in `Gates.js`; `Qubit.applyGate` multiplies the state vector and `polarCoordinates()` returns `{theta, phi}`.",
+        "The demo is a Vite-served page (`index.html` + `script.js`) that mounts the widget into `<div id=\"blochsphere\">`; there is no test infrastructure."
+      ],
+      "candidate_inputs": [
+        "A clean single-page Three.js starter (HTML page plus an ES module entry) with `three` and `OrbitControls` available locally; no network access at runtime.",
+        "No images, textures, fonts, or model files; all geometry must be procedural.",
+        "The gate definitions are given in the brief only as names (X, H, Z) plus their expected effect on the arrow direction, so the candidate must supply the 2x2 complex matrices itself."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "Picture a unit-radius wireframe sphere with X, Y and Z axis lines through it",
+          "action": "Load the page and inspect the scene graph for the sphere outline and axis line objects.",
+          "expected": "A wireframe sphere outline of radius 1.0 centered at the origin, plus three axis lines (or thin axis arrows) aligned with X, Y and Z passing through the origin.",
+          "observation": "geometry",
+          "tolerance": "qualitative",
+          "critical": false
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "one arrow starting at the center pointing straight up along +Y",
+          "action": "On first load, read the state arrow's world-space direction and its origin.",
+          "expected": "The arrow starts at the origin and its unit direction is (0, 1, 0) within tolerance, i.e. the |0⟩ pole.",
+          "observation": "transforms",
+          "tolerance": "±0.02 on each unit-direction component",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "the arrow should swing smoothly to its new direction over about half a second rather than snapping",
+          "action": "Click the H gate and sample the arrow's world direction on several consecutive animation frames.",
+          "expected": "The arrow is observed at intermediate orientations between (0,1,0) and (1,0,0) across multiple frames, and only reaches the final direction after a visible sweep rather than in a single frame.",
+          "observation": "animation",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "H from |0⟩ should end along +X, and H twice should bring it back to the top",
+          "action": "From the initial |0⟩ state, click H, wait for the swing to settle, then click H again and wait.",
+          "expected": "After the first H the arrow's unit direction is (1, 0, 0); after the second H it is back to (0, 1, 0). Clicking X from |0⟩ instead yields (0, -1, 0).",
+          "observation": "transforms",
+          "tolerance": "±0.02 on each unit-direction component",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "Also expose window.getBlochState() so I can read the arrow's unit direction and θ/φ from the console.",
+          "action": "Call window.getBlochState() at the initial state, after H, and after the reset button.",
+          "expected": "Returns an object with the arrow's unit direction plus theta and phi in degrees: initial {theta: 0, phi: 0}, after H {theta: 90, phi: 0}, and after reset back to {theta: 0, phi: 0}.",
+          "observation": "runtime",
+          "tolerance": "θ and φ within ±1°",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Drive the page headlessly, wait for the first render, then read the scene graph and the arrow's world quaternion to derive its unit direction. For T03, hook requestAnimationFrame or sample the arrow direction every frame for ~1 s after clicking H and confirm at least three distinct intermediate directions strictly between the start and end vectors; a single-frame jump fails. For T04, allow the swing to settle (poll until the direction stops changing) before asserting the final vector. For T05, call window.getBlochState() directly and compare theta/phi in degrees against the stated convention (theta from +Y, phi in the XZ plane from +X toward +Z). Do not score visual styling, label fonts, or colour choices.",
+      "preparation_requirements": [
+        "Provide a clean Three.js starter page with a canvas, a perspective camera, a WebGL renderer, a resize handler, and OrbitControls wired to the camera.",
+        "Ensure `three` and `three/addons/controls/OrbitControls.js` resolve locally with no runtime network requests.",
+        "Provide no images, textures, fonts, or model files; the candidate must build all geometry procedurally.",
+        "Expose the page on a local static server so the evaluator can load it headlessly."
+      ],
+      "limitations": [
+        "Runtime validation has not been performed; the starter page and dependency resolution are assumed, not verified.",
+        "No reference implementation or expected-output capture was produced for this brief.",
+        "Evaluator validation has not been performed; the acceptance checks are authored, not executed.",
+        "The brief fixes a Bloch-sphere convention (|0⟩ at +Y, |+⟩ at +X) that differs from the textbook +Z pole; candidates must follow the stated convention, not the textbook one."
+      ],
+      "required_functions": [
+        {
+          "name": "getBlochState",
+          "signature": "window.getBlochState()",
+          "description": "Returns the live qubit state as an object containing the state arrow's unit direction (x, y, z) and the polar angle theta and azimuthal angle phi in degrees, using theta measured from the +Y pole and phi measured in the XZ plane from +X toward +Z.",
+          "returns": "{ x: number, y: number, z: number, theta: number, phi: number }"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

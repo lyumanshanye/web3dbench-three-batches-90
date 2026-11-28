@@ -1,0 +1,169 @@
+{
+  "group": "author",
+  "number": 6,
+  "id": "editing-4a5ff98d6bfc",
+  "title": "Pause, step, and ground the explosion demo",
+  "instruction": "I've been playing with the explosion demo and I'd like to be able to freeze it and step through the animation slowly, so I can see how the flames grow and fade. Could you add a pause button and a step button? When paused, nothing should move; each step should nudge the animation forward by a small fixed amount. Also, the fire looks like it's floating in empty space — I'd love a simple solid ground plane at y=0 so it feels grounded, and the flames shouldn't sink below it. Please keep the existing orbit controls working, and make the restart button put everything back to the beginning, including clearing the pause. Thanks!",
+  "type": "editing",
+  "source": "neungkl/fire-simulation",
+  "source_commit": "52b75e8685694a9cb320be7d827ba2b1b546002f",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "When paused, nothing should move",
+      "action": "Load the demo, click the new pause control, record the world positions of several flame meshes, wait about one second, and record them again.",
+      "expected": "The flame mesh positions remain unchanged while paused; no visible animation continues.",
+      "observation": "animation",
+      "tolerance": "qualitative (no visible movement; positions unchanged)",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "each step should nudge the animation forward by a small fixed amount",
+      "action": "While paused, click the step control once, record the animation time or flame positions, then click step again and compare the change.",
+      "expected": "Each step advances the animation by a small, consistent amount; the scene changes but does not jump to a different state.",
+      "observation": "animation",
+      "tolerance": "qualitative (consistent step size)",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "a simple solid ground plane at y=0",
+      "action": "Inspect the live scene for a horizontal plane mesh whose world y-position is 0.",
+      "expected": "A ground-plane mesh exists at y=0 and is oriented horizontally (for example, a PlaneGeometry rotated -PI/2 about X).",
+      "observation": "geometry",
+      "tolerance": "y within 0.01 units of 0",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "the flames shouldn't sink below it",
+      "action": "Run the simulation for several seconds, including through spawn and float phases, and check the world y-position of every flame mesh.",
+      "expected": "No flame mesh has a world y-position below the ground plane.",
+      "observation": "transforms",
+      "tolerance": "y >= -0.01 units",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "keep the existing orbit controls working, and make the restart button put everything back to the beginning",
+      "action": "Drag with the left mouse button to orbit the camera, then click the existing restart button while paused or running.",
+      "expected": "OrbitControls still rotate the camera, and restart resets the explosion to its initial state and clears the pause state.",
+      "observation": "camera",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-4a5ff98d6bfc",
+    "task_type": "editing",
+    "source_name": "neungkl/fire-simulation",
+    "source_commit": "52b75e8685694a9cb320be7d827ba2b1b546002f",
+    "status": "draft",
+    "reason": "The repository contains a runnable browser demo (index.html + dist_github/app.js) with a continuous explosion animation, OrbitControls, and a GridHelper. A casual editing task can add pause/step animation control and a ground-plane spatial constraint without requiring vision or external assets.",
+    "source_evidence": [
+      {
+        "path": "src/main.ts",
+        "quote": "ExplosionController.update(timeDiff > deltaTimeMaximum ? deltaTimeMaximum : timeDiff);",
+        "supports": "Shows the existing frame-driven update loop and clamped delta time that the pause/step feature must control."
+      },
+      {
+        "path": "dist_github/app.js",
+        "quote": "this.camera.position.z = 75;",
+        "supports": "Documents the baseline camera placement that the existing OrbitControls operate on."
+      },
+      {
+        "path": "dist_github/app.js",
+        "quote": "this.gridHelper = new THREE.GridHelper(100, 40, 0xdddddd, 0xdddddd);",
+        "supports": "Shows the existing line-grid at y=0, which is not a solid ground plane and motivates the requested ground plane."
+      },
+      {
+        "path": "dist_github/app.js",
+        "quote": "this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);",
+        "supports": "Confirms the existing orbit controls that must remain functional after the edit."
+      }
+    ],
+    "task": {
+      "title": "Pause, step, and ground the explosion demo",
+      "family": "animation_data",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "I've been playing with the explosion demo and I'd like to be able to freeze it and step through the animation slowly, so I can see how the flames grow and fade. Could you add a pause button and a step button? When paused, nothing should move; each step should nudge the animation forward by a small fixed amount. Also, the fire looks like it's floating in empty space — I'd love a simple solid ground plane at y=0 so it feels grounded, and the flames shouldn't sink below it. Please keep the existing orbit controls working, and make the restart button put everything back to the beginning, including clearing the pause. Thanks!",
+      "source_rationale": "The baseline is a browser-based explosion animation with a requestAnimationFrame loop, OrbitControls, and a GridHelper. Adding pause/step controls exercises deterministic animation state, while adding a ground plane and clamping flame y-positions exercises spatial constraints. The task is text-only because all required behavior can be described and checked through scene state and animation timing.",
+      "baseline_observations": [
+        "The demo runs a continuous requestAnimationFrame loop that calls ExplosionController.update with a delta time clamped to 1000/65 ms.",
+        "The scene contains a THREE.GridHelper at y=0 and THREE.OrbitControls for camera navigation.",
+        "There is no pause or step control; the explosion animation runs continuously from page load.",
+        "There is no solid ground-plane mesh and no explicit y-clamping that prevents flame meshes from moving below y=0."
+      ],
+      "candidate_inputs": [
+        "Frozen repository snapshot at commit 52b75e8685694a9cb320be7d827ba2b1b546002f.",
+        "index.html: the browser entry point that loads three.js r79, Stats.js, dat.GUI, jQuery, and dist_github/app.js.",
+        "dist_github/app.js: the pre-built bundle containing Renderer, Controller, ExplosionController, and the animation loop.",
+        "src/main.ts and the src/ TypeScript sources: the readable source for the same behavior, available for reference or rebuild."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "When paused, nothing should move",
+          "action": "Load the demo, click the new pause control, record the world positions of several flame meshes, wait about one second, and record them again.",
+          "expected": "The flame mesh positions remain unchanged while paused; no visible animation continues.",
+          "observation": "animation",
+          "tolerance": "qualitative (no visible movement; positions unchanged)",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "each step should nudge the animation forward by a small fixed amount",
+          "action": "While paused, click the step control once, record the animation time or flame positions, then click step again and compare the change.",
+          "expected": "Each step advances the animation by a small, consistent amount; the scene changes but does not jump to a different state.",
+          "observation": "animation",
+          "tolerance": "qualitative (consistent step size)",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "a simple solid ground plane at y=0",
+          "action": "Inspect the live scene for a horizontal plane mesh whose world y-position is 0.",
+          "expected": "A ground-plane mesh exists at y=0 and is oriented horizontally (for example, a PlaneGeometry rotated -PI/2 about X).",
+          "observation": "geometry",
+          "tolerance": "y within 0.01 units of 0",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "the flames shouldn't sink below it",
+          "action": "Run the simulation for several seconds, including through spawn and float phases, and check the world y-position of every flame mesh.",
+          "expected": "No flame mesh has a world y-position below the ground plane.",
+          "observation": "transforms",
+          "tolerance": "y >= -0.01 units",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "keep the existing orbit controls working, and make the restart button put everything back to the beginning",
+          "action": "Drag with the left mouse button to orbit the camera, then click the existing restart button while paused or running.",
+          "expected": "OrbitControls still rotate the camera, and restart resets the explosion to its initial state and clears the pause state.",
+          "observation": "camera",
+          "tolerance": "qualitative",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Serve the repository over a local static HTTP server and provide local copies of the CDN dependencies (three.js r79, Stats.js, dat.GUI, jQuery) so the demo runs without runtime network access. The evaluator may need a temporary test hook to access the THREE.Scene and flame meshes; this hook is not part of the candidate requirement. For T01/T02, compare flame mesh world positions or a deterministic animation-time value before and after pause/step. For T03, look for a Mesh with PlaneGeometry (or equivalent) at y=0. For T04, sample flame mesh world y-positions over time. For T05, verify OrbitControls still respond and that restart clears pause and returns the animation to its initial state.",
+      "preparation_requirements": [
+        "Vendor or otherwise provide local copies of three.js r79, Stats.js r16, dat.GUI 0.6.2, and jQuery 2.2.4 so index.html runs without runtime network access.",
+        "Serve the repository root over a local static HTTP server so index.html and dist_github/app.js load correctly.",
+        "If the candidate edits TypeScript sources, rebuild the bundle with the repository's Grunt/TypeScript/Webpack toolchain; otherwise allow direct edits to dist_github/app.js."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "The baseline flame y-positions were not exhaustively inspected; the ground-plane clamp requirement is authored, not observed.",
+        "The exact visual appearance of the ground plane and the step size are intentionally left qualitative for this casual variation."
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

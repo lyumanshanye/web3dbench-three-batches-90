@@ -1,0 +1,188 @@
+{
+  "group": "rollout",
+  "number": 1,
+  "id": "88854d9f-5e35-50fc-a51b-d26d83d52592",
+  "title": "Cube-Face Pano Picker",
+  "instruction": "Build a standalone Three.js page called “Cube-Face Pano Picker” in the provided clean starter. Use only local code and procedural geometry; do not load images, textures, models, or network assets. The page must render a live 3D scene and use pointer raycasting, not HTML overlays, for face/tile selection.\n\n1. Create a cube of side 20 units centered at the origin, with six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10). Each face is a 20×20 PlaneGeometry whose front side points toward the origin. Give each face a distinct solid color. On each face, draw a 4×4 grid of thin line segments (tile borders) in a contrasting color; the grid must be part of the 3D scene, not a CSS overlay. A 4×4 cell grid uses 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face); you may implement each face's grid as a single LineSegments object or separate line objects. When viewed from the origin, each face’s local +x is right and local +y is up.\n\n2. Place the PerspectiveCamera at (0,0,0). Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°. Yaw is in [0,360), pitch in [-85,85], fov in [30,100]. Mouse drag changes yaw/pitch; wheel changes fov. Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo. Use a crosshair at the exact canvas center.\n\n3. On pointer move and on click, raycast from the camera through the pointer position against the six face meshes. If a face is hit, compute tile indices from the intersection UV: col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4)), with row 0 at the bottom. Report the hit as `<face>-<col>-<row>` (e.g. `f-2-2`) in a visible status line. If no face is hit, report `none`. The center crosshair must use the same picking path as the pointer.\n\n4. Expose `window.set_view(yaw, pitch, fov)` to set the camera view deterministically (normalizing/clamping as above) and `window.get_state()` to return a JSON object with numeric `yaw`, `pitch`, `fov`, and string `lastPick`. `set_view` must update the camera immediately and re-run center picking. `get_state` must reflect the current values.\n\n5. Keep the scene interactive and deterministic: no random values, no time-based animation, and no external assets. The page must work from a static local server.\n",
+  "type": "creation",
+  "source": "avansel/viewer",
+  "cohort": "github",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 55.0,
+    "browser_calls": 186,
+    "end_to_end_Q_vlm": 55.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-32-585Z.jpeg",
+          "evidence/page-2026-11-27T19-25-39-930Z.jpeg",
+          "evidence/page-2026-11-27T19-31-48-328Z.jpeg"
+        ],
+        "reason": "A main interactive flow works, but substantial required contracts fail: front/back face names are reversed, the specified center picks fail, pointer picking is vertically offset, and the visible grid is missing its outer segments.",
+        "score": 2
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-31-48-328Z.jpeg",
+          "evidence/page-2026-11-27T19-30-20-107Z.jpeg",
+          "evidence/page-2026-11-27T19-25-58-572Z.jpeg"
+        ],
+        "reason": "Single actions work and repeated drag/wheel operations remain responsive, but picking is offset from the visible grid, the required front/back center picks are reversed, and recovery after set_view does not reliably produce the correct center tile.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-32-585Z.jpeg",
+          "evidence/page-2026-11-27T19-25-39-930Z.jpeg",
+          "evidence/page-2026-11-27T19-29-57-678Z.jpeg"
+        ],
+        "reason": "The initial and rotated views demonstrate coherent inward-facing cube depth, occlusion, and perspective, but faces are mislabeled relative to the required axes and the 4x4 grid omits its outer edges. Camera state and the visible face arrangement otherwise remain consistent.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-56-328Z.jpeg",
+          "evidence/page-2026-11-27T19-31-44-717Z.jpeg"
+        ],
+        "reason": "Desktop and mobile views load and remain interactive, repeated drag/wheel and reload checks do not crash, and local resources return 200 with no application console errors. The mobile heading clip is a local nonblocking layout issue.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-56-328Z.jpeg",
+          "evidence/page-2026-11-27T19-29-57-678Z.jpeg"
+        ],
+        "reason": "Typography, the dark readout, crosshair, distinct face colors, and full-screen perspective form a coherent picker presentation, and tile feedback is legible. The remaining local defect is the mobile title being clipped by the readout.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 16
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-4d278337486c",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10)",
+        "action": "Inspect the live scene graph and verify there are six face meshes named f, b, l, r, u, d, each a 20×20 plane at the specified axis position with its front side facing the origin.",
+        "expected": "Six named face meshes exist at z=±10, x=±10, y=±10; each plane is 20×20 and inward-facing. (Tolerance: exact names and positions; plane size within 0.01 units)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°.",
+        "action": "Load the page and call window.get_state(); read yaw, pitch, and fov.",
+        "expected": "yaw=0, pitch=0, fov=70. (Tolerance: exact numeric equality)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "Report the hit as `<face>-<col>-<row>` (e.g. `f-2-2`)",
+        "action": "Call window.set_view(0,0,70), then read window.get_state().lastPick.",
+        "expected": "lastPick is `f-2-2` because the center ray hits the front face at UV (0.5,0.5). (Tolerance: exact string match)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T04",
+        "requirement": "col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4))",
+        "action": "Call window.set_view(180,0,70), then read window.get_state().lastPick.",
+        "expected": "lastPick is `b-2-2` because the center ray hits the back face at UV (0.5,0.5). (Tolerance: exact string match)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo.",
+        "action": "Call window.set_view(400,100,200), then read window.get_state().",
+        "expected": "yaw=40, pitch=85, fov=100. (Tolerance: exact numeric equality)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T06",
+        "requirement": "A 4×4 cell grid uses 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face)",
+        "action": "Inspect each face's grid geometry and count line segments/vertices, not line objects; a single LineSegments object per face is acceptable.",
+        "expected": "Each face's grid geometry contains 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face, 60 total); line color differs from face color. (Tolerance: exact segment count; one LineSegments object per face allowed; line color differs from face color)",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ],
+    "required_functions": [
+      {
+        "name": "set_view",
+        "signature": "set_view(yaw: number, pitch: number, fov: number): void",
+        "description": "Sets camera yaw, pitch, and fov with yaw modulo normalization and pitch/fov clamping, then immediately re-runs center picking.",
+        "returns": "void"
+      },
+      {
+        "name": "get_state",
+        "signature": "get_state(): { yaw: number, pitch: number, fov: number, lastPick: string }",
+        "description": "Returns the current camera yaw, pitch, fov, and the last face/tile pick string.",
+        "returns": "object"
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-github100-rollouts/creation-4d278337486c/site/index.html",
+  "preview_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+  "source_url": "https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6",
+  "author_origin": "Web3DBench/dev/synthesis-ecc8882-100-20261127/generation-topup/samples/creation-4d278337486c/result.json",
+  "author_status": "draft"
+}

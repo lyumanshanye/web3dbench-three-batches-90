@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frost Refraction Bench</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 13 / 30</p><h1>Frost Refraction Bench</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">75/100</span></p>
+<p class="muted">静态预览加载检查通过；功能评分另列。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/creation-878fd8327ed6/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>Build a self-contained Three.js browser page called “Frost Refraction Bench” using the clean starter. Do not load models, images, textures, fonts, or network resources; all geometry and noise must be procedural.
+
+1. Render a background scene of five solid-colored boxes (one central box 1.2×1.2×1.2 at origin, four satellite boxes 0.6×0.6×0.6 at (±2, 0.4, ±1.5)) into a WebGLRenderTarget sized to the canvas. Then draw a full-screen quad with `new THREE.PlaneGeometry(2, 2)` and a custom ShaderMaterial that samples that render target. The quad must cover the viewport exactly.
+
+2. In the fragment shader, generate a procedural normal perturbation with a GLSL value-noise function (hash + smooth interpolation) at two UV scales: 3.0 and 11.0. Mix the two noise gradients 0.65/0.35, normalize the result, and use it as the ice normal N. No image textures are allowed.
+
+3. Refract the background: V = normalize(vec3(uv - 0.5, 1.0)); R = refract(-V, N, 1.0/1.31); sample the background at uv + R.xy * thickness. `thickness` is a uniform with default 0.06 and range 0.0–0.2. Compute Fresnel with F0 = ((1.31-1)/(1.31+1))^2 and F = F0 + (1-F0)*pow(1-max(dot(N, -V), 0.0), 5.0); mix the refracted color with the unrefracted color by clamp(F * 0.8, 0.0, 1.0).
+
+4. Maintain a frost mask from up to 8 paint stamps. Each stamp has (u, v, radius, age). On pointer down or drag on the canvas, add a stamp at the pointer UV with radius 0.18 and age 0. If a ninth stamp is added, discard the oldest stamp. Each frame add dt (elapsed seconds) to every age. The mask at any UV is the maximum over stamps of `(1.0 - smoothstep(radius*0.35, radius, d)) * exp(-0.002 * age) * interior`, where d is the aspect-corrected distance (multiply u by aspect before subtracting) and interior = smoothstep(0.0, 0.12, min(u, 1-u, v, 1-v)). The mask mixes the final color toward vec3(0.82, 0.92, 1.0) and multiplies the normal perturbation by (1.0 + 0.5 * mask).
+
+5. Add a tilt slider with range -1..1 and default 0. It rotates the view vector around Y by tilt * 0.35 radians before refraction. Add a “Clear” button that removes all stamps and resets tilt to 0.
+
+6. Expose two top-level functions: `window.add_stamp(u, v)` adds a stamp at the given UV with radius 0.18 and age 0; `window.log_frost_state()` returns a JSON object `{ stampCount, tilt, thickness, maskAtCenter }`, where `maskAtCenter` is the CPU-computed mask at UV (0.5, 0.5) using the same formula and current stamp ages, rounded to 4 decimal places. The page must make no network requests after load.
+</pre>
+
+<p>来源：github takuma-hmng8/frozen · 类型：creation</p>
+<p class="muted">案例 ID：e451eb2c-4ac9-515d-8bb7-045ae08486fc</p>
+<details><summary>评分 75/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：NOT_EVALUATED</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>3/4</td><td>Core rendering, stamping, decay, tilt, thickness controls, exposed helpers, and reload work. Clear fails to reset refraction, a specific requested reset-state omission. Shader construction and exact noise weights were not observable.</td></tr><tr><td>交互体验</td><td>3/4</td><td>Painting, dragging, the 8-stamp flow, slider boundaries, keyboard focus, and reload are reliable. Clear provides recovery for stamps and tilt but leaves the refraction setting unchanged, a local reset discrepancy.</td></tr><tr><td>三维表现</td><td>3/4</td><td>The five-box scene is coherent in its fixed perspective view, with visible depth and occlusion. Refraction and tilt create meaningful optical offsets, though the mobile crop largely hides the satellite boxes and the frozen glass suppresses some vivid background detail.</td></tr><tr><td>实现稳定性</td><td>3/4</td><td>Desktop, mobile, repeated painting, slider boundaries, Clear, and reload showed no crashes, freezes, or console errors, and resources loaded locally. The Clear-state mismatch is a repeat/reset defect that keeps this below the highest stable-flow anchor.</td></tr><tr><td>视觉设计</td><td>3/4</td><td>The dark optical-study treatment is coherent and readable, and the frost interaction visibly connects to the typography and palette. Local issues include title/box overlap and heavy mobile cropping of the satellite geometry.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-878fd8327ed6&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T03&quot;,
+    &quot;T04&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;draw a full-screen quad with `new THREE.PlaneGeometry(2, 2)`&quot;,
+      &quot;action&quot;: &quot;Inspect the live scene graph and confirm a mesh with PlaneGeometry(2, 2) is rendered as the final full-screen pass.&quot;,
+      &quot;expected&quot;: &quot;A full-screen quad mesh exists with geometry parameters width=2 and height=2, and it covers the viewport. (Tolerance: exact geometry: width 2, height 2)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;`thickness` is a uniform with default 0.06 and range 0.0–0.2.&quot;,
+      &quot;action&quot;: &quot;Read the ShaderMaterial uniform value, then set it to 0.0 and 0.2 and observe the background refraction offset change.&quot;,
+      &quot;expected&quot;: &quot;thickness defaults to 0.06; at 0.0 the refracted sample equals the base UV, and at 0.2 the offset is visibly larger. (Tolerance: ±0.005 UV offset)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;On pointer down or drag on the canvas, add a stamp at the pointer UV with radius 0.18 and age 0.&quot;,
+      &quot;action&quot;: &quot;Click the canvas center, then call window.log_frost_state() and inspect stampCount and maskAtCenter.&quot;,
+      &quot;expected&quot;: &quot;stampCount becomes 1 and maskAtCenter is 1.0000 at the center immediately after the click, because d=0 makes (1.0 - smoothstep(radius*0.35, radius, d)) = 1 and age=0 makes exp(-0.002 * age) = 1. (Tolerance: stampCount exactly 1; maskAtCenter ±0.0001)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;Each frame add dt (elapsed seconds) to every age.&quot;,
+      &quot;action&quot;: &quot;Add a stamp at the center, wait 2.0 seconds, then call window.log_frost_state() and compare maskAtCenter to the initial value.&quot;,
+      &quot;expected&quot;: &quot;maskAtCenter decays to approximately exp(-0.004) = 0.9960 of its initial value, using the exp(-0.002 * age) factor with age=2.0. (Tolerance: ±0.01 absolute)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;The page must make no network requests after load.&quot;,
+      &quot;action&quot;: &quot;Open the browser network panel, reload the page, and interact with the canvas, slider, and Clear button.&quot;,
+      &quot;expected&quot;: &quot;No network requests are issued after the initial document and local module load. (Tolerance: zero requests)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;`window.log_frost_state()` returns a JSON object `{ stampCount, tilt, thickness, maskAtCenter }`&quot;,
+      &quot;action&quot;: &quot;Call window.log_frost_state() and inspect the returned value directly as an object; do not JSON.parse it.&quot;,
+      &quot;expected&quot;: &quot;The returned value is an object (not a string) containing exactly the keys stampCount, tilt, thickness, and maskAtCenter with numeric values. (Tolerance: exact key set)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T07&quot;,
+      &quot;requirement&quot;: &quot;Mix the two noise gradients 0.65/0.35, normalize the result, and use it as the ice normal N.&quot;,
+      &quot;action&quot;: &quot;Inspect the fragment shader source for two noise scales (3.0 and 11.0) and the 0.65/0.35 mix weights.&quot;,
+      &quot;expected&quot;: &quot;The shader contains both noise scales and mixes them with weights 0.65 and 0.35 before normalizing. (Tolerance: exact weights 0.65 and 0.35)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;,
+        &quot;T07&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;,
+        &quot;T07&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;add_stamp&quot;,
+      &quot;signature&quot;: &quot;window.add_stamp(u: number, v: number): void&quot;,
+      &quot;description&quot;: &quot;Adds a frost paint stamp at normalized UV (u, v) with radius 0.18 and age 0; discards the oldest stamp if already 8.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;log_frost_state&quot;,
+      &quot;signature&quot;: &quot;window.log_frost_state(): { stampCount: number, tilt: number, thickness: number, maskAtCenter: number }&quot;,
+      &quot;description&quot;: &quot;Returns a JSON-serializable object (not a string) snapshot of the frost state, with maskAtCenter computed on the CPU at UV (0.5, 0.5) using the same mask formula and rounded to 4 decimals.&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

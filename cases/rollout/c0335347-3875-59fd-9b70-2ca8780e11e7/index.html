@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Click-to-focus planet camera with raycast picking</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 06 / 30</p><h1>Click-to-focus planet camera with raycast picking</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">75/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/editing-7d897f4e2cae/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>I&#x27;d like to be able to click a planet in the solar system and have the camera glide over to it, keeping that planet centered while it keeps orbiting. Once I&#x27;m focused on a planet, dragging should orbit around that planet instead of the Sun. Clicking the Sun or empty space should take me back to the original wide view. Please use raycasting against the body spheres so clicks only count when I actually hit a body, and don&#x27;t break the existing speed slider or show-path toggle. To make it easy to check, expose `window.getFocusState()` returning the focused body&#x27;s name (or null), the camera position, the focused body&#x27;s world position as `targetPosition`, and the screen positions of the clickable bodies; the `bodies` list should include the Sun and every planet.
+</pre>
+
+<p>来源：github ankitjha2603/solar-system3D · 类型：editing</p>
+<p class="muted">案例 ID：c0335347-3875-59fd-9b70-2ca8780e11e7</p>
+<details><summary>评分 75/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>3/4</td><td>Core focus, ongoing orbit tracking, planet-relative drag, empty/Sun recovery, and the required getFocusState contract work. The minor omission is that after a planet-focused drag the body does not remain consistently centered, and body-pick coordinates occasionally miss the apparent rendered body.</td></tr><tr><td>交互体验</td><td>3/4</td><td>The primary click-focus, repeated focus, orbit tracking, empty/Sun reset, Show path, speed, and mobile control collapse all work. Local issues include misses when clicking a freshly reported body location and a focused drag that displaces the planet from center.</td></tr><tr><td>三维表现</td><td>3/4</td><td>Key views have coherent planetary geometry, rings, orbit paths, lighting, depth, and occlusion. Local spatial defects appear in focused body coordinates and post-drag framing: earlier reads and screenshots sometimes disagreed with the reported location, and Earth and Jupiter could remain off-center in screenshots despite later reads being centered.</td></tr><tr><td>实现稳定性</td><td>3/4</td><td>Desktop/mobile rendering, control collapse, repeated focus, recovery, and reload remained usable with no console errors or failed core resources. The focused drag framing issue is a repeatable local nonblocking defect.</td></tr><tr><td>视觉设计</td><td>3/4</td><td>Composition, colors, textures, lit crescents, orbit lines, and ring geometry form a coherent solar-system expression. The tiny control typography and occasional off-center focused composition are local visual weaknesses.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;editing-7d897f4e2cae&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;click a planet in the solar system and have the camera glide over to it&quot;,
+      &quot;action&quot;: &quot;Load the app, call window.getFocusState(), choose a planet entry (e.g. the one named Earth) from bodies, click at its x/y, then call getFocusState() again.&quot;,
+      &quot;expected&quot;: &quot;target equals that body&#x27;s name; targetPosition is at the body&#x27;s world position; camera is closer to the body than the baseline overview. (Tolerance: qualitative: target name exact; targetPosition within a small visual tolerance of the body center; camera distance clearly less than baseline overview.)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;keeping that planet centered while it keeps orbiting&quot;,
+      &quot;action&quot;: &quot;After focusing a planet, let the animation loop advance, call getFocusState() twice, and compare targetPosition and the body&#x27;s screen position.&quot;,
+      &quot;expected&quot;: &quot;target remains the same body; targetPosition changes as the body orbits; the body&#x27;s screen position stays near the viewport center. (Tolerance: qualitative: target unchanged; targetPosition changes; body remains near viewport center.)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;Clicking the Sun or empty space should take me back to the original wide view&quot;,
+      &quot;action&quot;: &quot;Focus a planet, then click an empty canvas point first; read getFocusState(). Then focus a planet again and click the Sun&#x27;s screen position from bodies; read getFocusState() after each.&quot;,
+      &quot;expected&quot;: &quot;After the empty-space click, target is null and camera returns to the original wide overview; after the Sun click, target is null and camera returns to the original wide overview. (Tolerance: qualitative: target null; camera position near the original overview within a reasonable visual tolerance.)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;dragging should orbit around that planet instead of the Sun&quot;,
+      &quot;action&quot;: &quot;Focus a planet, record camera, simulate a drag on the canvas, read camera and target.&quot;,
+      &quot;expected&quot;: &quot;camera position changes while target remains the focused body. (Tolerance: qualitative: camera position changes; target unchanged.)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;don&#x27;t break the existing speed slider or show-path toggle&quot;,
+      &quot;action&quot;: &quot;Toggle the existing &#x27;Show path&#x27; checkbox and move the &#x27;speed&#x27; slider; verify the checkbox and slider DOM state change, and compare body screen positions over a short interval at two speed settings.&quot;,
+      &quot;expected&quot;: &quot;The &#x27;Show path&#x27; checkbox toggles its checked state and the speed slider value changes; changing the speed visibly changes how fast bodies move. (Tolerance: qualitative: existing GUI controls remain functional and speed affects body motion.)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;getFocusState&quot;,
+      &quot;signature&quot;: &quot;window.getFocusState()&quot;,
+      &quot;description&quot;: &quot;Returns the current focus state, the focused body&#x27;s world position, and pickable body screen positions for evaluation.&quot;,
+      &quot;returns&quot;: &quot;Object: { target: string|null, camera: [number,number,number], targetPosition: [number,number,number], bodies: Array&lt;{ name: string, x: number, y: number }&gt; }; targetPosition is the focused body&#x27;s world position, and bodies includes the Sun and every planet.&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

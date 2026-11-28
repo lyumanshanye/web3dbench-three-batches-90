@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 11,
+  "id": "17486a0f-f71e-5fc5-8463-957dadbad009",
+  "title": "Hive Builders Collective",
+  "instruction": "Create a Three.js cooperative hive-building toy where glowing hexagonal cells float in a dark violet void. Small bold worker drones fly in from the edges carrying luminous tiles; the player directs where each tile snaps into the growing honeycomb, and connected regions flare with energy. Aim for vivid contrast, punchy snapping feedback, and a communal sense of assembling something larger together.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "2f226eae87c61be151a22e10286c69ed80d2819a29848317f3e4a337573c85d9",
+  "preview_url": "open/17486a0f-f71e-5fc5-8463-957dadbad009/site/index.html",
+  "preview_bytes": 584902,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "用 Three.js 创建一个合作蜂巢建造玩具：发光的六边形巢室漂浮在深紫色虚空中。小巧醒目的工蜂无人机从边缘飞入，携带发光瓦片；玩家指挥每块瓦片嵌入不断生长的蜂巢，连通的区域会闪耀能量。追求鲜明对比、干脆的嵌入反馈，以及共同拼筑更大作品的集体感。\n"
+}

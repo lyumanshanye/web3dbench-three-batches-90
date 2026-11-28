@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blob Tide Scrubber</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 09 / 30</p><h1>Blob Tide Scrubber</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">86.2/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/creation-5a9e9ded9418/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>I&#x27;d love a little Three.js page where a handful of gooey blobs drift around and melt into each other, like a lava lamp I can steer. Let me drag to orbit and scroll to zoom. Give me a play/pause button and a scrubber so I can drag through the motion by hand, and make the motion driven purely by that time value rather than by wall-clock time, so the same moment always gives me the same shapes. I also want a small readout that tells me how many blobs are in the scene and how big the merged surface is — showing the merged surface&#x27;s bounding-box dimensions in scene units as three numbers (width, height, depth) is fine. Keep everything procedural, with no models or textures to download, and let me add or remove blobs with a slider.
+</pre>
+
+<p>来源：github juniorxsound/Metaball_Simulation · 类型：creation</p>
+<p class="muted">案例 ID：25c36d8b-d21c-5ea8-9b1d-9617bc972a67</p>
+<details><summary>评分 86.2/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>4/4</td><td>All stated requirements delivered: procedural gooey drifting blobs, orbit drag, scroll zoom, play/pause, scrubber with time-only motion, blob count/size readout with three scene-unit numbers, and 2-12 blob slider.</td></tr><tr><td>交互体验</td><td>3/4</td><td>Core sequences (scrub reverse, pause/resume) are exact and deterministic, blob slider works at both bounds; orbit/zoom works but loses the subject and camera recovery is not natural.</td></tr><tr><td>三维表现</td><td>3/4</td><td>Gooey merged surface reads well in 3D with correct occlusion and specular lighting; but orbiting reveals stitching/seam artifacts between blobs and the camera target drifts so the subject can leave the frame.</td></tr><tr><td>实现稳定性</td><td>4/4</td><td>Reloads and repeated operations stable on desktop and mobile; only a non-blocking favicon 404 in console; screenshots occasionally slow but no freezes or crashes.</td></tr><tr><td>视觉设计</td><td>4/4</td><td>Cohesive dark lava-lamp aesthetic: soft pink glow, subtle starfield, lime accent, clean type hierarchy that adapts well to mobile; controls communicate state clearly.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-5a9e9ded9418&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;make the motion driven purely by that time value rather than by wall-clock time&quot;,
+      &quot;action&quot;: &quot;Pause playback, record the merged surface&#x27;s world-space bounding box, scrub to t = 2.0 s, then scrub to t = 5.0 s and back to t = 2.0 s, and compare the two samples taken at t = 2.0 s.&quot;,
+      &quot;expected&quot;: &quot;Both samples at t = 2.0 s produce the same bounding-box min/max values and the same vertex count, showing the surface depends only on the scrub time and not on how long the page has been open. (Tolerance: exact: max component difference &lt;= 1e-4 scene units)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;Give me a play/pause button and a scrubber&quot;,
+      &quot;action&quot;: &quot;Press play, let the animation run for about one second, press pause, capture the scrub time and the surface bounding box, wait two seconds of wall-clock time, then capture both again; finally press play again and capture the scrub time after about half a second of running.&quot;,
+      &quot;expected&quot;: &quot;While paused, the scrub time and the surface bounding box are unchanged between the two captures; after pressing play again the scrub time advances from the captured paused value (and the surface bounding box changes with it), confirming playback resumes from that same time value. (Tolerance: exact: no change in reported time or bounding box beyond 1e-4 while paused; resumed time must increase by more than 0.05 s)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;a small readout that tells me how many blobs are in the scene and how big the merged surface is&quot;,
+      &quot;action&quot;: &quot;Read the blob-count value shown in the readout, move the blob slider to a different value, and read the readout again.&quot;,
+      &quot;expected&quot;: &quot;The readout&#x27;s blob count always equals the current slider value, and the readout also shows numeric surface size values in scene units. (Tolerance: exact integer match for the blob count)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;showing the merged surface&#x27;s bounding-box dimensions in scene units as three numbers&quot;,
+      &quot;action&quot;: &quot;Compute the world-space bounding box of the merged surface mesh from the live scene and compare its width, height and depth against the three size numbers printed in the readout, in the same order.&quot;,
+      &quot;expected&quot;: &quot;The readout&#x27;s three size numbers agree with the mesh bounding-box width, height and depth in scene units, and the box is non-degenerate on all three axes. (Tolerance: within 2% or 0.01 scene units, whichever is larger, per axis)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;Let me drag to orbit and scroll to zoom&quot;,
+      &quot;action&quot;: &quot;Drag horizontally across the canvas, then scroll the wheel over the canvas, sampling the camera state before and after each gesture.&quot;,
+      &quot;expected&quot;: &quot;Dragging changes the camera azimuth around the blob cluster and scrolling changes the camera distance, with the cluster remaining in view after both gestures.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

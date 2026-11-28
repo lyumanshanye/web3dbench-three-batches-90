@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 21,
+  "id": "7f908f10-2a7c-5166-86b9-3ae39cf96291",
+  "title": "Action Camera Comparison Hub",
+  "instruction": "Design a Three.js comparison hub for a line of compact action cameras. Show three rugged models in a dynamic 3D arrangement, and let visitors select one to highlight while a readable spec panel updates with stabilization, waterproofing, and recording details. A secondary view can reveal the camera rotated to show mounts and buttons. Use a bright sporty palette, dramatic but clean lighting, and motion that conveys speed and durability without overwhelming the information.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "96adff4f812ba433953d4a8d024d58f0682771bb262ea47e4bc00c788d34a083",
+  "preview_url": "open/7f908f10-2a7c-5166-86b9-3ae39cf96291/site/index.html",
+  "preview_bytes": 640216,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "为一个紧凑型运动相机系列设计 Three.js 对比中心。在动态的 3D 布局中展示三款坚固机型，让访客选择其中一款进行高亮，同时清晰易读的规格面板更新防抖、防水和录制细节。次级视图可展示旋转后的相机，露出安装接口和按键。使用明亮运动感配色、戏剧化但干净的灯光，以及传达速度与耐用性的运动，同时不压过信息。\n"
+}

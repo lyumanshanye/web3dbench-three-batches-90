@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7c9a5" />
+    <title>HUMMING YARD — Steel Drum Plaza</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f26a3d'/><ellipse cx='32' cy='25' rx='20' ry='12' fill='%23ffc43d'/><path d='M12 25v14c0 7 9 12 20 12s20-5 20-12V25' fill='%23e4472b'/><ellipse cx='32' cy='25' rx='13' ry='7' fill='%23fff3d6'/></svg>" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/66b70fd3-15af-5526-a622-4bc0944b7491/site/assets/index-Ckhou_Ks.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/66b70fd3-15af-5526-a622-4bc0944b7491/site/assets/index-i0zf1ZOH.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive steel drum plaza"></canvas>
+      <div id="vignette"></div>
+
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div>
+            <h1>HUMMING<br />YARD</h1>
+            <p>Open-air steel drum plaza</p>
+          </div>
+        </div>
+        <div class="sound-readout">
+          <span class="live-dot"></span>
+          <span id="sound-state">SOUND ON</span>
+          <button id="mute" title="Toggle sound" aria-label="Toggle sound">♪</button>
+        </div>
+      </header>
+
+      <aside class="pulse-meter" aria-hidden="true">
+        <span class="meter-label">GROOVE</span>
+        <div class="meter-bars" id="meter-bars"></div>
+        <span class="meter-count" id="loop-count">00</span>
+      </aside>
+
+      <section class="intro" id="intro">
+        <span class="eyebrow">No. 04 · Afternoon session</span>
+        <h2>Make the<br /><em>yard sing.</em></h2>
+        <p>Step up to a drum and strike it. Each hit starts a loop and sends a pulse through the rigging.</p>
+        <button id="enter" class="enter">Wander in <span>→</span></button>
+      </section>
+
+      <div id="hit-prompt" class="hit-prompt">
+        <span class="key">E</span>
+        <div><strong id="prompt-name">Low Tenor</strong><small>strike drum</small></div>
+      </div>
+
+      <div id="toast" class="toast"><span></span></div>
+
+      <footer class="dock">
+        <div class="help"><span class="key">WASD</span> move <span class="key">SHIFT</span> run <span class="key">E</span> strike <span class="key">M</span> mute</div>
+        <div class="progress-wrap" aria-label="Groove progress">
+          <div class="progress-label"><span>RIG PULSE</span><b id="progress-text">5 DRUMS IDLE</b></div>
+          <div class="progress"><i id="progress-fill"></i></div>
+        </div>
+        <button class="reset" id="reset">Reset groove</button>
+      </footer>
+
+      <div id="crosshair"><span></span></div>
+      <div id="loading"><div class="load-disc"></div><span>TUNING THE YARD</span></div>
+      <div class="drag-hint" id="drag-hint">DRAG TO LOOK AROUND</div>
+    </div>
+  </body>
+</html>

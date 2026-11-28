@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crosshair Pick Probe for the TPS Demo</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">① 新管线造题草稿 · 02 / 30</p><h1>Crosshair Pick Probe for the TPS Demo</h1>
+<p><span class="badge">造题草稿 · 未接该次草稿的 rollout</span> <span class="badge">未评分</span></p>
+<p class="muted">这批是 400 请求试跑中的草稿，不存在对应的已生成网页。</p><p><span class="unavailable">没有可用的作品网页</span></p>
+<h2>题目原文</h2><pre>**Goal:** Add a deterministic crosshair picking probe to the existing TPS demo without disturbing the current scene, controls, or player.
+
+**Context:** `demo/src/App.tsx` renders a single `&lt;Canvas&gt;` with `&lt;OrbitControls /&gt;`, a screen-center crosshair overlay, `&lt;Physics&gt;`, `&lt;Environment /&gt;`, and `&lt;Player /&gt;`. The Canvas sets only `camera={{zoom: 2}}`, so the React Three Fiber default `PerspectiveCamera` starts at world position `(0, 0, 5)` looking at the origin; the screen-center ray therefore points along `-Z`.
+
+**Requirements:**
+
+1. Create `demo/src/PickProbe.tsx` exporting a `PickProbe` component and mount it inside the existing `&lt;Canvas&gt;` in `demo/src/App.tsx`. Keep all existing children. The probe must render and function independently of the character model; wrap the existing `&lt;Player&gt;` in `&lt;Suspense fallback={null}&gt;` so a missing remote model cannot block the probe.
+
+2. The probe renders a `THREE.Group` of five axis-aligned box targets, each `1 × 1 × 1` world units, with fixed IDs and initial centers: `alpha (0,0,0)`, `beta (2,0,0)`, `gamma (-2,0,0)`, `delta (0,2,0)`, `epsilon (0,-2,0)`. Set each mesh&#x27;s `userData.id` to its ID.
+
+3. Every frame, cast a ray from the main camera through screen center (NDC `(0,0)`) with `THREE.Raycaster.setFromCamera`, intersecting only the probe group, and track the nearest hit.
+
+4. Expose `window.log_pick()` returning a JSON-serializable object `{ hit, id, distance, camera, direction }`: `distance` is the nearest intersection distance rounded to 3 decimals (or `null`), `id` is the hit target ID (or `null`), `camera` is the camera world position `[x,y,z]`, and `direction` is the normalized ray direction `[x,y,z]`.
+
+5. Expose `window.set_probe_target(id, x, y, z)` to move a target&#x27;s center to a world position, and `window.reset_probe()` to restore all five initial positions.
+
+6. Display the current result in an HTML overlay element with `id=&quot;pick-hud&quot;` (for example `alpha @ 4.500` or `none`), updated each frame.
+
+**Acceptance:** With the default camera, `log_pick()` must report `alpha` at distance `4.5`. After `set_probe_target(&quot;alpha&quot;,5,0,0)` and `set_probe_target(&quot;beta&quot;,0,0,-2)`, it must report `beta` at `6.5`. After moving `beta` off-axis, it must report no hit. `reset_probe()` must restore the initial `alpha @ 4.5` result.</pre>
+
+<p>来源： Soham1803/TPS-Controls · 类型：editing</p>
+<p class="muted">案例 ID：editing-aaa0c74cde63</p>
+<details><summary>评分 未评分 · 展开五维评分和验收规则</summary>
+<p>运行：未评测 · 三维：未评测 · 必做：未评测</p>
+<p>本题没有有效的作品质量评分。未评分不等于 0 分。</p>
+<details><summary>Specific rubric / 具体检查项</summary><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;With the default camera, `log_pick()` must report `alpha` at distance `4.5`.&quot;,
+    &quot;action&quot;: &quot;Load the demo without interacting with OrbitControls, then call `window.log_pick()`.&quot;,
+    &quot;expected&quot;: &quot;Returns `{ hit: true, id: \&quot;alpha\&quot;, distance: 4.5 }` with camera `[0,0,5]` and direction `[0,0,-1]`.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;distance within +/-0.01; id exact; camera/direction within +/-0.01&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;After `set_probe_target(\&quot;alpha\&quot;,5,0,0)` and `set_probe_target(\&quot;beta\&quot;,0,0,-2)`, it must report `beta` at `6.5`.&quot;,
+    &quot;action&quot;: &quot;Call `window.set_probe_target(\&quot;alpha\&quot;,5,0,0)` and `window.set_probe_target(\&quot;beta\&quot;,0,0,-2)`, then `window.log_pick()`.&quot;,
+    &quot;expected&quot;: &quot;Returns `{ hit: true, id: \&quot;beta\&quot;, distance: 6.5 }`.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;distance within +/-0.01; id exact&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;After moving `beta` off-axis, it must report no hit.&quot;,
+    &quot;action&quot;: &quot;From the T02 state, call `window.set_probe_target(\&quot;beta\&quot;,5,0,0)` then `window.log_pick()`.&quot;,
+    &quot;expected&quot;: &quot;Returns `{ hit: false, id: null, distance: null }`.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;`reset_probe()` must restore the initial `alpha @ 4.5` result.&quot;,
+    &quot;action&quot;: &quot;Call `window.reset_probe()` then `window.log_pick()`.&quot;,
+    &quot;expected&quot;: &quot;Returns `{ hit: true, id: \&quot;alpha\&quot;, distance: 4.5 }`.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;distance within +/-0.01; id exact&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Display the current result in an HTML overlay element with `id=\&quot;pick-hud\&quot;`&quot;,
+    &quot;action&quot;: &quot;Inspect `document.getElementById(&#x27;pick-hud&#x27;)` after the initial load.&quot;,
+    &quot;expected&quot;: &quot;Element exists and its text contains `alpha` and `4.5` (for example `alpha @ 4.500`).&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;text contains `alpha` and `4.5`&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;five axis-aligned box targets, each `1 × 1 × 1` world units&quot;,
+    &quot;action&quot;: &quot;Inspect the probe group&#x27;s five meshes and their world positions.&quot;,
+    &quot;expected&quot;: &quot;Five box meshes of size 1x1x1 at the specified initial centers with matching `userData.id`.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;dimensions within +/-0.01; positions within +/-0.01&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

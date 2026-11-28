@@ -1,0 +1,182 @@
+{
+  "group": "rollout",
+  "number": 28,
+  "id": "efec93fc-0c1e-5797-9f7f-1a729e5ac6ca",
+  "title": "Creased Denim Cloth Panel with Tiled PBR Maps and Fold Displacement",
+  "instruction": "Build a single-page Three.js (r150+ via CDN or bundled) scene showing a hanging denim cloth panel using the three bundled texture maps. All coordinates are in meters, Y is up, and the camera looks down -Z toward the panel.\n\n1. Fixtures: load ./fixtures/denmin_fabric_02_diff_1k.jpg as map, ./fixtures/denmin_fabric_02_nor_gl_1k.jpg as normalMap (OpenGL convention, normalScale = (1,1)), and ./fixtures/denmin_fabric_02_rough_1k.jpg as roughnessMap. Set metalness = 0.0, roughness = 1.0 (modulated by the map), and set map.wrapS = map.wrapT = RepeatWrapping with repeat = (3,3) on all three maps. The panel must be a PlaneGeometry of width 1.2 and height 1.6 with 96 x 128 segments, positioned so its center is at (0, 0.8, 0) and it hangs in the XY plane facing +Z.\n\n2. Fold displacement: displace each vertex along +Z by a deterministic field z = 0.06 * sin(2*PI*x/0.4) * cos(2*PI*y/0.5) + 0.02 * sin(2*PI*(x+y)/0.3), where x and y are the vertex's local coordinates before displacement. Recompute vertex normals after displacement. At the default fold amplitude of 1.0, the maximum |z| must not exceed 0.08; this 0.08 cap applies only to the default amplitude=1 configuration and does not constrain scaled amplitudes.\n\n3. Picking: on pointer click, raycast against the panel. If hit, place a small marker sphere (radius 0.02) at the hit point and log the hit's local UV to the console as `UV: u,v` with 3 decimals. Clicking empty space removes the marker.\n\n4. Transform control: expose window.setFoldAmplitude(a) that scales the first sine term's 0.06 coefficient by a (a in [0,2], clamp outside), rebuilds displacement, and returns the resulting maximum |z|. The returned max |z| is not clamped to 0.08; it follows the formula, so at a=2 the first term peaks at 0.12 and max |z| is approximately 0.14. Expose window.getPanelState() returning {maxAbsZ, vertexCount, repeat:[3,3]}.\n\n5. Camera: PerspectiveCamera fov 50, positioned at (0, 0.8, 2.5) looking at (0, 0.8, 0). Add a hemisphere light and a directional light from (1,2,3).\n\n6. Reset: pressing 'R' restores fold amplitude to 1.0 and removes any marker.\n",
+  "type": "creation",
+  "source": "polyhaven_textures",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 71.2,
+    "browser_calls": 35,
+    "end_to_end_Q_vlm": 71.2,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-12-037Z.jpeg",
+          "evidence/page-2026-11-27T19-14-48-401Z.jpeg",
+          "evidence/page-2026-11-27T19-15-09-626Z.jpeg"
+        ],
+        "reason": "Core flows all work (state API, slider, picking/UV log, empty-click removal, reset, mobile/desktop), but the denim material is not delivered visually: the panel renders black, so the explicitly required texture-appearance requirement is not fulfilled.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-48-401Z.jpeg",
+          "evidence/page-2026-11-27T19-14-55-066Z.jpeg",
+          "evidence/page-2026-11-27T19-15-09-626Z.jpeg"
+        ],
+        "reason": "Primary slider, picking with UV feedback, empty-space removal, boundaries, exposure clamping and 'R' reset all behave reliably across repeated sequences and viewports.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-12-037Z.jpeg",
+          "evidence/page-2026-11-27T19-14-26-895Z.jpeg"
+        ],
+        "reason": "The initial view works with convincing hanging fold geometry and edge occlusion, but the material/lighting is completely absent (pure black surface), a major spatial/material error revealed on every view.",
+        "score": 2
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-36-373Z.jpeg",
+          "evidence/page-2026-11-27T19-15-17-741Z.jpeg"
+        ],
+        "reason": "Reloads, resizes and repeated operations are stable; all resources load 200 and no console errors occur on desktop or mobile.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-14-12-037Z.jpeg",
+          "evidence/page-2026-11-27T19-15-17-741Z.jpeg"
+        ],
+        "reason": "Dark editorial UI, serif heading and clean control hierarchy are readable, but the central 3D subject is an unlit black panel with no denim texture, a glaring scene inconsistency.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 6
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-52a154485ab1",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T04"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "The panel must be a PlaneGeometry of width 1.2 and height 1.6 with 96 x 128 segments",
+        "action": "Inspect the panel mesh geometry parameters via the live scene.",
+        "expected": "PlaneGeometry width 1.2, height 1.6, widthSegments 96, heightSegments 128. (Tolerance: exact)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "displace each vertex along +Z by a deterministic field z = 0.06 * sin(2*PI*x/0.4) * cos(2*PI*y/0.5) + 0.02 * sin(2*PI*(x+y)/0.3)",
+        "action": "Sample several vertices and compare their z to the formula using pre-displacement local x,y.",
+        "expected": "Vertex z matches the formula within tolerance for sampled vertices.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "set map.wrapS = map.wrapT = RepeatWrapping with repeat = (3,3) on all three maps",
+        "action": "Read the three texture objects' wrap and repeat properties.",
+        "expected": "All three maps have RepeatWrapping on S and T and repeat (3,3). (Tolerance: exact)",
+        "dimension": "stability"
+      },
+      {
+        "id": "T04",
+        "requirement": "expose window.setFoldAmplitude(a) that scales the first sine term's 0.06 coefficient by a",
+        "action": "Call setFoldAmplitude(0) then setFoldAmplitude(2) and read returned max |z|.",
+        "expected": "At a=0 max|z| ~ 0.02; at a=2 max|z| ~ 0.14 (formula-consistent, not clamped to 0.08). (Tolerance: abs 5e-3)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T05",
+        "requirement": "on pointer click, raycast against the panel. If hit, place a small marker sphere (radius 0.02) at the hit point",
+        "action": "Simulate a click at the panel center and check for a marker sphere at the hit point.",
+        "expected": "A sphere of radius 0.02 exists at the raycast hit point. (Tolerance: abs 1e-3)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T06",
+        "requirement": "Expose window.getPanelState() returning {maxAbsZ, vertexCount, repeat:[3,3]}",
+        "action": "Call getPanelState() at default amplitude and after setFoldAmplitude(2), inspecting fields.",
+        "expected": "vertexCount = 97*129 = 12513, repeat = [3,3]; maxAbsZ within [0,0.08] at default amplitude and up to ~0.14 after setFoldAmplitude(2). (Tolerance: exact for counts, abs 1e-4 for maxAbsZ)",
+        "dimension": "stability"
+      },
+      {
+        "id": "T07",
+        "requirement": "pressing 'R' restores fold amplitude to 1.0 and removes any marker",
+        "action": "Set amplitude to 2, place a marker, press R, then read state.",
+        "expected": "Amplitude back to 1.0 (maxAbsZ matches a=1) and marker removed. (Tolerance: abs 1e-4)",
+        "dimension": "interaction"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-52a154485ab1/site/index.html",
+  "preview_note": "静态预览加载检查通过；功能评分另列。",
+  "source_url": "https://polyhaven.com/a/denmin_fabric_02",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-52a154485ab1/result.json",
+  "author_status": "draft"
+}

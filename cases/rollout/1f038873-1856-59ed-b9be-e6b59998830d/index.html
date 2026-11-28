@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Render-Layer Light Override Editor in Three.js</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 24 / 30</p><h1>Render-Layer Light Override Editor in Three.js</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">100/100</span></p>
+<p class="muted">静态预览加载检查通过；功能评分另列。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-bd91259ec218/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>Build a single-page Three.js app (no build step, no network) that recreates Maya-style render-layer light overrides. The scene is fully procedural; no external assets are used.
+
+1. Scene setup. Create a ground plane (20 x 20 units, XZ plane, y=0) and three point lights with fixed IDs and scene-layer defaults:
+   - L1 &quot;key&quot;: position (4, 6, 4), color #ffffff, intensity 1.0, enabled true
+   - L2 &quot;fill&quot;: position (-5, 3, 2), color #88aaff, intensity 0.6, enabled true
+   - L3 &quot;rim&quot;: position (0, 4, -6), color #ffaa66, intensity 0.8, enabled false
+   Add three small spheres (radius 0.4) at (0,0.4,0), (3,0.4,-2), (-3,0.4,2) as lit targets. Use a PerspectiveCamera at (0, 8, 14) looking at (0, 1, 0).
+
+2. Layers. Support exactly three render layers: &quot;scene&quot;, &quot;beauty&quot;, &quot;fx&quot;. The &quot;scene&quot; layer always shows scene-layer values and cannot hold overrides. &quot;beauty&quot; and &quot;fx&quot; start with no overrides.
+
+3. Overrides. For the active layer (beauty or fx), the user can create an absolute override on any of: intensity, color, enabled, and position (x,y,z). An override stores a value; the resolved value for a light in a layer is the override value if present, else the scene value. Overrides on &quot;scene&quot; must be rejected (no state change).
+
+4. UI. A layer selector switches the active layer. A property panel lists each light&#x27;s resolved intensity, color, enabled, and position for the active layer. Each light row includes an enabled checkbox that reflects the resolved enabled value for the active layer. Overridden properties render with text color #ff9900 (orange); non-overridden properties render #ffffff (white). Toggling a light&#x27;s enabled checkbox while on a non-scene layer must create an absolute override on enabled (not mutate the scene value).
+
+5. 3D behavior. The rendered scene must reflect the active layer&#x27;s resolved values: disabled lights contribute no illumination, intensity/color/position changes update the lighting. Switching layers must re-resolve and re-render immediately.
+
+6. Required functions. Expose window.log_stat() returning a JSON string with keys: activeLayer, lights (array of {id, intensity, color, enabled, position:[x,y,z], overridden:[property names]}) for the active layer, sceneLights (same array shape, always the scene-layer values), and overrideCount. Expose window.set_layer(name) to switch layers and window.set_override(lightId, property, value) to create/update an absolute override, returning false for invalid layer/light/property.
+
+All numeric values above are exact; positions are in world units, intensity is a non-negative float, color is a #rrggbb string.
+</pre>
+
+<p>来源：fubin maya · 类型：creation</p>
+<p class="muted">案例 ID：1f038873-1856-59ed-b9be-e6b59998830d</p>
+<details><summary>评分 100/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>4/4</td><td>All stated requirements delivered across tested states: exact scene setup and initial light values, exactly three layers, absolute overrides, scene-layer rejection, orange/white resolved styling, enabled-checkbox overrides on non-scene layers, live 3D re-resolution, and correctly shaped log_stat/set_layer/set_override.</td></tr><tr><td>交互体验</td><td>4/4</td><td>Layer tabs, override dialogs (intensity/position), enabled checkboxes, reset, keyboard tab focus and mobile flows are discoverable and reliable; sequences and reversals (toggle on/off, reset, reload) remained correct.</td></tr><tr><td>三维表现</td><td>4/4</td><td>Shapes, depth, occlusion, contact shadows and lighting consistently serve the task. Light position/intensity/enabled changes produce spatially plausible shifts in highlights and brightness, matching the active layer&#x27;s resolved state.</td></tr><tr><td>实现稳定性</td><td>4/4</td><td>Stable across repeated interactions, layer switches, reset, full reload, and both viewport sizes; zero console errors, all resources 200, no horizontal overflow at 390px, and a live non-lost WebGL context.</td></tr><tr><td>视觉设计</td><td>4/4</td><td>Coherent technical-tool aesthetic: clear hierarchy from header to viewport to layer setup to resolved values, consistent orange override accent, and legible typography at both desktop and mobile widths.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-bd91259ec218&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T03&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;The rendered scene must reflect the active layer&#x27;s resolved values&quot;,
+      &quot;action&quot;: &quot;Call set_layer(&#x27;beauty&#x27;), set_override(&#x27;L1&#x27;,&#x27;intensity&#x27;,0.2), then read log_stat().&quot;,
+      &quot;expected&quot;: &quot;log_stat() reports activeLayer &#x27;beauty&#x27; and L1 intensity 0.2 with &#x27;intensity&#x27; in L1.overridden; sceneLights L1 intensity remains 1.0 and overrideCount is 1. (Tolerance: exact float equality within 1e-6)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;Toggling a light&#x27;s enabled checkbox while on a non-scene layer must create an absolute override on enabled&quot;,
+      &quot;action&quot;: &quot;On layer &#x27;fx&#x27;, toggle L2&#x27;s enabled checkbox off via the UI, then read log_stat().&quot;,
+      &quot;expected&quot;: &quot;L2 enabled is false in fx with &#x27;enabled&#x27; overridden; sceneLights L2 enabled remains true. (Tolerance: exact boolean)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;Overrides on \&quot;scene\&quot; must be rejected (no state change).&quot;,
+      &quot;action&quot;: &quot;Call set_layer(&#x27;scene&#x27;) then set_override(&#x27;L1&#x27;,&#x27;intensity&#x27;,0.5).&quot;,
+      &quot;expected&quot;: &quot;set_override returns false and log_stat() shows L1 intensity 1.0 with no overrides on scene. (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;Overridden properties render with text color #ff9900 (orange); non-overridden properties render #ffffff (white).&quot;,
+      &quot;action&quot;: &quot;Create an intensity override on L1 in &#x27;beauty&#x27; and inspect the property panel DOM.&quot;,
+      &quot;expected&quot;: &quot;L1 intensity cell computed color is rgb(255,153,0); L1 color cell is rgb(255,255,255). (Tolerance: exact rgb string)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;disabled lights contribute no illumination&quot;,
+      &quot;action&quot;: &quot;On &#x27;beauty&#x27;, override L1 enabled=false and compare rendered target sphere brightness to scene layer.&quot;,
+      &quot;expected&quot;: &quot;With L1 disabled, the target sphere nearest L1 is darker than on the scene layer where L1 is enabled. (Tolerance: qualitative brightness decrease)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;Expose window.log_stat() returning a JSON string&quot;,
+      &quot;action&quot;: &quot;Call log_stat() and JSON.parse the result.&quot;,
+      &quot;expected&quot;: &quot;Parsed object has activeLayer, lights array of 3 with id/intensity/color/enabled/position/overridden, sceneLights array of 3 with the same shape, and overrideCount matching created overrides. (Tolerance: exact schema)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;log_stat&quot;,
+      &quot;signature&quot;: &quot;log_stat(): string&quot;,
+      &quot;description&quot;: &quot;Returns a JSON string with activeLayer, lights (id, intensity, color, enabled, position, overridden) for the active layer, sceneLights (same shape, scene-layer values), and overrideCount.&quot;,
+      &quot;returns&quot;: &quot;JSON string&quot;
+    },
+    {
+      &quot;name&quot;: &quot;set_layer&quot;,
+      &quot;signature&quot;: &quot;set_layer(name: string): boolean&quot;,
+      &quot;description&quot;: &quot;Switches the active render layer; returns false for unknown layer names.&quot;,
+      &quot;returns&quot;: &quot;boolean&quot;
+    },
+    {
+      &quot;name&quot;: &quot;set_override&quot;,
+      &quot;signature&quot;: &quot;set_override(lightId: string, property: string, value: any): boolean&quot;,
+      &quot;description&quot;: &quot;Creates/updates an absolute override on the active layer; returns false for invalid layer/light/property or scene layer.&quot;,
+      &quot;returns&quot;: &quot;boolean&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

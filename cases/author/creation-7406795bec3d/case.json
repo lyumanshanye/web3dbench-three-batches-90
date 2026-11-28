@@ -1,0 +1,219 @@
+{
+  "group": "author",
+  "number": 25,
+  "id": "creation-7406795bec3d",
+  "title": "Portrait Pick Rig",
+  "instruction": "Build a single-page Three.js application called 'Portrait Pick Rig' in the provided clean starter. Use only procedural geometry and local code; do not load models, textures, fonts, or network assets. Work in meters, Y-up, with the XZ plane as the ground.\n\n1. Create five box-shaped inspection pods with IDs P1-P5. Each pod is 0.8 m wide, 1.2 m tall, and 0.8 m deep, centered at y = 0.6 m. Place their centers at P1 (4, 0.6, 0), P2 (1.236, 0.6, 3.804), P3 (-3.236, 0.6, 2.351), P4 (-3.236, 0.6, -2.351), and P5 (1.236, 0.6, -3.804). Give each a distinct solid color and a visible ID label made from procedural geometry or a canvas texture generated in code.\n\n2. Add a perspective orbit camera with fov 45, near 0.1, far 100, initial position (7, 6, 9), and orbit target (0, 0.6, 0). Use OrbitControls with damping disabled so the initial view is deterministic. Add a second fixed 'portrait' camera at (0, 2.2, 8) looking at (0, 0.6, 0), fov 35, near 0.1, far 100. A UI control must switch the active camera between 'orbit' and 'portrait'; the HUD must show the active camera name.\n\n3. Implement pointer picking with THREE.Raycaster against the five pods using the active camera. On a click that hits a pod, select it, tint it with a clear highlight color, and update the HUD with its ID, world position, distance from the active camera, and screen-space x/y in CSS pixels. On a click that hits nothing, clear the selection and show 'none' in the HUD. Picking must work in both camera modes.\n\n4. Provide camera presets for the orbit camera: 'front' at (0, 3, 10), 'top' at (0, 12, 0.001), and 'iso' at (7, 6, 9), all looking at (0, 0.6, 0). Expose window.setCameraPreset(name) to apply a preset and window.getPickReport() to return a JSON object with activeCamera, selectedId, screenX, screenY, and distance. Invalid preset names must leave the camera unchanged and return false.\n\n5. Keep the scene responsive to window resize by updating camera aspect and renderer size. Do not reset the selected pod or active camera on resize.",
+  "type": "creation",
+  "source": "timkurvers/dota2-model-viewer",
+  "source_commit": "becbf9b698636e7a8e45e30e8414356b4282ae47",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "Create five box-shaped inspection pods with IDs P1-P5.",
+      "action": "Inspect the live scene graph, locate the five pod meshes by their specified positions, and read each mesh's world position and bounding-box dimensions.",
+      "expected": "Exactly five pod meshes exist, each 0.8 m wide, 1.2 m tall, 0.8 m deep, with centers at the five specified coordinates within 0.01 m.",
+      "observation": "geometry",
+      "tolerance": "0.01 m",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "initial position (7, 6, 9), and orbit target (0, 0.6, 0)",
+      "action": "Read the active orbit camera position, fov, near, far, and OrbitControls target immediately after load.",
+      "expected": "Camera position is (7, 6, 9), fov 45, near 0.1, far 100, and target is (0, 0.6, 0) within 0.01.",
+      "observation": "camera",
+      "tolerance": "0.01",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "On a click that hits a pod, select it, tint it with a clear highlight color, and update the HUD with its ID, world position, distance from the active camera, and screen-space x/y in CSS pixels.",
+      "action": "From the initial orbit view, project P1's center to screen coordinates, dispatch a click at that point, then call window.getPickReport() and inspect the P1 material color and HUD text.",
+      "expected": "P1 becomes selected, its material color changes from its base color, HUD contains P1 and its world position, and getPickReport() returns selectedId 'P1', screenX/screenY within 2 CSS px of the projected point, and distance within 0.05 m of the camera-to-P1 distance.",
+      "observation": "picking",
+      "tolerance": "2 CSS px; 0.05 m",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "On a click that hits nothing, clear the selection and show 'none' in the HUD.",
+      "action": "Click a background pixel that does not intersect any pod, then read the HUD and window.getPickReport().",
+      "expected": "No pod is highlighted, HUD shows 'none', and getPickReport().selectedId is null.",
+      "observation": "picking",
+      "tolerance": "exact string/state",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Expose window.setCameraPreset(name) to apply a preset and window.getPickReport() to return a JSON object with activeCamera, selectedId, screenX, screenY, and distance.",
+      "action": "Call window.setCameraPreset('top'), then read the orbit camera position and target; call window.getPickReport() and inspect its keys.",
+      "expected": "Orbit camera moves to (0, 12, 0.001) looking at (0, 0.6, 0) within 0.01, and getPickReport() returns an object containing activeCamera, selectedId, screenX, screenY, and distance.",
+      "observation": "camera",
+      "tolerance": "0.01",
+      "critical": true
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "Invalid preset names must leave the camera unchanged and return false.",
+      "action": "Record the orbit camera position, call window.setCameraPreset('missing'), and compare the return value and camera position.",
+      "expected": "The call returns false and the camera position is unchanged within 0.001.",
+      "observation": "runtime",
+      "tolerance": "0.001",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "Do not reset the selected pod or active camera on resize.",
+      "action": "Select P1, switch to the portrait camera, resize the viewport, and read window.getPickReport() plus the active camera aspect.",
+      "expected": "selectedId remains 'P1', activeCamera remains 'portrait', and the active camera aspect equals the new width/height within 0.001.",
+      "observation": "runtime",
+      "tolerance": "0.001",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-7406795bec3d",
+    "task_type": "creation",
+    "source_name": "timkurvers/dota2-model-viewer",
+    "source_commit": "becbf9b698636e7a8e45e30e8414356b4282ae47",
+    "status": "draft",
+    "reason": "The source is a browser Three.js viewer with orbit and portrait cameras, resize handling, and camera helpers, so it supports a self-contained camera/picking creation task.",
+    "source_evidence": [
+      {
+        "path": "src/web/viewer/index.js",
+        "quote": "const controls = new OrbitControls(cameras.main, canvas);",
+        "supports": "The baseline uses OrbitControls on a perspective camera, matching the orbit-camera interaction required by the authored task."
+      },
+      {
+        "path": "src/web/viewer/index.js",
+        "quote": "camera.position.set(12, 12, 12);",
+        "supports": "The baseline sets an explicit initial camera position, grounding the authored initial camera and preset behavior in the existing viewer pattern."
+      },
+      {
+        "path": "src/web/viewer/index.js",
+        "quote": "const cameraHelper = new THREE.CameraHelper(cameras.portrait);",
+        "supports": "The baseline maintains a second portrait camera alongside the main camera, supporting the two-camera mode requirement."
+      },
+      {
+        "path": "src/web/viewer/index.js",
+        "quote": "const aspect = window.innerWidth / window.innerHeight;",
+        "supports": "The baseline derives camera aspect from the viewport, supporting the authored resize requirement."
+      }
+    ],
+    "task": {
+      "title": "Portrait Pick Rig",
+      "family": "cameras_picking",
+      "variation": "technical",
+      "requires_vision": false,
+      "candidate_instruction": "Build a single-page Three.js application called 'Portrait Pick Rig' in the provided clean starter. Use only procedural geometry and local code; do not load models, textures, fonts, or network assets. Work in meters, Y-up, with the XZ plane as the ground.\n\n1. Create five box-shaped inspection pods with IDs P1-P5. Each pod is 0.8 m wide, 1.2 m tall, and 0.8 m deep, centered at y = 0.6 m. Place their centers at P1 (4, 0.6, 0), P2 (1.236, 0.6, 3.804), P3 (-3.236, 0.6, 2.351), P4 (-3.236, 0.6, -2.351), and P5 (1.236, 0.6, -3.804). Give each a distinct solid color and a visible ID label made from procedural geometry or a canvas texture generated in code.\n\n2. Add a perspective orbit camera with fov 45, near 0.1, far 100, initial position (7, 6, 9), and orbit target (0, 0.6, 0). Use OrbitControls with damping disabled so the initial view is deterministic. Add a second fixed 'portrait' camera at (0, 2.2, 8) looking at (0, 0.6, 0), fov 35, near 0.1, far 100. A UI control must switch the active camera between 'orbit' and 'portrait'; the HUD must show the active camera name.\n\n3. Implement pointer picking with THREE.Raycaster against the five pods using the active camera. On a click that hits a pod, select it, tint it with a clear highlight color, and update the HUD with its ID, world position, distance from the active camera, and screen-space x/y in CSS pixels. On a click that hits nothing, clear the selection and show 'none' in the HUD. Picking must work in both camera modes.\n\n4. Provide camera presets for the orbit camera: 'front' at (0, 3, 10), 'top' at (0, 12, 0.001), and 'iso' at (7, 6, 9), all looking at (0, 0.6, 0). Expose window.setCameraPreset(name) to apply a preset and window.getPickReport() to return a JSON object with activeCamera, selectedId, screenX, screenY, and distance. Invalid preset names must leave the camera unchanged and return false.\n\n5. Keep the scene responsive to window resize by updating camera aspect and renderer size. Do not reset the selected pod or active camera on resize.",
+      "source_rationale": "The source is a Three.js model viewer with a main orbit camera, a second portrait camera, resize handling, and camera helpers. The authored task keeps the camera/picking focus but replaces proprietary glTF assets with procedural pods so it is self-contained and text-verifiable.",
+      "baseline_observations": [
+        "The baseline viewer creates a main PerspectiveCamera and a separate portrait PerspectiveCamera, then adds both to the scene.",
+        "The baseline uses OrbitControls on the main camera and disables those controls when portrait mode is active.",
+        "The baseline recomputes both camera aspects and the renderer size on window resize.",
+        "The baseline has no pointer raycasting or object-selection HUD; the authored task adds those camera/picking behaviors."
+      ],
+      "candidate_inputs": [
+        "Clean single-page starter with Three.js and OrbitControls available locally.",
+        "No external models, textures, fonts, or network assets; all pod geometry and labels are procedural.",
+        "The five pod positions, camera presets, and report fields are specified in the candidate instruction."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "Create five box-shaped inspection pods with IDs P1-P5.",
+          "action": "Inspect the live scene graph, locate the five pod meshes by their specified positions, and read each mesh's world position and bounding-box dimensions.",
+          "expected": "Exactly five pod meshes exist, each 0.8 m wide, 1.2 m tall, 0.8 m deep, with centers at the five specified coordinates within 0.01 m.",
+          "observation": "geometry",
+          "tolerance": "0.01 m",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "initial position (7, 6, 9), and orbit target (0, 0.6, 0)",
+          "action": "Read the active orbit camera position, fov, near, far, and OrbitControls target immediately after load.",
+          "expected": "Camera position is (7, 6, 9), fov 45, near 0.1, far 100, and target is (0, 0.6, 0) within 0.01.",
+          "observation": "camera",
+          "tolerance": "0.01",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "On a click that hits a pod, select it, tint it with a clear highlight color, and update the HUD with its ID, world position, distance from the active camera, and screen-space x/y in CSS pixels.",
+          "action": "From the initial orbit view, project P1's center to screen coordinates, dispatch a click at that point, then call window.getPickReport() and inspect the P1 material color and HUD text.",
+          "expected": "P1 becomes selected, its material color changes from its base color, HUD contains P1 and its world position, and getPickReport() returns selectedId 'P1', screenX/screenY within 2 CSS px of the projected point, and distance within 0.05 m of the camera-to-P1 distance.",
+          "observation": "picking",
+          "tolerance": "2 CSS px; 0.05 m",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "On a click that hits nothing, clear the selection and show 'none' in the HUD.",
+          "action": "Click a background pixel that does not intersect any pod, then read the HUD and window.getPickReport().",
+          "expected": "No pod is highlighted, HUD shows 'none', and getPickReport().selectedId is null.",
+          "observation": "picking",
+          "tolerance": "exact string/state",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "Expose window.setCameraPreset(name) to apply a preset and window.getPickReport() to return a JSON object with activeCamera, selectedId, screenX, screenY, and distance.",
+          "action": "Call window.setCameraPreset('top'), then read the orbit camera position and target; call window.getPickReport() and inspect its keys.",
+          "expected": "Orbit camera moves to (0, 12, 0.001) looking at (0, 0.6, 0) within 0.01, and getPickReport() returns an object containing activeCamera, selectedId, screenX, screenY, and distance.",
+          "observation": "camera",
+          "tolerance": "0.01",
+          "critical": true
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "Invalid preset names must leave the camera unchanged and return false.",
+          "action": "Record the orbit camera position, call window.setCameraPreset('missing'), and compare the return value and camera position.",
+          "expected": "The call returns false and the camera position is unchanged within 0.001.",
+          "observation": "runtime",
+          "tolerance": "0.001",
+          "critical": false
+        },
+        {
+          "id": "T07",
+          "requirement_quote": "Do not reset the selected pod or active camera on resize.",
+          "action": "Select P1, switch to the portrait camera, resize the viewport, and read window.getPickReport() plus the active camera aspect.",
+          "expected": "selectedId remains 'P1', activeCamera remains 'portrait', and the active camera aspect equals the new width/height within 0.001.",
+          "observation": "runtime",
+          "tolerance": "0.001",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Use a headless browser with WebGL. After load, traverse the scene to find the five pod meshes and compare their world positions and bounding-box dimensions. Read the orbit camera and controls target for T02. For picking, project each pod center with the active camera to CSS pixels, dispatch pointerdown/click at that point, and read window.getPickReport() plus the HUD. Verify background clicks clear selection. Call window.setCameraPreset for valid and invalid names. Resize the viewport and confirm selection and active camera persist. Do not use screenshots or visual judgment.",
+      "preparation_requirements": [
+        "Provide a clean browser starter that can serve a single HTML page and an ES module entry over local HTTP.",
+        "Make Three.js and OrbitControls available locally without runtime network access.",
+        "Do not preload any external 3D models, images, fonts, or data files."
+      ],
+      "limitations": [
+        "Runtime validation has not been performed; the task has not been executed in a browser.",
+        "Reference implementation validation has not been performed.",
+        "Evaluator validation has not been performed.",
+        "No visual reference or screenshot comparison is required or supplied."
+      ],
+      "required_functions": [
+        {
+          "name": "setCameraPreset",
+          "signature": "window.setCameraPreset(name: string): boolean",
+          "description": "Applies one of the orbit camera presets 'front', 'top', or 'iso'; returns true on success and false for an unknown name without moving the camera.",
+          "returns": "boolean"
+        },
+        {
+          "name": "getPickReport",
+          "signature": "window.getPickReport(): { activeCamera: string, selectedId: string|null, screenX: number|null, screenY: number|null, distance: number|null }",
+          "description": "Returns the current active camera name and the last pick result, including screen-space coordinates and camera distance.",
+          "returns": "object"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

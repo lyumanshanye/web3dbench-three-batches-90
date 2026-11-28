@@ -1,0 +1,115 @@
+{
+  "group": "rollout",
+  "number": 30,
+  "id": "c56915dd-70df-54cf-80cb-0c02aaf5b10c",
+  "title": "Rebuild DeepCAD record 00359409 as an animated parametric feature tree",
+  "instruction": "Build a browser Three.js app that reconstructs the CAD feature tree stored in ./fixtures/00359409.json and animates its construction sequence. The fixture is a DeepCAD JSON document with an `entities` map, a `properties.bounding_box`, and an ordered `sequence` array. Load it at runtime with fetch; do not hardcode the geometry values.\n\nRequirements:\n1. Parse the two Sketch entities (FmpB850BVfHrgP0_0 \"Sketch 1\" and FjjQIN4MfYNyDNT_1 \"Sketch 2\"). Each sketch has a transform (origin plus x/y/z axes) and one outer loop of Line3D curves with start_point/end_point in sketch-local coordinates. Build each loop as a closed polyline, then place it in world space by applying the sketch transform (local point p maps to origin + p.x*x_axis + p.y*y_axis + p.z*z_axis). Render sketches as thin line overlays.\n2. Parse the two ExtrudeFeature entities (F7hsFNDbbsm5oHO_0 \"Extrude 1\", FJl7XmmKFVtniMM_0 \"Extrude 2\"). Extrude 2 references profile JGC in Sketch 1; Extrude 1 has an empty profiles list, so treat it as a no-op solid that produces no mesh. Extrude the referenced profile along the sketch plane normal by extent_one.distance.value (0.0254) to form a closed solid. Because Extrude 2 uses NewBodyFeatureOperation, it must be a separate mesh with a stable id.\n3. Expose window.log_stat() returning a JSON-serializable object with at least: sketchCount, extrudeCount, meshCount, and worldBounds (min/max x,y,z of all solid meshes). Expose window.goto_step(n) that sets the visible feature count to n (0..4) and returns the current step; step 0 shows nothing, step 1 shows Sketch 1, step 2 adds Extrude 2's solid, step 3 adds Extrude 1 (no visible change), step 4 adds Sketch 2.\n4. Provide a Play/Pause control that advances the step every 800 ms from 0 to 4 and then stops at 4. A Reset control returns to step 0. Camera framing must be derived from the computed world bounds (not hardcoded), and OrbitControls must be enabled.\n5. The rebuilt solid's world bounds must match the fixture's properties.bounding_box within 1e-4 on every axis.\n\nUse only the bundled fixture; no network access at runtime.\n",
+  "type": "creation",
+  "source": "deepcad",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": null,
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-65d9ea56bc96",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T02",
+      "T03",
+      "T04"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "Load it at runtime with fetch; do not hardcode the geometry values.",
+        "action": "Inspect network/source and call log_stat() after load.",
+        "expected": "Fixture is fetched from ./fixtures/00359409.json and log_stat() reports sketchCount 2 and extrudeCount 2. (Tolerance: exact)",
+        "dimension": "stability"
+      },
+      {
+        "id": "T02",
+        "requirement": "Extrude 2 references profile JGC in Sketch 1",
+        "action": "Call goto_step(2) and inspect scene meshes.",
+        "expected": "Exactly one solid mesh exists, built from the Sketch 1 rectangle extruded by 0.0254. (Tolerance: 1e-4)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "treat it as a no-op solid that produces no mesh",
+        "action": "Call goto_step(3) and compare mesh count to step 2.",
+        "expected": "Mesh count is unchanged; Extrude 1 adds no visible mesh. (Tolerance: exact)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "The rebuilt solid's world bounds must match the fixture's properties.bounding_box within 1e-4 on every axis.",
+        "action": "Read log_stat().worldBounds and compare to fixture bounding_box.",
+        "expected": "min/max on x,y,z each within 1e-4 of the documented bounding box. (Tolerance: 1e-4)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T05",
+        "requirement": "Provide a Play/Pause control that advances the step every 800 ms from 0 to 4 and then stops at 4.",
+        "action": "Press Play and sample goto_step state over time.",
+        "expected": "Step increments roughly every 800 ms and halts at 4. (Tolerance: ±150 ms)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T06",
+        "requirement": "Camera framing must be derived from the computed world bounds (not hardcoded)",
+        "action": "Change fixture bounds via a test override and observe camera distance.",
+        "expected": "Camera position/distance scales with computed bounds rather than a fixed constant.",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-65d9ea56bc96/site/index.html",
+  "preview_note": "静态预览加载检查通过；功能评分另列。",
+  "source_url": "https://github.com/rundiwu/DeepCAD",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-65d9ea56bc96/result.json",
+  "author_status": "invalid"
+}

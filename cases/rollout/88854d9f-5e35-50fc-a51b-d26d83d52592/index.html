@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cube-Face Pano Picker</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 01 / 30</p><h1>Cube-Face Pano Picker</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">55/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/creation-4d278337486c/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>Build a standalone Three.js page called “Cube-Face Pano Picker” in the provided clean starter. Use only local code and procedural geometry; do not load images, textures, models, or network assets. The page must render a live 3D scene and use pointer raycasting, not HTML overlays, for face/tile selection.
+
+1. Create a cube of side 20 units centered at the origin, with six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10). Each face is a 20×20 PlaneGeometry whose front side points toward the origin. Give each face a distinct solid color. On each face, draw a 4×4 grid of thin line segments (tile borders) in a contrasting color; the grid must be part of the 3D scene, not a CSS overlay. A 4×4 cell grid uses 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face); you may implement each face&#x27;s grid as a single LineSegments object or separate line objects. When viewed from the origin, each face’s local +x is right and local +y is up.
+
+2. Place the PerspectiveCamera at (0,0,0). Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°. Yaw is in [0,360), pitch in [-85,85], fov in [30,100]. Mouse drag changes yaw/pitch; wheel changes fov. Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo. Use a crosshair at the exact canvas center.
+
+3. On pointer move and on click, raycast from the camera through the pointer position against the six face meshes. If a face is hit, compute tile indices from the intersection UV: col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4)), with row 0 at the bottom. Report the hit as `&lt;face&gt;-&lt;col&gt;-&lt;row&gt;` (e.g. `f-2-2`) in a visible status line. If no face is hit, report `none`. The center crosshair must use the same picking path as the pointer.
+
+4. Expose `window.set_view(yaw, pitch, fov)` to set the camera view deterministically (normalizing/clamping as above) and `window.get_state()` to return a JSON object with numeric `yaw`, `pitch`, `fov`, and string `lastPick`. `set_view` must update the camera immediately and re-run center picking. `get_state` must reflect the current values.
+
+5. Keep the scene interactive and deterministic: no random values, no time-based animation, and no external assets. The page must work from a static local server.
+</pre>
+
+<p>来源：github avansel/viewer · 类型：creation</p>
+<p class="muted">案例 ID：88854d9f-5e35-50fc-a51b-d26d83d52592</p>
+<details><summary>评分 55/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：FAIL</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>2/4</td><td>A main interactive flow works, but substantial required contracts fail: front/back face names are reversed, the specified center picks fail, pointer picking is vertically offset, and the visible grid is missing its outer segments.</td></tr><tr><td>交互体验</td><td>2/4</td><td>Single actions work and repeated drag/wheel operations remain responsive, but picking is offset from the visible grid, the required front/back center picks are reversed, and recovery after set_view does not reliably produce the correct center tile.</td></tr><tr><td>三维表现</td><td>2/4</td><td>The initial and rotated views demonstrate coherent inward-facing cube depth, occlusion, and perspective, but faces are mislabeled relative to the required axes and the 4x4 grid omits its outer edges. Camera state and the visible face arrangement otherwise remain consistent.</td></tr><tr><td>实现稳定性</td><td>3/4</td><td>Desktop and mobile views load and remain interactive, repeated drag/wheel and reload checks do not crash, and local resources return 200 with no application console errors. The mobile heading clip is a local nonblocking layout issue.</td></tr><tr><td>视觉设计</td><td>3/4</td><td>Typography, the dark readout, crosshair, distinct face colors, and full-screen perspective form a coherent picker presentation, and tile feedback is legible. The remaining local defect is the mobile title being clipped by the readout.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-4d278337486c&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T03&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10)&quot;,
+      &quot;action&quot;: &quot;Inspect the live scene graph and verify there are six face meshes named f, b, l, r, u, d, each a 20×20 plane at the specified axis position with its front side facing the origin.&quot;,
+      &quot;expected&quot;: &quot;Six named face meshes exist at z=±10, x=±10, y=±10; each plane is 20×20 and inward-facing. (Tolerance: exact names and positions; plane size within 0.01 units)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°.&quot;,
+      &quot;action&quot;: &quot;Load the page and call window.get_state(); read yaw, pitch, and fov.&quot;,
+      &quot;expected&quot;: &quot;yaw=0, pitch=0, fov=70. (Tolerance: exact numeric equality)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;Report the hit as `&lt;face&gt;-&lt;col&gt;-&lt;row&gt;` (e.g. `f-2-2`)&quot;,
+      &quot;action&quot;: &quot;Call window.set_view(0,0,70), then read window.get_state().lastPick.&quot;,
+      &quot;expected&quot;: &quot;lastPick is `f-2-2` because the center ray hits the front face at UV (0.5,0.5). (Tolerance: exact string match)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4))&quot;,
+      &quot;action&quot;: &quot;Call window.set_view(180,0,70), then read window.get_state().lastPick.&quot;,
+      &quot;expected&quot;: &quot;lastPick is `b-2-2` because the center ray hits the back face at UV (0.5,0.5). (Tolerance: exact string match)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo.&quot;,
+      &quot;action&quot;: &quot;Call window.set_view(400,100,200), then read window.get_state().&quot;,
+      &quot;expected&quot;: &quot;yaw=40, pitch=85, fov=100. (Tolerance: exact numeric equality)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;A 4×4 cell grid uses 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face)&quot;,
+      &quot;action&quot;: &quot;Inspect each face&#x27;s grid geometry and count line segments/vertices, not line objects; a single LineSegments object per face is acceptable.&quot;,
+      &quot;expected&quot;: &quot;Each face&#x27;s grid geometry contains 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face, 60 total); line color differs from face color. (Tolerance: exact segment count; one LineSegments object per face allowed; line color differs from face color)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;set_view&quot;,
+      &quot;signature&quot;: &quot;set_view(yaw: number, pitch: number, fov: number): void&quot;,
+      &quot;description&quot;: &quot;Sets camera yaw, pitch, and fov with yaw modulo normalization and pitch/fov clamping, then immediately re-runs center picking.&quot;,
+      &quot;returns&quot;: &quot;void&quot;
+    },
+    {
+      &quot;name&quot;: &quot;get_state&quot;,
+      &quot;signature&quot;: &quot;get_state(): { yaw: number, pitch: number, fov: number, lastPick: string }&quot;,
+      &quot;description&quot;: &quot;Returns the current camera yaw, pitch, fov, and the last face/tile pick string.&quot;,
+      &quot;returns&quot;: &quot;object&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

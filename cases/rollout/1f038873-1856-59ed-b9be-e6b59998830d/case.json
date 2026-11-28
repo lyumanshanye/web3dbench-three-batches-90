@@ -1,0 +1,193 @@
+{
+  "group": "rollout",
+  "number": 24,
+  "id": "1f038873-1856-59ed-b9be-e6b59998830d",
+  "title": "Render-Layer Light Override Editor in Three.js",
+  "instruction": "Build a single-page Three.js app (no build step, no network) that recreates Maya-style render-layer light overrides. The scene is fully procedural; no external assets are used.\n\n1. Scene setup. Create a ground plane (20 x 20 units, XZ plane, y=0) and three point lights with fixed IDs and scene-layer defaults:\n   - L1 \"key\": position (4, 6, 4), color #ffffff, intensity 1.0, enabled true\n   - L2 \"fill\": position (-5, 3, 2), color #88aaff, intensity 0.6, enabled true\n   - L3 \"rim\": position (0, 4, -6), color #ffaa66, intensity 0.8, enabled false\n   Add three small spheres (radius 0.4) at (0,0.4,0), (3,0.4,-2), (-3,0.4,2) as lit targets. Use a PerspectiveCamera at (0, 8, 14) looking at (0, 1, 0).\n\n2. Layers. Support exactly three render layers: \"scene\", \"beauty\", \"fx\". The \"scene\" layer always shows scene-layer values and cannot hold overrides. \"beauty\" and \"fx\" start with no overrides.\n\n3. Overrides. For the active layer (beauty or fx), the user can create an absolute override on any of: intensity, color, enabled, and position (x,y,z). An override stores a value; the resolved value for a light in a layer is the override value if present, else the scene value. Overrides on \"scene\" must be rejected (no state change).\n\n4. UI. A layer selector switches the active layer. A property panel lists each light's resolved intensity, color, enabled, and position for the active layer. Each light row includes an enabled checkbox that reflects the resolved enabled value for the active layer. Overridden properties render with text color #ff9900 (orange); non-overridden properties render #ffffff (white). Toggling a light's enabled checkbox while on a non-scene layer must create an absolute override on enabled (not mutate the scene value).\n\n5. 3D behavior. The rendered scene must reflect the active layer's resolved values: disabled lights contribute no illumination, intensity/color/position changes update the lighting. Switching layers must re-resolve and re-render immediately.\n\n6. Required functions. Expose window.log_stat() returning a JSON string with keys: activeLayer, lights (array of {id, intensity, color, enabled, position:[x,y,z], overridden:[property names]}) for the active layer, sceneLights (same array shape, always the scene-layer values), and overrideCount. Expose window.set_layer(name) to switch layers and window.set_override(lightId, property, value) to create/update an absolute override, returning false for invalid layer/light/property.\n\nAll numeric values above are exact; positions are in world units, intensity is a non-negative float, color is a #rrggbb string.\n",
+  "type": "creation",
+  "source": "maya",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 106,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-59-009Z.jpeg",
+          "evidence/page-2026-11-27T19-14-29-087Z.jpeg",
+          "evidence/page-2026-11-27T19-14-56-426Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered across tested states: exact scene setup and initial light values, exactly three layers, absolute overrides, scene-layer rejection, orange/white resolved styling, enabled-checkbox overrides on non-scene layers, live 3D re-resolution, and correctly shaped log_stat/set_layer/set_override.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-33-138Z.jpeg",
+          "evidence/page-2026-11-27T19-19-07-436Z.jpeg"
+        ],
+        "reason": "Layer tabs, override dialogs (intensity/position), enabled checkboxes, reset, keyboard tab focus and mobile flows are discoverable and reliable; sequences and reversals (toggle on/off, reset, reload) remained correct.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-59-009Z.jpeg",
+          "evidence/page-2026-11-27T19-15-21-782Z.jpeg",
+          "evidence/page-2026-11-27T19-17-21-452Z.jpeg"
+        ],
+        "reason": "Shapes, depth, occlusion, contact shadows and lighting consistently serve the task. Light position/intensity/enabled changes produce spatially plausible shifts in highlights and brightness, matching the active layer's resolved state.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-57-660Z.jpeg",
+          "evidence/page-2026-11-27T19-18-07-426Z.jpeg"
+        ],
+        "reason": "Stable across repeated interactions, layer switches, reset, full reload, and both viewport sizes; zero console errors, all resources 200, no horizontal overflow at 390px, and a live non-lost WebGL context.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-59-009Z.jpeg",
+          "evidence/page-2026-11-27T19-19-20-846Z.jpeg"
+        ],
+        "reason": "Coherent technical-tool aesthetic: clear hierarchy from header to viewport to layer setup to resolved values, consistent orange override accent, and legible typography at both desktop and mobile widths.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 15
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-bd91259ec218",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "The rendered scene must reflect the active layer's resolved values",
+        "action": "Call set_layer('beauty'), set_override('L1','intensity',0.2), then read log_stat().",
+        "expected": "log_stat() reports activeLayer 'beauty' and L1 intensity 0.2 with 'intensity' in L1.overridden; sceneLights L1 intensity remains 1.0 and overrideCount is 1. (Tolerance: exact float equality within 1e-6)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "Toggling a light's enabled checkbox while on a non-scene layer must create an absolute override on enabled",
+        "action": "On layer 'fx', toggle L2's enabled checkbox off via the UI, then read log_stat().",
+        "expected": "L2 enabled is false in fx with 'enabled' overridden; sceneLights L2 enabled remains true. (Tolerance: exact boolean)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T03",
+        "requirement": "Overrides on \"scene\" must be rejected (no state change).",
+        "action": "Call set_layer('scene') then set_override('L1','intensity',0.5).",
+        "expected": "set_override returns false and log_stat() shows L1 intensity 1.0 with no overrides on scene. (Tolerance: exact)",
+        "dimension": "stability"
+      },
+      {
+        "id": "T04",
+        "requirement": "Overridden properties render with text color #ff9900 (orange); non-overridden properties render #ffffff (white).",
+        "action": "Create an intensity override on L1 in 'beauty' and inspect the property panel DOM.",
+        "expected": "L1 intensity cell computed color is rgb(255,153,0); L1 color cell is rgb(255,255,255). (Tolerance: exact rgb string)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "disabled lights contribute no illumination",
+        "action": "On 'beauty', override L1 enabled=false and compare rendered target sphere brightness to scene layer.",
+        "expected": "With L1 disabled, the target sphere nearest L1 is darker than on the scene layer where L1 is enabled. (Tolerance: qualitative brightness decrease)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T06",
+        "requirement": "Expose window.log_stat() returning a JSON string",
+        "action": "Call log_stat() and JSON.parse the result.",
+        "expected": "Parsed object has activeLayer, lights array of 3 with id/intensity/color/enabled/position/overridden, sceneLights array of 3 with the same shape, and overrideCount matching created overrides. (Tolerance: exact schema)",
+        "dimension": "stability"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ],
+    "required_functions": [
+      {
+        "name": "log_stat",
+        "signature": "log_stat(): string",
+        "description": "Returns a JSON string with activeLayer, lights (id, intensity, color, enabled, position, overridden) for the active layer, sceneLights (same shape, scene-layer values), and overrideCount.",
+        "returns": "JSON string"
+      },
+      {
+        "name": "set_layer",
+        "signature": "set_layer(name: string): boolean",
+        "description": "Switches the active render layer; returns false for unknown layer names.",
+        "returns": "boolean"
+      },
+      {
+        "name": "set_override",
+        "signature": "set_override(lightId: string, property: string, value: any): boolean",
+        "description": "Creates/updates an absolute override on the active layer; returns false for invalid layer/light/property or scene layer.",
+        "returns": "boolean"
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-bd91259ec218/site/index.html",
+  "preview_note": "静态预览加载检查通过；功能评分另列。",
+  "source_url": "https://help.autodesk.com/cloudhelp/2026/CHS/Maya-Rendering/files/GUID-1E0804B5-F81E-4CF4-81A6-BB821790A63B.htm",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-bd91259ec218/result.json",
+  "author_status": "draft"
+}

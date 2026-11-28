@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 8,
+  "id": "d7abfde4-9d11-5f52-b391-bf99be5474f6",
+  "title": "Dawn Departures Board",
+  "instruction": "Build a Three.js scene for an airline's departure board that feels like the calm before an early flight. A vast terminal hall at dawn with a wall of glowing flip-board panels and silhouetted travelers drifting past. The visual identity should be crisp and graphic, using saturated sky gradients against dark architecture. Let visitors hover the board to reveal a flight's destination as a sunlit landscape silhouette blooming behind the lettering.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "a8832de018d52acaed3dbe3fac6f80ae6e6a4fb652440de2fd408e041a401ba2",
+  "preview_url": "open/d7abfde4-9d11-5f52-b391-bf99be5474f6/site/index.html",
+  "preview_bytes": 577203,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "为一家航空公司打造一个 Three.js 出发航班显示屏场景，营造清晨航班前的那份宁静。黎明时分的巨大航站楼大厅，一整面发光的翻页显示屏墙，剪影般的旅客缓缓走过。视觉风格应清晰而富有图形感，用饱和的天空渐变映衬深色建筑。让访客悬停显示屏，在文字背后浮现出阳光照耀的目的地风景剪影。\n"
+}

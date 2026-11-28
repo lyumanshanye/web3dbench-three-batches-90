@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#15113b" />
+    <title>PAD LAB — Build Your Own Controller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/04cc8af6-99a5-5249-b708-2e8624d6fcc0/site/assets/index-BSsBv0l9.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/04cc8af6-99a5-5249-b708-2e8624d6fcc0/site/assets/index-DhGJFZKN.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Interactive 3D controller workshop"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pad Lab home">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span class="brand-name">PAD<span>LAB</span></span>
+          <span class="brand-tag">// controller workshop</span>
+        </a>
+        <div class="topbar-right">
+          <div class="bench-status"><span class="pulse"></span> bench 04 · online</div>
+          <button class="icon-btn" id="soundBtn" aria-label="Toggle workshop sounds" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+          </button>
+          <button class="icon-btn" id="resetBtn" aria-label="Start over">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside class="steps-rail" aria-label="Build steps">
+        <span class="rail-line"></span>
+        <button class="step active" data-focus="shell"><b>01</b><span>Shell</span></button>
+        <button class="step" data-focus="sticks"><b>02</b><span>Sticks</span></button>
+        <button class="step" data-focus="dpad"><b>03</b><span>D-pad</span></button>
+        <button class="step" data-focus="grips"><b>04</b><span>Grips</span></button>
+        <button class="step" data-focus="hero"><b>05</b><span>Hero</span></button>
+      </aside>
+
+      <div class="hud-left">
+        <div class="eyebrow"><span>●</span> Live build</div>
+        <h1>BUILD YOUR<br /><em>PERFECT</em> PAD</h1>
+        <p id="partBlurb">Pick a shell that matches your vibe.</p>
+      </div>
+
+      <div class="hotspots" id="hotspots"></div>
+      <div class="callout" id="callout" aria-live="polite"></div>
+
+      <section class="tray glass" id="tray" aria-label="Parts tray">
+        <div class="tray-head">
+          <div>
+            <div class="tray-step" id="trayStep">Step 01 / 04</div>
+            <h2 id="trayTitle">Pick your shell</h2>
+          </div>
+          <div class="tray-count" id="trayCount">4 colors</div>
+        </div>
+        <div class="options" id="options"></div>
+        <div class="tray-foot">
+          <div class="progress"><span id="progressFill"></span></div>
+          <div class="build-id" id="buildId">BUILD #--</div>
+        </div>
+      </section>
+
+      <div class="view-controls">
+        <button id="spinBtn" class="pill" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-2.3-5.6L14 10h8V2l-3.1 3.1A9.9 9.9 0 0 0 12 2z"/></svg>
+          Spin it
+        </button>
+        <button id="randomBtn" class="pill ghost">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5h-2V6.4l-3.8 3.8-1.4-1.4L17.6 5H16V3zM3 5h4.6l3.2 3.2-1.4 1.4L6.4 6.6 5 8V5zm14 11.6 3.8 3.8 1.4-1.4L18.4 15H21v-2h-5v5h2v-1.4zM5 16l1.4-1.4 3.2 3.2L13 21H3v-5h2v1.4l2.4-2.4"/></svg>
+          Surprise me
+        </button>
+        <button id="shareBtn" class="pill solid">Share build <span>↗</span></button>
+      </div>
+
+      <div class="cursor-tag" id="cursorTag" aria-hidden="true">click me</div>
+    </div>
+
+    <dialog class="share-modal" id="shareModal">
+      <div class="share-card">
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+        <div class="share-kicker">✦ build complete ✦</div>
+        <h2>MEET YOUR<br /><em>NEW PAD.</em></h2>
+        <div class="share-thumb" id="shareThumb"><canvas id="thumbCanvas"></canvas><span class="thumb-badge">PADLAB</span></div>
+        <div class="summary-grid" id="summaryGrid"></div>
+        <label class="name-field">
+          <span>Name this build</span>
+          <input id="buildName" maxlength="24" value="Neon Noodle" autocomplete="off" />
+        </label>
+        <div class="share-actions">
+          <button class="pill solid wide" id="copyBtn">Copy share link</button>
+          <button class="pill ghost" id="downloadBtn">Save image</button>
+        </div>
+        <p class="share-note" id="shareNote">Good taste. Terrible for your thumbs' ego.</p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>

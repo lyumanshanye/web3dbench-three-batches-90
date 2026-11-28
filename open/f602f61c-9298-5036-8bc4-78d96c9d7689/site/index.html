@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An illustrated, interactive field guide to a methane river delta on Titan."
+    />
+    <meta name="theme-color" content="#f1e5c9" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23073f3d'/%3E%3Cpath d='M5 19c5-8 7 5 12-3s6 3 10-2' fill='none' stroke='%23f1c575' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Titan Delta — A Planetary Field Guide</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/f602f61c-9298-5036-8bc4-78d96c9d7689/site/assets/index-CNTylhaG.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/f602f61c-9298-5036-8bc4-78d96c9d7689/site/assets/index-CItPsW5m.css">
+  </head>
+  <body>
+    <main id="app" data-season="dry">
+      <div class="paper-grid" aria-hidden="true"></div>
+      <div class="sun-disc" aria-hidden="true"></div>
+      <canvas id="scene" aria-label="Interactive three-dimensional map of a methane river delta on Titan"></canvas>
+
+      <div class="haze-overlay" aria-hidden="true">
+        <div class="haze-bank haze-bank--one"></div>
+        <div class="haze-bank haze-bank--two"></div>
+        <div class="haze-bank haze-bank--three"></div>
+        <div class="rain-field"></div>
+      </div>
+
+      <header class="masthead">
+        <a class="wordmark" href="#" aria-label="Titan Delta home">
+          <span class="wordmark__kicker">Planetary field notes · No. 07</span>
+          <span class="wordmark__title">Titan <em>Delta</em></span>
+        </a>
+
+        <div class="masthead__site">
+          <span class="site-label">Field site</span>
+          <span class="site-value">Xanadu margin</span>
+          <span class="site-coord">09°S · 112°E · <b>SIMULATED</b></span>
+        </div>
+
+        <nav class="masthead__controls" aria-label="Scene controls">
+          <button class="text-button" id="aboutButton" type="button">
+            <span class="text-button__icon">i</span>
+            <span>About map</span>
+          </button>
+          <div class="season-switch" role="group" aria-label="Switch Titan season">
+            <span class="season-switch__label">Season</span>
+            <div class="season-switch__track">
+              <button class="season-option" data-season="dry" type="button" aria-pressed="true">
+                <span class="season-option__dot"></span>
+                Dry
+              </button>
+              <button class="season-option" data-season="wet" type="button" aria-pressed="false">
+                <span class="season-option__dot"></span>
+                Storm
+              </button>
+            </div>
+          </div>
+          <button class="icon-button" id="resetCamera" type="button" aria-label="Reset the map view" title="Reset view">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4.3 7.2A6.2 6.2 0 1 1 4 11.6M4.3 3.2v4.2h4.2" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <div class="map-meta map-meta--left" aria-hidden="true">
+        <span class="map-meta__line"></span>
+        <span>Orbital field map</span>
+        <span>1 : 240,000</span>
+      </div>
+
+      <div class="map-key" aria-label="Map key">
+        <span class="map-key__label">Key</span>
+        <span class="key-item"><i class="swatch swatch--liquid"></i>Methane liquid</span>
+        <span class="key-item"><i class="swatch swatch--shore"></i>Evaporite</span>
+        <span class="key-item"><i class="swatch swatch--land"></i>Organic terrain</span>
+      </div>
+
+      <div class="labels" id="mapLabels" aria-label="Map observations"></div>
+
+      <section class="field-note" aria-live="polite">
+        <div class="field-note__rule">
+          <span>Field observation</span>
+          <span id="noteIndex">07 / 07</span>
+        </div>
+        <div class="field-note__tag"><span id="noteTag">Seasonal state</span></div>
+        <h2 id="noteTitle">A river holding its breath.</h2>
+        <p id="noteBody">
+          The main stem runs low. Sandbars stack in the channel like pages, and the lakes pull back from pale evaporite shores.
+        </p>
+        <button class="next-note" id="nextNote" type="button">
+          <span>Next observation</span>
+          <svg viewBox="0 0 36 12" aria-hidden="true"><path d="M0 6h33M28 1l5 5-5 5" /></svg>
+        </button>
+      </section>
+
+      <aside class="signals" aria-label="Seasonal hydrology signals">
+        <div class="signals__head">
+          <span>Seasonal signals</span>
+          <span class="live-pill"><i></i>Live model</span>
+        </div>
+        <div class="signal">
+          <div class="signal__row"><span>Channel discharge</span><b id="dischargeValue">36%</b></div>
+          <div class="signal__bar"><i id="dischargeBar" style="--value: 0.36"></i></div>
+        </div>
+        <div class="signal">
+          <div class="signal__row"><span>Lake level</span><b id="lakeValue">+3.2 m</b></div>
+          <div class="signal__bar"><i id="lakeBar" style="--value: 0.27"></i></div>
+        </div>
+        <div class="signal">
+          <div class="signal__row"><span>Haze optical depth</span><b id="hazeValue">0.42</b></div>
+          <div class="signal__bar"><i id="hazeBar" style="--value: 0.22"></i></div>
+        </div>
+        <div class="signals__foot">
+          <span>Model run 18:42 UTC</span>
+          <span id="systemState">Settled</span>
+        </div>
+      </aside>
+
+      <div class="compass" aria-hidden="true">
+        <span class="compass__north">N</span>
+        <span class="compass__ring"></span>
+        <span class="compass__needle" id="compassNeedle"></span>
+      </div>
+
+      <div class="scale-bar" aria-hidden="true">
+        <span class="scale-bar__line"></span>
+        <span>10 km</span>
+      </div>
+
+      <div class="interaction-hint">
+        <span class="interaction-hint__mouse"><i></i></span>
+        <span>Drag to orbit</span>
+        <span class="interaction-hint__divider"></span>
+        <span>Scroll to zoom</span>
+      </div>
+
+      <div class="grain" aria-hidden="true"></div>
+
+      <dialog class="about-dialog" id="aboutDialog">
+        <button class="about-dialog__close" id="closeAbout" type="button" aria-label="Close about panel">×</button>
+        <span class="about-dialog__kicker">About this field guide</span>
+        <h2>A familiar cycle, written in methane.</h2>
+        <p>
+          Titan is the only moon known to have a dense atmosphere and stable liquid on its surface. Its rivers and lakes are made of methane and ethane, and its weather follows a slow seasonal cycle.
+        </p>
+        <p>
+          This map is an illustrative field study inspired by radar observations of Titan's river systems and north polar lakes. Positions, scales, and shoreline details are simplified for exploration, not navigation.
+        </p>
+        <div class="about-dialog__facts">
+          <div><span>Surface temp.</span><b>−179 °C</b></div>
+          <div><span>Orbital year</span><b>29.5 Earth yr</b></div>
+          <div><span>Season length</span><b>≈ 7.4 Earth yr</b></div>
+        </div>
+        <button class="about-dialog__action" id="closeAboutAction" type="button">Return to the delta</button>
+      </dialog>
+    </main>
+  </body>
+</html>

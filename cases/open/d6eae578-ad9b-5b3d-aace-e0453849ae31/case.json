@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 19,
+  "id": "d6eae578-ad9b-5b3d-aace-e0453849ae31",
+  "title": "Floating Market Crate Cascade",
+  "instruction": "Create a lively Three.js floating-market scene where vendors stack wooden crates of produce on tilting docks. Visitors drag crates onto the growing pile as boats bob past and lanterns swing, testing how high they can go before the stack topples into the canal. Use an exuberant palette of mango orange, leafy green, and warm lantern light over dark water. The composition should feel crowded, joyful, and precarious, with the crate tower competing against the bustle of the market for attention.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "25a9f423fa68699c3a7e13643c39da5f959983bb28cabc78efd1830da86b7409",
+  "preview_url": "open/d6eae578-ad9b-5b3d-aace-e0453849ae31/site/index.html",
+  "preview_bytes": 611995,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "用 Three.js 创建一个热闹的水上市场场景，商贩把装满农产品的木箱堆在倾斜的码头上。访客把箱子拖到不断增高的堆上，小船摇过，灯笼摆动，测试在堆倒进运河前能堆多高。采用欢快的色调——芒果橙、叶绿和深色水面上温暖的灯笼光。构图应显得拥挤、欢乐而摇摇欲坠，让箱子塔与市场的喧嚣争夺注意力。\n"
+}

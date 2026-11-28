@@ -1,0 +1,183 @@
+{
+  "group": "rollout",
+  "number": 21,
+  "id": "d4a8c8f4-3176-505b-8555-45361c58a6da",
+  "title": "Reconstruct DeepCAD record 00524212 as parametric extruded solids",
+  "instruction": "Build a single-page Three.js app (no build step, no network) that reconstructs the CAD record bundled at ./fixtures/00524212.json as 3D geometry. The fixture is a DeepCAD JSON document with entities: a Sketch (\"Sketch 1\") whose outer profile JGC is a rectangle, an ExtrudeFeature (\"Extrude 1\") that extrudes JGC along +Z by 1.97, and a second Sketch (\"Sketch 2\") whose outer profile JJy is a rectangle with a slot pattern. All sketch coordinates are in the XY plane (z=0); the sketch transform is identity. Units are arbitrary; use them directly as world units.\n\n1. Base solid: extrude Sketch 1 profile JGC from z=0 to z=1.97. JGC is the rectangle with corners (x,y) = (0,0), (-0.48,0), (-0.48,0.34), (0,0.34). Render it as a closed solid (BoxGeometry 0.48 x 0.34 x 1.97 positioned so its min corner is at x=-0.48, y=0, z=0). Give it a distinct material and name the mesh \"base\".\n\n2. Slot plate: extrude Sketch 2 profile JJy from z=0 to z=1.97. JJy is the rectangle x in [-0.24, 0.24], y in [-0.985, 0.985]. Inside it, the record defines a vertical slot pattern: the outer loop has a notch cut at y in [-0.985, -0.935] with x in [-0.19, 0.19], and the inner loops JJW, JJu, JJS, JJq, JJO, JJm, JJK, JJi, JJG, JJe, JJC are rectangular cutouts. Reconstruct the plate as the outer rectangle minus these rectangular cutouts, using the exact loop coordinates from the fixture (read them from the JSON at runtime; do not hardcode). Name the mesh \"plate\".\n\n3. Spatial constraint: the plate must be positioned so its bottom face is coplanar with the base solid's bottom face (both at z=0) and the plate's x-center is at x=0. The base solid's x-center is at x=-0.24. Expose a slider (range -1.0 to 1.0, step 0.01, default 0.0) that offsets the plate along X; the plate must never intersect the base solid when the offset is 0.0 (they are separated in X by at least 0.0).\n\n4. Camera and picking: frame the camera so both solids are fully visible from a 3/4 view. Implement raycast picking: clicking the base or plate highlights it (emissive color change) and logs its name to the console. Clicking empty space clears the highlight.\n\n5. Deterministic logging: implement window.log_stat() returning a JSON string with keys baseMin, baseMax, plateMin, plateMax (each an [x,y,z] array of the mesh's world-space bounding box), and plateOffsetX (current slider value). Implement window.setOffsetX(v) to set the slider programmatically and update the plate position.\n\n6. Reset: a \"Reset\" button restores the slider to 0.0 and clears any highlight.\n",
+  "type": "creation",
+  "source": "deepcad",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 100.0,
+    "browser_calls": 62,
+    "end_to_end_Q_vlm": 100.0,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-39-939Z.jpeg",
+          "evidence/page-2026-11-27T19-28-08-087Z.jpeg",
+          "evidence/page-2026-11-27T19-28-49-486Z.jpeg"
+        ],
+        "reason": "All stated requirements are delivered coherently: base box, cutout plate from runtime fixture, coplanar bottoms, slider, picking with emissive highlight and console log, log_stat/setOffsetX, and Reset.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-02-799Z.jpeg",
+          "evidence/page-2026-11-27T19-28-26-046Z.jpeg",
+          "evidence/page-2026-11-27T19-28-49-486Z.jpeg"
+        ],
+        "reason": "Pointer picking, highlight clearing, slider drag/keyboard/boundaries, programmatic offset, and Reset all behave reliably and give clear visual feedback.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-56-312Z.jpeg",
+          "evidence/page-2026-11-27T19-28-31-177Z.jpeg",
+          "evidence/page-2026-11-27T19-28-36-803Z.jpeg"
+        ],
+        "reason": "Measured bounds match the CAD record; geometry, depth, occlusion, and slot recesses remain coherent across multiple orbit views and both slider extremes.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-54-549Z.jpeg",
+          "evidence/page-2026-11-27T19-29-12-694Z.jpeg"
+        ],
+        "reason": "Reload is clean, all requests return 200, no console errors, and both desktop and mobile layouts remain readable and functional through repeat operations.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-39-939Z.jpeg",
+          "evidence/page-2026-11-27T19-28-08-087Z.jpeg"
+        ],
+        "reason": "The composition, contrasting materials, legible labels and legend, and highlighted state changes consistently aid understanding of the CAD assembly.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 13
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-b89b4faadcab",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "extrude Sketch 1 profile JGC from z=0 to z=1.97",
+        "action": "Call window.log_stat() and read baseMin/baseMax.",
+        "expected": "baseMin ≈ [-0.48, 0, 0] and baseMax ≈ [0, 0.34, 1.97]. (Tolerance: ±0.01 per component)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "Reconstruct the plate as the outer rectangle minus these rectangular cutouts",
+        "action": "Inspect the plate mesh geometry and count distinct rectangular cutout regions in the XY footprint.",
+        "expected": "Plate footprint spans x in [-0.24,0.24], y in [-0.985,0.985] with the documented rectangular cutouts present (e.g., slot at y in [-0.985,-0.935]). (Tolerance: ±0.01)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "the plate must never intersect the base solid when the offset is 0.0",
+        "action": "Call window.setOffsetX(0.0) then window.log_stat(); compare baseMax[0] and plateMin[0].",
+        "expected": "plateMin[0] >= baseMax[0] (no X overlap at offset 0). (Tolerance: ±0.01)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "Expose a slider (range -1.0 to 1.0, step 0.01, default 0.0)",
+        "action": "Read the slider element attributes and initial value.",
+        "expected": "min=-1.0, max=1.0, step=0.01, value=0.0. (Tolerance: exact)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "clicking the base or plate highlights it (emissive color change) and logs its name to the console",
+        "action": "Simulate a raycast click on the base mesh center and check emissive change and console log.",
+        "expected": "Base mesh emissive color changes and 'base' is logged.",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T06",
+        "requirement": "window.log_stat() returning a JSON string with keys baseMin, baseMax, plateMin, plateMax",
+        "action": "Call window.log_stat() and JSON.parse the result.",
+        "expected": "Parsed object has all four keys as [x,y,z] arrays plus plateOffsetX. (Tolerance: exact)",
+        "dimension": "stability"
+      },
+      {
+        "id": "T07",
+        "requirement": "a \"Reset\" button restores the slider to 0.0 and clears any highlight",
+        "action": "Set offset to 0.5, click Reset, then read slider value and highlight state.",
+        "expected": "Slider value returns to 0.0 and no mesh is highlighted. (Tolerance: exact)",
+        "dimension": "interaction"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": null,
+  "preview_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+  "source_url": "https://github.com/rundiwu/DeepCAD",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-b89b4faadcab/result.json",
+  "author_status": "draft"
+}

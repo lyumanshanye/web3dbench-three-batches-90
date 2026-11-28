@@ -1,0 +1,176 @@
+{
+  "group": "author",
+  "number": 9,
+  "id": "creation-7b1ef0c3525b",
+  "title": "Neon Morph Garden",
+  "instruction": "I’d love a little browser toy called “Neon Morph Garden” where a cloud of 2,000 glowing points slowly breathes between a five-pointed star and a heart. Start on the star (morph 0), with a dark background and a soft bloom glow, and let me drag to orbit around it. Put three theme buttons — Molten, Cosmic, and Emerald — that recolor the points and tweak the glow. Add a Morph button that eases the cloud from star to heart and back, and a Pause button that freezes the motion without breaking orbiting. Please make the motion deterministic from a clock that starts at zero, and expose `window.logState()` so I can peek at the current theme, morph amount between 0 and 1, and elapsed time (keys `theme`, `morph`, `elapsed`). Keep everything local: no models, textures, or network calls.",
+  "type": "creation",
+  "source": "YM1587/Text-styles",
+  "source_commit": "58b1111249f50c8e475e8ff51f5f4cae7bf30268",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "a cloud of 2,000 glowing points",
+      "action": "Inspect the live scene graph and sum vertex counts across visible particle Points objects.",
+      "expected": "The visible particle cloud contains 2,000 vertices total and is rendered in the scene.",
+      "observation": "geometry",
+      "tolerance": "exact vertex count; no tolerance",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "Morph button that eases the cloud from star to heart and back",
+      "action": "Read initial window.logState().morph, click the Morph button, wait about 1.5 s, read morph again, then click again and wait.",
+      "expected": "Initial morph is 0; after the first click morph moves toward 1 and point positions change smoothly; after the second click morph moves back toward 0.",
+      "observation": "animation",
+      "tolerance": "qualitative direction only; no fixed easing rate",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "let me drag to orbit around it",
+      "action": "Simulate a horizontal pointer drag across the canvas and compare camera position before and after.",
+      "expected": "The camera orbits around the sculpture; its position changes while the look-at target remains near the origin.",
+      "observation": "camera",
+      "tolerance": "qualitative; any visible azimuth change",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "three theme buttons — Molten, Cosmic, and Emerald — that recolor the points and tweak the glow",
+      "action": "Click each theme button and read window.logState().theme plus a sample of point colors.",
+      "expected": "The reported theme matches the clicked button and sampled point colors differ between at least two themes.",
+      "observation": "ui_state",
+      "tolerance": "qualitative color difference; exact RGB not required",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Pause button that freezes the motion without breaking orbiting",
+      "action": "Click Pause, record point positions, wait, compare positions, then drag to orbit.",
+      "expected": "Point positions stay fixed while paused, and the camera still responds to dragging.",
+      "observation": "animation",
+      "tolerance": "qualitative; positions should not visibly drift",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-7b1ef0c3525b",
+    "task_type": "creation",
+    "source_name": "YM1587/Text-styles",
+    "source_commit": "58b1111249f50c8e475e8ff51f5f4cae7bf30268",
+    "status": "draft",
+    "reason": "The supplied evidence shows a browser Three.js particle-morph demo with star/heart paths, theme palettes, bloom, orbit controls, and pause behavior. A standalone casual creation task can be authored from this baseline without requiring the upstream repository or visual inspection.",
+    "source_evidence": [
+      {
+        "path": "src/ThreeScene.jsx",
+        "quote": "const particleCount = 10000;",
+        "supports": "Shows the baseline is a large procedural particle cloud, which grounds the requested 2,000-point creation task."
+      },
+      {
+        "path": "src/ThreeScene.jsx",
+        "quote": "const t = (particleIndex / totalParticles) * Math.PI * 2;",
+        "supports": "Shows the heart shape is generated from a parametric curve over particle indices."
+      },
+      {
+        "path": "src/ThreeScene.jsx",
+        "quote": "morphProgressRef.current += (morphTargetRef.current - morphProgressRef.current) * 0.04;",
+        "supports": "Shows the baseline eases a morph target rather than snapping between shapes."
+      },
+      {
+        "path": "src/ThreeScene.jsx",
+        "quote": "bloom: { strength: 1.5, radius: 0.1, threshold: 0.92 }",
+        "supports": "Shows theme-specific bloom settings that motivate the requested soft glow and theme switching."
+      }
+    ],
+    "task": {
+      "title": "Neon Morph Garden",
+      "family": "animation_data",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "I’d love a little browser toy called “Neon Morph Garden” where a cloud of 2,000 glowing points slowly breathes between a five-pointed star and a heart. Start on the star (morph 0), with a dark background and a soft bloom glow, and let me drag to orbit around it. Put three theme buttons — Molten, Cosmic, and Emerald — that recolor the points and tweak the glow. Add a Morph button that eases the cloud from star to heart and back, and a Pause button that freezes the motion without breaking orbiting. Please make the motion deterministic from a clock that starts at zero, and expose `window.logState()` so I can peek at the current theme, morph amount between 0 and 1, and elapsed time (keys `theme`, `morph`, `elapsed`). Keep everything local: no models, textures, or network calls.",
+      "source_rationale": "The repository evidence is a Three.js particle animation that morphs between a star and a heart, uses Molten/Cosmic/Emerald theme palettes with bloom, supports orbit controls, and can pause animation. This creation brief asks for a smaller standalone version of that same animation-data idea, with deterministic state logging so a text-only evaluator can inspect the live 3D scene.",
+      "baseline_observations": [
+        "The baseline uses a large THREE.Points particle cloud and morphs between precomputed star and heart position buffers.",
+        "The baseline defines Molten, Cosmic, and Emerald themes with distinct color palettes and bloom settings.",
+        "The baseline eases morph progress toward a target instead of snapping instantly.",
+        "The baseline attaches OrbitControls for camera orbiting and supports pausing animation updates."
+      ],
+      "candidate_inputs": [
+        "A clean Three.js starter with a full-window canvas and a local dev server; no external assets or network calls.",
+        "No fixture files are required; all particle geometry and animation data must be procedural and local.",
+        "A browser environment with WebGL and pointer-event support for orbit dragging."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "a cloud of 2,000 glowing points",
+          "action": "Inspect the live scene graph and sum vertex counts across visible particle Points objects.",
+          "expected": "The visible particle cloud contains 2,000 vertices total and is rendered in the scene.",
+          "observation": "geometry",
+          "tolerance": "exact vertex count; no tolerance",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "Morph button that eases the cloud from star to heart and back",
+          "action": "Read initial window.logState().morph, click the Morph button, wait about 1.5 s, read morph again, then click again and wait.",
+          "expected": "Initial morph is 0; after the first click morph moves toward 1 and point positions change smoothly; after the second click morph moves back toward 0.",
+          "observation": "animation",
+          "tolerance": "qualitative direction only; no fixed easing rate",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "let me drag to orbit around it",
+          "action": "Simulate a horizontal pointer drag across the canvas and compare camera position before and after.",
+          "expected": "The camera orbits around the sculpture; its position changes while the look-at target remains near the origin.",
+          "observation": "camera",
+          "tolerance": "qualitative; any visible azimuth change",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "three theme buttons — Molten, Cosmic, and Emerald — that recolor the points and tweak the glow",
+          "action": "Click each theme button and read window.logState().theme plus a sample of point colors.",
+          "expected": "The reported theme matches the clicked button and sampled point colors differ between at least two themes.",
+          "observation": "ui_state",
+          "tolerance": "qualitative color difference; exact RGB not required",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "Pause button that freezes the motion without breaking orbiting",
+          "action": "Click Pause, record point positions, wait, compare positions, then drag to orbit.",
+          "expected": "Point positions stay fixed while paused, and the camera still responds to dragging.",
+          "observation": "animation",
+          "tolerance": "qualitative; positions should not visibly drift",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Load the candidate page in a WebGL-capable headless browser. Do not judge visual beauty or compare screenshots. Use the scene graph to count particle vertices, use window.logState() for theme/morph/elapsed values, and use synthetic pointer events for orbit and button clicks. The casual brief intentionally leaves exact star and heart dimensions to the candidate; only the stated 2,000-point count, morph direction, theme names, pause behavior, and orbit behavior should be scored.",
+      "preparation_requirements": [
+        "Provide a clean Three.js starter with a full-window canvas and local module loading.",
+        "Ensure the evaluator can run a WebGL-capable browser and dispatch pointer events to the canvas.",
+        "Confirm the candidate solution exposes window.logState() with theme, morph, and elapsed keys."
+      ],
+      "limitations": [
+        "Runtime validation has not been performed; the starter and browser environment are assumed to work.",
+        "No reference implementation or golden output was produced for this authored task.",
+        "Evaluator validation has not been performed; the acceptance checks are proposed, not executed."
+      ],
+      "required_functions": [
+        {
+          "name": "logState",
+          "signature": "window.logState()",
+          "description": "Returns the current theme name, morph amount in [0,1], and elapsed animation time in seconds for deterministic evaluator inspection.",
+          "returns": "{ theme: string, morph: number, elapsed: number }"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

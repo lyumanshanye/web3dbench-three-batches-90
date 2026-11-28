@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 25,
+  "id": "4550311f-64b7-5bfd-b572-58b1f8d8b7ce",
+  "title": "Copper-Winged Mail Zeppelin",
+  "instruction": "Use Three.js to build an exploratory scene of a copper-winged mail zeppelin navigating a canyon at golden hour. The user should be able to guide the airship along a winding route, with the camera following its banking motion. Include bright, graphic art direction: saturated ochre cliffs, turquoise sky, and polished metal surfaces. The experience should feel like a lively postal adventure.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "ed20341fd5d99cd6847195e46132f30904dceaf59e29916b65a34c88f7f43b31",
+  "preview_url": "open/4550311f-64b7-5bfd-b572-58b1f8d8b7ce/site/index.html",
+  "preview_bytes": 601563,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "使用 Three.js 构建一个探索场景：一架铜翼邮政飞艇在黄金时刻穿越峡谷。用户应能引导飞艇沿蜿蜒路线飞行，摄像机跟随其倾斜动作。采用明亮、图形化的艺术方向：饱和的赭色悬崖、青绿色天空和抛光金属表面。整体体验应像一场生动的邮政冒险。\n"
+}

@@ -1,0 +1,207 @@
+{
+  "group": "author",
+  "number": 2,
+  "id": "editing-aaa0c74cde63",
+  "title": "Crosshair Pick Probe for the TPS Demo",
+  "instruction": "**Goal:** Add a deterministic crosshair picking probe to the existing TPS demo without disturbing the current scene, controls, or player.\n\n**Context:** `demo/src/App.tsx` renders a single `<Canvas>` with `<OrbitControls />`, a screen-center crosshair overlay, `<Physics>`, `<Environment />`, and `<Player />`. The Canvas sets only `camera={{zoom: 2}}`, so the React Three Fiber default `PerspectiveCamera` starts at world position `(0, 0, 5)` looking at the origin; the screen-center ray therefore points along `-Z`.\n\n**Requirements:**\n\n1. Create `demo/src/PickProbe.tsx` exporting a `PickProbe` component and mount it inside the existing `<Canvas>` in `demo/src/App.tsx`. Keep all existing children. The probe must render and function independently of the character model; wrap the existing `<Player>` in `<Suspense fallback={null}>` so a missing remote model cannot block the probe.\n\n2. The probe renders a `THREE.Group` of five axis-aligned box targets, each `1 × 1 × 1` world units, with fixed IDs and initial centers: `alpha (0,0,0)`, `beta (2,0,0)`, `gamma (-2,0,0)`, `delta (0,2,0)`, `epsilon (0,-2,0)`. Set each mesh's `userData.id` to its ID.\n\n3. Every frame, cast a ray from the main camera through screen center (NDC `(0,0)`) with `THREE.Raycaster.setFromCamera`, intersecting only the probe group, and track the nearest hit.\n\n4. Expose `window.log_pick()` returning a JSON-serializable object `{ hit, id, distance, camera, direction }`: `distance` is the nearest intersection distance rounded to 3 decimals (or `null`), `id` is the hit target ID (or `null`), `camera` is the camera world position `[x,y,z]`, and `direction` is the normalized ray direction `[x,y,z]`.\n\n5. Expose `window.set_probe_target(id, x, y, z)` to move a target's center to a world position, and `window.reset_probe()` to restore all five initial positions.\n\n6. Display the current result in an HTML overlay element with `id=\"pick-hud\"` (for example `alpha @ 4.500` or `none`), updated each frame.\n\n**Acceptance:** With the default camera, `log_pick()` must report `alpha` at distance `4.5`. After `set_probe_target(\"alpha\",5,0,0)` and `set_probe_target(\"beta\",0,0,-2)`, it must report `beta` at `6.5`. After moving `beta` off-axis, it must report no hit. `reset_probe()` must restore the initial `alpha @ 4.5` result.",
+  "type": "editing",
+  "source": "Soham1803/TPS-Controls",
+  "source_commit": "8a9e033cada595ede57998a718faa54bce46dcf4",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "With the default camera, `log_pick()` must report `alpha` at distance `4.5`.",
+      "action": "Load the demo without interacting with OrbitControls, then call `window.log_pick()`.",
+      "expected": "Returns `{ hit: true, id: \"alpha\", distance: 4.5 }` with camera `[0,0,5]` and direction `[0,0,-1]`.",
+      "observation": "picking",
+      "tolerance": "distance within +/-0.01; id exact; camera/direction within +/-0.01",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "After `set_probe_target(\"alpha\",5,0,0)` and `set_probe_target(\"beta\",0,0,-2)`, it must report `beta` at `6.5`.",
+      "action": "Call `window.set_probe_target(\"alpha\",5,0,0)` and `window.set_probe_target(\"beta\",0,0,-2)`, then `window.log_pick()`.",
+      "expected": "Returns `{ hit: true, id: \"beta\", distance: 6.5 }`.",
+      "observation": "picking",
+      "tolerance": "distance within +/-0.01; id exact",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "After moving `beta` off-axis, it must report no hit.",
+      "action": "From the T02 state, call `window.set_probe_target(\"beta\",5,0,0)` then `window.log_pick()`.",
+      "expected": "Returns `{ hit: false, id: null, distance: null }`.",
+      "observation": "picking",
+      "tolerance": "exact",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "`reset_probe()` must restore the initial `alpha @ 4.5` result.",
+      "action": "Call `window.reset_probe()` then `window.log_pick()`.",
+      "expected": "Returns `{ hit: true, id: \"alpha\", distance: 4.5 }`.",
+      "observation": "picking",
+      "tolerance": "distance within +/-0.01; id exact",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Display the current result in an HTML overlay element with `id=\"pick-hud\"`",
+      "action": "Inspect `document.getElementById('pick-hud')` after the initial load.",
+      "expected": "Element exists and its text contains `alpha` and `4.5` (for example `alpha @ 4.500`).",
+      "observation": "ui_state",
+      "tolerance": "text contains `alpha` and `4.5`",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "five axis-aligned box targets, each `1 × 1 × 1` world units",
+      "action": "Inspect the probe group's five meshes and their world positions.",
+      "expected": "Five box meshes of size 1x1x1 at the specified initial centers with matching `userData.id`.",
+      "observation": "geometry",
+      "tolerance": "dimensions within +/-0.01; positions within +/-0.01",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-aaa0c74cde63",
+    "task_type": "editing",
+    "source_name": "Soham1803/TPS-Controls",
+    "source_commit": "8a9e033cada595ede57998a718faa54bce46dcf4",
+    "status": "draft",
+    "reason": "Draft editing task grounded in the runnable React Three Fiber demo; it adds a deterministic crosshair picking probe that reuses the existing Canvas camera and screen-center crosshair overlay, fitting the cameras_picking family without requiring new binary assets.",
+    "source_evidence": [
+      {
+        "path": "package/src/index.ts",
+        "quote": "export { updateCamera } from './modules/player/camera';",
+        "supports": "Confirms the package treats camera update as a first-class exported module, grounding a camera/picking task in the existing camera system."
+      },
+      {
+        "path": "package/src/index.ts",
+        "quote": "export { handleShooting } from './modules/player/shooting';",
+        "supports": "Shows raycast shooting is an exported concern, so a crosshair raycast pick probe aligns with the existing architecture."
+      },
+      {
+        "path": "demo/src/App.tsx",
+        "quote": "import { KeyboardControls, OrbitControls } from \"@react-three/drei\"",
+        "supports": "Confirms the demo is a runnable R3F browser app with OrbitControls, the baseline the probe is added to."
+      },
+      {
+        "path": "demo/src/App.tsx",
+        "quote": "camera={{zoom: 2}}",
+        "supports": "Documents the Canvas camera configuration; only zoom is set, so the R3F default PerspectiveCamera position (0,0,5) drives the deterministic screen-center ray."
+      }
+    ],
+    "task": {
+      "title": "Crosshair Pick Probe for the TPS Demo",
+      "family": "cameras_picking",
+      "variation": "technical",
+      "requires_vision": false,
+      "candidate_instruction": "**Goal:** Add a deterministic crosshair picking probe to the existing TPS demo without disturbing the current scene, controls, or player.\n\n**Context:** `demo/src/App.tsx` renders a single `<Canvas>` with `<OrbitControls />`, a screen-center crosshair overlay, `<Physics>`, `<Environment />`, and `<Player />`. The Canvas sets only `camera={{zoom: 2}}`, so the React Three Fiber default `PerspectiveCamera` starts at world position `(0, 0, 5)` looking at the origin; the screen-center ray therefore points along `-Z`.\n\n**Requirements:**\n\n1. Create `demo/src/PickProbe.tsx` exporting a `PickProbe` component and mount it inside the existing `<Canvas>` in `demo/src/App.tsx`. Keep all existing children. The probe must render and function independently of the character model; wrap the existing `<Player>` in `<Suspense fallback={null}>` so a missing remote model cannot block the probe.\n\n2. The probe renders a `THREE.Group` of five axis-aligned box targets, each `1 × 1 × 1` world units, with fixed IDs and initial centers: `alpha (0,0,0)`, `beta (2,0,0)`, `gamma (-2,0,0)`, `delta (0,2,0)`, `epsilon (0,-2,0)`. Set each mesh's `userData.id` to its ID.\n\n3. Every frame, cast a ray from the main camera through screen center (NDC `(0,0)`) with `THREE.Raycaster.setFromCamera`, intersecting only the probe group, and track the nearest hit.\n\n4. Expose `window.log_pick()` returning a JSON-serializable object `{ hit, id, distance, camera, direction }`: `distance` is the nearest intersection distance rounded to 3 decimals (or `null`), `id` is the hit target ID (or `null`), `camera` is the camera world position `[x,y,z]`, and `direction` is the normalized ray direction `[x,y,z]`.\n\n5. Expose `window.set_probe_target(id, x, y, z)` to move a target's center to a world position, and `window.reset_probe()` to restore all five initial positions.\n\n6. Display the current result in an HTML overlay element with `id=\"pick-hud\"` (for example `alpha @ 4.500` or `none`), updated each frame.\n\n**Acceptance:** With the default camera, `log_pick()` must report `alpha` at distance `4.5`. After `set_probe_target(\"alpha\",5,0,0)` and `set_probe_target(\"beta\",0,0,-2)`, it must report `beta` at `6.5`. After moving `beta` off-axis, it must report no hit. `reset_probe()` must restore the initial `alpha @ 4.5` result.",
+      "source_rationale": "The repo is a React Three Fiber third-person controller whose demo already renders a screen-center crosshair and an OrbitControls camera, and whose package exports camera and raycast-shooting modules. A crosshair pick probe is a natural, self-contained extension that exercises camera projection and raycasting (cameras_picking) while preserving the existing scene, controls, and player.",
+      "baseline_observations": [
+        "demo/src/App.tsx renders a single <Canvas> with <OrbitControls />, a screen-center crosshair overlay, <Physics>, <Environment />, and <Player />.",
+        "The Canvas sets only `camera={{zoom: 2}}`, so the R3F default PerspectiveCamera position (0,0,5) looking at the origin applies.",
+        "package/src/index.ts exports updateCamera and handleShooting, confirming camera and raycast concerns are first-class in the package.",
+        "The demo has no existing target-picking readout or HUD that reports what is under the crosshair."
+      ],
+      "candidate_inputs": [
+        "Frozen repository at commit 8a9e033cada595ede57998a718faa54bce46dcf4 (pnpm monorepo with package/ and demo/).",
+        "Runnable demo entry demo/src/App.tsx (Vite + React Three Fiber + drei + Rapier).",
+        "No new binary assets are required; the probe uses procedural box geometry and the existing main camera."
+      ],
+      "preparation_requirements": [
+        "Build the tps-controls package and start the demo dev server (pnpm run dev:watch or pnpm --filter demo dev).",
+        "Provide a headless browser harness able to call window.log_pick(), window.set_probe_target(), and window.reset_probe().",
+        "Ensure the probe renders even if the remote character model is unavailable (the <Player> is wrapped in <Suspense fallback={null}>)."
+      ],
+      "limitations": [
+        "Runtime validation has not been performed; the demo was not executed.",
+        "Reference and evaluator validation have not been performed.",
+        "The baseline <Player> loads remote CDN assets; the probe is specified to be independent of them, but the character model is not exercised by the checks.",
+        "Checks assume the camera remains at the R3F default position; any OrbitControls interaction before evaluation would change the screen-center ray."
+      ],
+      "evaluator_notes": "Run the demo dev server and open the page in a headless browser. Do not interact with OrbitControls before checks so the camera stays at the R3F default (0,0,5) looking at the origin. Call the window functions in order T01 through T04, reading window.log_pick() after each. For T05 read document.getElementById('pick-hud').textContent. For T06 traverse the probe group and verify five 1x1x1 boxes at the specified centers with matching userData.id. Distances are measured along the screen-center ray; expected values 4.5 and 6.5 derive from box front faces at z=0.5 and z=-1.5 with the camera at z=5. Allow +/-0.01 tolerance for floating point.",
+      "required_functions": [
+        {
+          "name": "log_pick",
+          "signature": "window.log_pick(): { hit: boolean, id: string|null, distance: number|null, camera: [number,number,number], direction: [number,number,number] }",
+          "description": "Returns the current nearest crosshair pick result, with distance rounded to 3 decimals and camera/direction as world-space arrays.",
+          "returns": "object"
+        },
+        {
+          "name": "set_probe_target",
+          "signature": "window.set_probe_target(id: string, x: number, y: number, z: number): void",
+          "description": "Moves the probe target with the given ID to the specified world-space center.",
+          "returns": "void"
+        },
+        {
+          "name": "reset_probe",
+          "signature": "window.reset_probe(): void",
+          "description": "Restores all five probe targets to their initial centers.",
+          "returns": "void"
+        }
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "With the default camera, `log_pick()` must report `alpha` at distance `4.5`.",
+          "action": "Load the demo without interacting with OrbitControls, then call `window.log_pick()`.",
+          "expected": "Returns `{ hit: true, id: \"alpha\", distance: 4.5 }` with camera `[0,0,5]` and direction `[0,0,-1]`.",
+          "observation": "picking",
+          "tolerance": "distance within +/-0.01; id exact; camera/direction within +/-0.01",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "After `set_probe_target(\"alpha\",5,0,0)` and `set_probe_target(\"beta\",0,0,-2)`, it must report `beta` at `6.5`.",
+          "action": "Call `window.set_probe_target(\"alpha\",5,0,0)` and `window.set_probe_target(\"beta\",0,0,-2)`, then `window.log_pick()`.",
+          "expected": "Returns `{ hit: true, id: \"beta\", distance: 6.5 }`.",
+          "observation": "picking",
+          "tolerance": "distance within +/-0.01; id exact",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "After moving `beta` off-axis, it must report no hit.",
+          "action": "From the T02 state, call `window.set_probe_target(\"beta\",5,0,0)` then `window.log_pick()`.",
+          "expected": "Returns `{ hit: false, id: null, distance: null }`.",
+          "observation": "picking",
+          "tolerance": "exact",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "`reset_probe()` must restore the initial `alpha @ 4.5` result.",
+          "action": "Call `window.reset_probe()` then `window.log_pick()`.",
+          "expected": "Returns `{ hit: true, id: \"alpha\", distance: 4.5 }`.",
+          "observation": "picking",
+          "tolerance": "distance within +/-0.01; id exact",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "Display the current result in an HTML overlay element with `id=\"pick-hud\"`",
+          "action": "Inspect `document.getElementById('pick-hud')` after the initial load.",
+          "expected": "Element exists and its text contains `alpha` and `4.5` (for example `alpha @ 4.500`).",
+          "observation": "ui_state",
+          "tolerance": "text contains `alpha` and `4.5`",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "five axis-aligned box targets, each `1 × 1 × 1` world units",
+          "action": "Inspect the probe group's five meshes and their world positions.",
+          "expected": "Five box meshes of size 1x1x1 at the specified initial centers with matching `userData.id`.",
+          "observation": "geometry",
+          "tolerance": "dimensions within +/-0.01; positions within +/-0.01",
+          "critical": false
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

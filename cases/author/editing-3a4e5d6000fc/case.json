@@ -1,0 +1,233 @@
+{
+  "group": "author",
+  "number": 22,
+  "id": "editing-3a4e5d6000fc",
+  "title": "Deterministic Cloud Simulation API for the Volumetric Cloud Demo",
+  "instruction": "This project is a WebGL 2 volumetric-cloud demo. The render loop in `src/index.js` already contains the deterministic math for camera movement, sun placement, wind scrolling, and the interleaved pixel sequence, but that math is entangled with the WebGL renderer and cannot be exercised without a GPU. Refactor it into a standalone, dependency-free module and expose it globally so it can be tested headlessly, while keeping the existing demo behavior identical.\n\nAdd a new file `src/sim.js` that is plain JavaScript with no imports and no reference to `THREE`, WebGL, or the DOM. Load it from `index.html` with `<script src=\"src/sim.js\"></script>` placed before `dist/main.js`. It must define `window.cloudSim` unconditionally (even when WebGL 2 is unavailable). Then update the render loop in `src/index.js` to call these functions instead of the inline math, preserving current behavior.\n\nRequirements:\n\n1. `window.cloudSim.stepCamera(position, keys, dt)` — `position` is `{x,y,z}` (initial camera is `(0, -2, 3)`), `keys` is an object with boolean fields `W, A, S, D, shift, space`, and `dt` is seconds. Compute `moveDistance = 4 * dt`. Apply, in this precedence: if `W` then `z -= moveDistance` else if `S` then `z += moveDistance`; if `A` then `x -= moveDistance` else if `D` then `x += moveDistance`; if `shift` then `y -= moveDistance` else if `space` then `y += moveDistance`. Return a new `{x,y,z}`; do not mutate the input.\n\n2. `window.cloudSim.sunPosition(inclination, azimuth, distance)` — with `theta = Math.PI * (inclination - 0.5)` and `phi = 2 * Math.PI * (azimuth - 0.5)`, return `{ x: distance*cos(phi), y: distance*sin(phi)*sin(theta), z: distance*sin(phi)*cos(theta) }`. Defaults are `inclination = 0.1`, `azimuth = 0.25`, `distance = 400000`.\n\n3. `window.cloudSim.windOffset(time, speed, dir)` — `dir` is `{x,y,z}`. Normalize `dir` to unit length and return `{x,y,z}` equal to the unit vector scaled by `time * speed`. If `dir` has zero length, return `{0,0,0}`.\n\n4. `window.cloudSim.pixelSequenceStep(n)` — return the element of `[0,10,2,8,5,15,7,13,1,11,3,9,4,14,6,12]` at index `((n % 16) + 16) % 16`.\n\n5. The render loop must use `stepCamera` for WASD/Shift/Space movement, `sunPosition` for the sun sphere, `windOffset` for the wind uniform, and `pixelSequenceStep` for the interleaved update index, so the visible demo is unchanged.\n\nAll returned numbers are in world units; camera and sun coordinates are in the same space as the existing scene.",
+  "type": "editing",
+  "source": "tkchanat/webgl-volumetric-cloud",
+  "source_commit": "6c66cb163eddba24e200a103566d9dfbf1d81035",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "Compute `moveDistance = 4 * dt`.",
+      "action": "Call window.cloudSim.stepCamera({x:0,y:-2,z:3}, {W:true}, 0.5) and read the returned object.",
+      "expected": "Returns {x:0, y:-2, z:1} (moveDistance = 2 applied to z).",
+      "observation": "camera",
+      "tolerance": "1e-6",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "return `{ x: distance*cos(phi), y: distance*sin(phi)*sin(theta), z: distance*sin(phi)*cos(theta) }`",
+      "action": "Call window.cloudSim.sunPosition(0.5, 0.5, 400000).",
+      "expected": "Returns {x:400000, y:0, z:0}.",
+      "observation": "transforms",
+      "tolerance": "1e-3",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Normalize `dir` to unit length and return `{x,y,z}` equal to the unit vector scaled by `time * speed`.",
+      "action": "Call window.cloudSim.windOffset(2, 0.75, {x:0.4,y:0,z:-1}).",
+      "expected": "Returns approximately {x:0.557086, y:0, z:-1.392715}.",
+      "observation": "animation",
+      "tolerance": "1e-4",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Defaults are `inclination = 0.1`, `azimuth = 0.25`, `distance = 400000`.",
+      "action": "Call window.cloudSim.sunPosition(0.1, 0.25, 400000).",
+      "expected": "Returns approximately {x:0, y:380422.61, z:-123606.80}.",
+      "observation": "transforms",
+      "tolerance": "1.0",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "return the element of `[0,10,2,8,5,15,7,13,1,11,3,9,4,14,6,12]` at index `((n % 16) + 16) % 16`",
+      "action": "Call window.cloudSim.pixelSequenceStep for n = 0, 1, 15, 16, 17.",
+      "expected": "Returns 0, 10, 12, 0, 10 respectively.",
+      "observation": "animation",
+      "tolerance": "exact",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "It must define `window.cloudSim` unconditionally (even when WebGL 2 is unavailable).",
+      "action": "Load src/sim.js in a page without WebGL 2, check window.cloudSim, and call windOffset(1, 1, {x:0,y:0,z:0}).",
+      "expected": "window.cloudSim is defined and windOffset returns {x:0,y:0,z:0}.",
+      "observation": "runtime",
+      "tolerance": "exact",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "if `A` then `x -= moveDistance` else if `D` then `x += moveDistance`",
+      "action": "Call window.cloudSim.stepCamera({x:0,y:-2,z:3}, {A:true, D:true}, 0.5) and confirm the input object is unchanged.",
+      "expected": "Returns {x:-2, y:-2, z:3} (A wins over D) and the input position is not mutated.",
+      "observation": "camera",
+      "tolerance": "1e-6",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-3a4e5d6000fc",
+    "task_type": "editing",
+    "source_name": "tkchanat/webgl-volumetric-cloud",
+    "source_commit": "6c66cb163eddba24e200a103566d9dfbf1d81035",
+    "status": "draft",
+    "reason": "The baseline is a runnable browser WebGL 2 demo whose deterministic camera, sun, wind, and pixel-sequence math is inline in src/index.js and entangled with the renderer. Extracting that math into a headless-testable module is a behavior-preserving editing task that exercises real 3D transforms and animation without requiring a GPU.",
+    "source_evidence": [
+      {
+        "path": "src/index.js",
+        "quote": "var moveDistance = 4 * dt;",
+        "supports": "Per-frame camera movement distance used by the WASD/Shift/Space controls."
+      },
+      {
+        "path": "src/index.js",
+        "quote": "sunSphere.position.x = distance * Math.cos(phi);",
+        "supports": "Sun placement on a sphere from inclination/azimuth via cos/sin of phi and theta."
+      },
+      {
+        "path": "src/index.js",
+        "quote": "var pixelSequence = [0, 10, 2, 8, 5, 15, 7, 13, 1, 11, 3, 9, 4, 14, 6, 12];",
+        "supports": "The 16-entry interleaved update index sequence used for quarter updates."
+      },
+      {
+        "path": "src/index.js",
+        "quote": "this.wind_direction_x = 0.4;",
+        "supports": "Default wind direction component that feeds the wind uniform."
+      }
+    ],
+    "task": {
+      "title": "Deterministic Cloud Simulation API for the Volumetric Cloud Demo",
+      "family": "animation_data",
+      "variation": "specific",
+      "requires_vision": false,
+      "candidate_instruction": "This project is a WebGL 2 volumetric-cloud demo. The render loop in `src/index.js` already contains the deterministic math for camera movement, sun placement, wind scrolling, and the interleaved pixel sequence, but that math is entangled with the WebGL renderer and cannot be exercised without a GPU. Refactor it into a standalone, dependency-free module and expose it globally so it can be tested headlessly, while keeping the existing demo behavior identical.\n\nAdd a new file `src/sim.js` that is plain JavaScript with no imports and no reference to `THREE`, WebGL, or the DOM. Load it from `index.html` with `<script src=\"src/sim.js\"></script>` placed before `dist/main.js`. It must define `window.cloudSim` unconditionally (even when WebGL 2 is unavailable). Then update the render loop in `src/index.js` to call these functions instead of the inline math, preserving current behavior.\n\nRequirements:\n\n1. `window.cloudSim.stepCamera(position, keys, dt)` — `position` is `{x,y,z}` (initial camera is `(0, -2, 3)`), `keys` is an object with boolean fields `W, A, S, D, shift, space`, and `dt` is seconds. Compute `moveDistance = 4 * dt`. Apply, in this precedence: if `W` then `z -= moveDistance` else if `S` then `z += moveDistance`; if `A` then `x -= moveDistance` else if `D` then `x += moveDistance`; if `shift` then `y -= moveDistance` else if `space` then `y += moveDistance`. Return a new `{x,y,z}`; do not mutate the input.\n\n2. `window.cloudSim.sunPosition(inclination, azimuth, distance)` — with `theta = Math.PI * (inclination - 0.5)` and `phi = 2 * Math.PI * (azimuth - 0.5)`, return `{ x: distance*cos(phi), y: distance*sin(phi)*sin(theta), z: distance*sin(phi)*cos(theta) }`. Defaults are `inclination = 0.1`, `azimuth = 0.25`, `distance = 400000`.\n\n3. `window.cloudSim.windOffset(time, speed, dir)` — `dir` is `{x,y,z}`. Normalize `dir` to unit length and return `{x,y,z}` equal to the unit vector scaled by `time * speed`. If `dir` has zero length, return `{0,0,0}`.\n\n4. `window.cloudSim.pixelSequenceStep(n)` — return the element of `[0,10,2,8,5,15,7,13,1,11,3,9,4,14,6,12]` at index `((n % 16) + 16) % 16`.\n\n5. The render loop must use `stepCamera` for WASD/Shift/Space movement, `sunPosition` for the sun sphere, `windOffset` for the wind uniform, and `pixelSequenceStep` for the interleaved update index, so the visible demo is unchanged.\n\nAll returned numbers are in world units; camera and sun coordinates are in the same space as the existing scene.",
+      "source_rationale": "The baseline's deterministic 3D math (camera movement, sun spherical placement, wind vector, pixel sequence) lives inline in src/index.js and is entangled with WebGL, so extracting it into a testable module is a natural, behavior-preserving editing task that exercises real 3D transforms and animation without requiring a GPU.",
+      "baseline_observations": [
+        "Camera starts at (0, -2, 3) with FOV 75, near 0.1, far 1000 (src/index.js).",
+        "Per-frame movement uses `var moveDistance = 4 * dt;` with W/S on z, A/D on x, Shift/Space on y.",
+        "Sun position is computed from inclination/azimuth on a 400000-unit sphere via cos/sin of theta and phi.",
+        "The interleaved update index cycles through pixelSequence = [0,10,2,8,5,15,7,13,1,11,3,9,4,14,6,12].",
+        "Wind direction defaults are x=0.4, y=0.0, z=-1.0 and are passed as a THREE.Vector3 uniform."
+      ],
+      "candidate_inputs": [
+        "Frozen repository at commit 6c66cb163eddba24e200a103566d9dfbf1d81035.",
+        "index.html (loads src/threex.keyboardstate.js and dist/main.js).",
+        "src/index.js (render loop, config, uniforms).",
+        "dist/main.js (committed webpack bundle).",
+        "package.json (build/serve scripts)."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "Compute `moveDistance = 4 * dt`.",
+          "action": "Call window.cloudSim.stepCamera({x:0,y:-2,z:3}, {W:true}, 0.5) and read the returned object.",
+          "expected": "Returns {x:0, y:-2, z:1} (moveDistance = 2 applied to z).",
+          "observation": "camera",
+          "tolerance": "1e-6",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "return `{ x: distance*cos(phi), y: distance*sin(phi)*sin(theta), z: distance*sin(phi)*cos(theta) }`",
+          "action": "Call window.cloudSim.sunPosition(0.5, 0.5, 400000).",
+          "expected": "Returns {x:400000, y:0, z:0}.",
+          "observation": "transforms",
+          "tolerance": "1e-3",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "Normalize `dir` to unit length and return `{x,y,z}` equal to the unit vector scaled by `time * speed`.",
+          "action": "Call window.cloudSim.windOffset(2, 0.75, {x:0.4,y:0,z:-1}).",
+          "expected": "Returns approximately {x:0.557086, y:0, z:-1.392715}.",
+          "observation": "animation",
+          "tolerance": "1e-4",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "Defaults are `inclination = 0.1`, `azimuth = 0.25`, `distance = 400000`.",
+          "action": "Call window.cloudSim.sunPosition(0.1, 0.25, 400000).",
+          "expected": "Returns approximately {x:0, y:380422.61, z:-123606.80}.",
+          "observation": "transforms",
+          "tolerance": "1.0",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "return the element of `[0,10,2,8,5,15,7,13,1,11,3,9,4,14,6,12]` at index `((n % 16) + 16) % 16`",
+          "action": "Call window.cloudSim.pixelSequenceStep for n = 0, 1, 15, 16, 17.",
+          "expected": "Returns 0, 10, 12, 0, 10 respectively.",
+          "observation": "animation",
+          "tolerance": "exact",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "It must define `window.cloudSim` unconditionally (even when WebGL 2 is unavailable).",
+          "action": "Load src/sim.js in a page without WebGL 2, check window.cloudSim, and call windOffset(1, 1, {x:0,y:0,z:0}).",
+          "expected": "window.cloudSim is defined and windOffset returns {x:0,y:0,z:0}.",
+          "observation": "runtime",
+          "tolerance": "exact",
+          "critical": false
+        },
+        {
+          "id": "T07",
+          "requirement_quote": "if `A` then `x -= moveDistance` else if `D` then `x += moveDistance`",
+          "action": "Call window.cloudSim.stepCamera({x:0,y:-2,z:3}, {A:true, D:true}, 0.5) and confirm the input object is unchanged.",
+          "expected": "Returns {x:-2, y:-2, z:3} (A wins over D) and the input position is not mutated.",
+          "observation": "camera",
+          "tolerance": "1e-6",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Load src/sim.js standalone in a minimal HTML page (no WebGL 2, no THREE) and call the window.cloudSim functions directly, comparing returned numbers to the expected fixtures within the stated tolerances. No GPU, shaders, or binary assets are needed for the scored checks. Verify the render-loop rewiring by inspecting src/index.js for calls to stepCamera, sunPosition, windOffset, and pixelSequenceStep, and confirm index.html includes src/sim.js before dist/main.js. Confirm stepCamera does not mutate its input and that windOffset guards the zero-length direction.",
+      "preparation_requirements": [
+        "Provide the frozen baseline files; no network access.",
+        "Ensure src/sim.js can be loaded standalone in a minimal HTML page without WebGL 2.",
+        "Evaluator harness loads src/sim.js and calls window.cloudSim functions; no GPU required for scored checks."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "WebGL 2 rendering, GPU shaders, and the 8 MB / 30 MB binary assets are not exercised by the scored checks.",
+        "The render-loop rewiring is verified by inspection, not by pixel output."
+      ],
+      "required_functions": [
+        {
+          "name": "stepCamera",
+          "signature": "stepCamera(position, keys, dt)",
+          "description": "Return a new {x,y,z} camera position after applying moveDistance = 4*dt with W/S on z, A/D on x, Shift/Space on y, without mutating the input.",
+          "returns": "{x:number, y:number, z:number}"
+        },
+        {
+          "name": "sunPosition",
+          "signature": "sunPosition(inclination, azimuth, distance)",
+          "description": "Return the sun sphere position {x,y,z} from inclination/azimuth using theta and phi spherical formulas.",
+          "returns": "{x:number, y:number, z:number}"
+        },
+        {
+          "name": "windOffset",
+          "signature": "windOffset(time, speed, dir)",
+          "description": "Return the normalized wind direction scaled by time*speed, or {0,0,0} for a zero-length direction.",
+          "returns": "{x:number, y:number, z:number}"
+        },
+        {
+          "name": "pixelSequenceStep",
+          "signature": "pixelSequenceStep(n)",
+          "description": "Return the pixelSequence element at index ((n % 16) + 16) % 16.",
+          "returns": "number"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

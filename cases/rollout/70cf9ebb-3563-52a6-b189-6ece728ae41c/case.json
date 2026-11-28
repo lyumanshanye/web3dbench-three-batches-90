@@ -1,0 +1,185 @@
+{
+  "group": "rollout",
+  "number": 18,
+  "id": "70cf9ebb-3563-52a6-b189-6ece728ae41c",
+  "title": "ABO Single-Mesh Inspector: Geometry-Derived Framing and Raycast Picking",
+  "instruction": "Build a browser Three.js scene (ES modules, no network at runtime) that loads the bundled model at ./fixtures/B086VNNCNG.glb and acts as a single-object inspector with geometry-derived camera framing and click-to-pick behavior. The manifest records one node (index 0, name \"RootNode\") referencing mesh 0 with identity translation/rotation/scale, and one material named \"B086VNNCNG_TRB_MDL_MR\". Do not hardcode dimensions; measure them from the loaded geometry.\n\n1. Loading and bounds: Load the GLB, add it to the scene, and compute the world-space axis-aligned bounding box (Box3.setFromObject) after applying node transforms. Expose window.getModelBounds() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z]} in world units. All values must be derived from the loaded geometry, not constants.\n\n2. Geometry-derived framing: On load and on window.resetCamera(), position a PerspectiveCamera (fov 45, near 0.01, far 1000) so the whole bounding box is visible with margin. Compute the bounding-sphere radius r as box.getBoundingSphere(new THREE.Sphere()).radius (the Box3 bounding-sphere convention, not the half-diagonal), then compute the camera distance from r and fov: distance = r / sin(fov/2 in radians) * 1.15. Aim the camera at the box center along +Z (camera at center + [0, 0, distance]). Expose window.getCameraState() returning {position:[x,y,z], target:[x,y,z], distance:number}.\n\n3. Orbit controls: Allow mouse-drag orbit and wheel zoom around the box center. Clamp zoom so the camera distance stays within [0.5 * distance0, 4 * distance0], where distance0 is the initial framing distance from step 2.\n\n4. Raycast picking: On a left click (not a drag), raycast from the pointer through the camera against the loaded mesh. If it hits, place a small marker (a sphere of radius 0.02 * max(size)) at the hit point and record the hit. Expose window.getLastPick() returning {hit:boolean, point:[x,y,z]|null, distance:number|null}. Clicking empty space sets hit:false and clears the marker.\n\n5. Deterministic logging: Expose window.log_stat() returning a JSON-serializable object {bounds:getModelBounds(), camera:getCameraState(), lastPick:getLastPick()} so state can be read without screenshots.\n\n6. Reset: window.resetCamera() restores the step-2 framing and clears the last pick and marker. Provide a visible on-screen button that calls resetCamera().\n\nAll required functions must be attached to window. The scene must render the model with a neutral background and a directional light so the mesh is visible.\n",
+  "type": "creation",
+  "source": "abo",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 77.5,
+    "browser_calls": 44,
+    "end_to_end_Q_vlm": 77.5,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-22-37-701Z.jpeg",
+          "evidence/page-2026-11-27T19-22-52-945Z.jpeg",
+          "evidence/page-2026-11-27T19-23-24-226Z.jpeg"
+        ],
+        "reason": "The core inspector flow is delivered coherently, including measured bounds, picking, bounded orbit/zoom, logging, and reset. The specific minor requested omission is the incorrect Box3 bounding-sphere distance computation.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-22-46-094Z.jpeg",
+          "evidence/page-2026-11-27T19-22-52-945Z.jpeg",
+          "evidence/page-2026-11-27T19-22-59-052Z.jpeg",
+          "evidence/page-2026-11-27T19-23-24-226Z.jpeg"
+        ],
+        "reason": "Advertised interactions are discoverable and reliable in repeated sequences: orbit, zoom boundaries, accurate pick feedback, empty-space clearing, reset via visible button, and recovery on reload.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-22-37-701Z.jpeg",
+          "evidence/page-2026-11-27T19-22-46-094Z.jpeg",
+          "evidence/page-2026-11-27T19-23-09-249Z.jpeg"
+        ],
+        "reason": "Geometry-derived bounds and camera aim are correct, while orbiting reveals coherent depth and occlusion. The required camera framing distance is materially too short, and the initial view plus dark material obscure much of the frame.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-23-27-532Z.jpeg",
+          "evidence/page-2026-11-27T19-23-49-982Z.jpeg"
+        ],
+        "reason": "Desktop and mobile views render reliably, the button remains the only visible lower control, keyboard focus works, reload succeeds, and no console errors or failed resources were observed. The horizontal mobile clipping is a local layout issue.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-22-37-701Z.jpeg",
+          "evidence/page-2026-11-27T19-22-46-094Z.jpeg",
+          "evidence/page-2026-11-27T19-23-27-532Z.jpeg"
+        ],
+        "reason": "The sparse inspector UI is readable and composition is clean, but the black frame nearly merges into the dark background, lighting fails to reveal the model's internal structure, and the mobile default view clips the object.",
+        "score": 2
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 9
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-2b469db6d06d",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T04"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "Expose window.getModelBounds() returning {min:[x,y,z], max:[x,y,z], size:[x,y,z], center:[x,y,z]} in world units.",
+        "action": "Load the page, call window.getModelBounds(), and compare size to the accessor bounds span (max-min) since node transform is identity.",
+        "expected": "size approximates [1.9627, 0.6593, 2.0792] within tolerance; center approximates [0.0009, 0.3296, 0.0].",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "Compute the bounding-sphere radius r as box.getBoundingSphere(new THREE.Sphere()).radius (the Box3 bounding-sphere convention, not the half-diagonal), then compute the camera distance from r and fov: distance = r / sin(fov/2 in radians) * 1.15.",
+        "action": "Call window.getCameraState() after load and recompute expected distance using r = Box3.getBoundingSphere().radius from the measured bounds and fov 45.",
+        "expected": "Reported distance equals r / sin(22.5deg) * 1.15 within tolerance, where r is the Box3 bounding-sphere radius.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "Aim the camera at the box center along +Z (camera at center + [0, 0, distance]).",
+        "action": "Read getCameraState() and check position relative to center.",
+        "expected": "position.x ~= center.x, position.y ~= center.y, position.z ~= center.z + distance. (Tolerance: abs 0.01)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "If it hits, place a small marker (a sphere of radius 0.02 * max(size)) at the hit point and record the hit.",
+        "action": "Project a known surface point (e.g., the box center offset to a front-facing surface point) to screen coordinates, click there, and call window.getLastPick().",
+        "expected": "hit is true, point is a finite 3-vector near the model surface, distance is a positive number.",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "Clicking empty space sets hit:false and clears the marker.",
+        "action": "Click a corner of the viewport away from the model and call window.getLastPick().",
+        "expected": "hit is false, point is null, distance is null. (Tolerance: exact)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T06",
+        "requirement": "Clamp zoom so the camera distance stays within [0.5 * distance0, 4 * distance0]",
+        "action": "Wheel-zoom in and out repeatedly, then read getCameraState().distance.",
+        "expected": "distance never below 0.5*distance0 nor above 4*distance0. (Tolerance: abs 0.01)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T07",
+        "requirement": "window.resetCamera() restores the step-2 framing and clears the last pick and marker.",
+        "action": "After orbiting and picking, call window.resetCamera() and read getCameraState() and getLastPick().",
+        "expected": "Camera returns to initial framing distance and +Z position; lastPick.hit is false. (Tolerance: abs 0.01)",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-2b469db6d06d/site/index.html",
+  "preview_note": "静态预览加载检查通过；功能评分另列。",
+  "source_url": "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/3dmodels/original/G/B086VNNCNG.glb",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-2b469db6d06d/result.json",
+  "author_status": "draft"
+}

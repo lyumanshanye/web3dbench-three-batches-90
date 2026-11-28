@@ -1,0 +1,19 @@
+{
+  "group": "open",
+  "number": 2,
+  "id": "d49057b7-4f81-5570-81fc-53a670d1176c",
+  "title": "Whispering Tunnel Directory",
+  "instruction": "Create a Three.js information site for a walkthrough tunnel where whispers become visible ribbons of light. The 3D scene shows a curving corridor whose walls emit flowing luminous text-like streams in turquoise and warm amber against dark stone. Frame it with readable wayfinding content: tunnel zones, an audio guide, and opening hours. Hovering a ribbon can pause it and surface a short legend, giving the experience an atmospheric but navigable editorial character.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "74e613bd6f406b006d5a27a92af41e35479f442514441bebc11469ee611a6972",
+  "preview_url": "open/d49057b7-4f81-5570-81fc-53a670d1176c/site/index.html",
+  "preview_bytes": 934026,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "用 Three.js 为一个低语化作可见光带的步行隧道构建信息型网站。3D 场景展示一条弯曲廊道，墙壁在深色岩石背景上散发青绿与暖琥珀色的流动光带，形似文字。用清晰可读的导览内容加以框定：隧道分区、语音导览与开放时间。悬停光带可使其暂停并浮出简短说明，让体验兼具氛围感与可导航的编辑气质。\n",
+  "thumbnail": "thumbnails/d49057b7-4f81-5570-81fc-53a670d1176c.jpg"
+}

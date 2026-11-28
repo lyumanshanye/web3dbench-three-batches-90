@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 13,
+  "id": "04cc8af6-99a5-5249-b708-2e8624d6fcc0",
+  "title": "Modular Controller Builder",
+  "instruction": "Use Three.js to let gamers build a modular controller piece by piece. Start with a base shell, then click hotspots to swap stick colors, d-pad styles, and grip textures. The camera glides to each part as it changes, and the final build can be spun for a hero shot. Keep the interface as a playful workshop with floating labels and bright, punchy colors. End with a shareable build summary.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "d421c131a453c858c57e6f3cb4403b82e9114f2984a1cd1a6fa9579b45da6076",
+  "preview_url": "open/04cc8af6-99a5-5249-b708-2e8624d6fcc0/site/index.html",
+  "preview_bytes": 629042,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "使用 Three.js 让玩家逐件搭建模块化控制器。从基础外壳开始，然后点击热点更换摇杆颜色、方向键样式和握把纹理。相机在部件变化时滑向该部件，最终成品可旋转展示英雄镜头。界面保持为俏皮的工作坊风格，带有浮动标签和明亮、有力的色彩。最后以可分享的配置摘要结束。\n"
+}

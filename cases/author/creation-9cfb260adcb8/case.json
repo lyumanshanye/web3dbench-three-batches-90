@@ -1,0 +1,219 @@
+{
+  "group": "author",
+  "number": 20,
+  "id": "creation-9cfb260adcb8",
+  "title": "Aperture Pick Lab",
+  "instruction": "Build a single-page Three.js application called \"Aperture Pick Lab\" from the clean starter. Use only procedural geometry and local code; do not load models, textures, fonts, images, accounts, or network services. The world is Y-up, one unit is one meter, and the initial viewport is 1280×720.\n\n1. Scene: add a 20×20 m ground plane at y = -1.5 with a subtle grid. Add four pickable spheres, each radius 0.5 m, with userData.pickable = true and userData.id set: A at (0, 0, 6), B at (0, 0, 4), C at (0, 0, 2), and D at (2, 0, 4). Give A, B, C, and D distinct solid colors. Add a perspective camera with fov 50, near 0.1, far 100, initial position (0, 0, 10), and target (0, 0, 0). Add ambient and directional lighting so the spheres are visible.\n\n2. Camera controls: left-drag orbits around the target (0, 0, 0); wheel zoom changes camera distance and must clamp to [3, 20] m. Do not pan. Provide an HTML button labeled \"Reset View\" that calls the same reset behavior as window.resetView().\n\n3. Picking: on pointer move, cast a ray from the pointer using THREE.Raycaster.setFromCamera with NDC x = 2*(px/width)-1 and y = 1-2*(py/height). Consider only meshes with userData.pickable === true. Sort hits by distance ascending; if two distances differ by less than 0.0001, sort by userData.id lexicographically. The nearest hit is hovered. On click, the nearest hit becomes selected; clicking empty space clears selection. Hovered spheres must use an emissive highlight; the selected sphere must show a wireframe outline or scale 1.15. A HUD line must read exactly \"Hover: <id or none> | Selected: <id or none>\".\n\n4. Required global functions: window.resetView() restores the camera to position (0, 0, 10) and target (0, 0, 0), clears hover and selection, and returns true. window.pickProbe(xPct, yPct) accepts percentages in [0, 100] measured from the top-left of the canvas, casts the same ray, and returns an array of all pickable hits sorted as in requirement 3. Each hit is {id, distance, point: {x, y, z}} with distance and point components rounded to 3 decimals. pickProbe must not change hover or selection. window.getPickState() returns {hovered, selected, camera: {position: {x,y,z}, target: {x,y,z}}} using null for no hover/selection and numbers rounded to 3 decimals.\n\n5. Initial state: after load, call resetView(); hovered and selected are null, and the HUD reads \"Hover: none | Selected: none\". The center of the 1280×720 viewport is (50, 50). With the initial camera and 1280×720 viewport, pickProbe(50, 50) must return A, B, C in that order with distances 3.5, 5.5, and 7.5 m (±0.02 m), and the first point must be (0, 0, 6.5) (±0.02 m). D must not appear in that result. At the initial 1280×720 viewport, pickProbe(70, 50) must return D as the first hit.\n\n6. Keep the app deterministic: no random values, no time-based camera drift, and no external requests. The scene must remain interactive after reset.",
+  "type": "creation",
+  "source": "bjr3ady/3d-viewer",
+  "source_commit": "697c67b866cb38362c205adb69c80492768d55a5",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "Add four pickable spheres, each radius 0.5 m, with userData.pickable = true and userData.id set: A at (0, 0, 6), B at (0, 0, 4), C at (0, 0, 2), and D at (2, 0, 4).",
+      "action": "Inspect the live scene graph for four sphere meshes with userData.pickable true and ids A, B, C, D.",
+      "expected": "Four sphere meshes exist with radius 0.5 m and centers at the specified coordinates.",
+      "observation": "geometry",
+      "tolerance": "0.01 m",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "With the initial camera and 1280×720 viewport, pickProbe(50, 50) must return A, B, C in that order with distances 3.5, 5.5, and 7.5 m (±0.02 m), and the first point must be (0, 0, 6.5) (±0.02 m).",
+      "action": "Call window.resetView(), then call window.pickProbe(50, 50) and inspect the returned array.",
+      "expected": "Returned ids are [A, B, C]; distances are [3.5, 5.5, 7.5]; first point is (0, 0, 6.5).",
+      "observation": "picking",
+      "tolerance": "±0.02 m",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "At the initial 1280×720 viewport, pickProbe(70, 50) must return D as the first hit.",
+      "action": "Call window.resetView(), then call window.pickProbe(70, 50) and inspect the first returned hit.",
+      "expected": "The first hit id is D; no other id precedes D in the returned array.",
+      "observation": "picking",
+      "tolerance": "first element id exact; viewport 1280×720",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "On click, the nearest hit becomes selected; clicking empty space clears selection.",
+      "action": "Dispatch a click at canvas center, then a click at (5, 5) after resetView.",
+      "expected": "Selected id is A after the center click; selected id is null after the empty-space click.",
+      "observation": "picking",
+      "tolerance": "exact id",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "window.resetView() restores the camera to position (0, 0, 10) and target (0, 0, 0), clears hover and selection, and returns true.",
+      "action": "Orbit and zoom the camera, select A, then call window.resetView().",
+      "expected": "resetView returns true; camera position is (0, 0, 10); target is (0, 0, 0); hovered and selected are null.",
+      "observation": "camera",
+      "tolerance": "0.01 m",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "window.getPickState() returns {hovered, selected, camera: {position: {x,y,z}, target: {x,y,z}}} using null for no hover/selection and numbers rounded to 3 decimals.",
+      "action": "Call window.getPickState() immediately after window.resetView().",
+      "expected": "Object has hovered null, selected null, camera position (0, 0, 10), and target (0, 0, 0).",
+      "observation": "serialization",
+      "tolerance": "exact keys; numeric 0.001",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "A HUD line must read exactly \"Hover: <id or none> | Selected: <id or none>\".",
+      "action": "Move the pointer to canvas center and read the HUD text.",
+      "expected": "HUD text is exactly \"Hover: A | Selected: none\".",
+      "observation": "ui_state",
+      "tolerance": "exact text",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-9cfb260adcb8",
+    "task_type": "creation",
+    "source_name": "bjr3ady/3d-viewer",
+    "source_commit": "697c67b866cb38362c205adb69c80492768d55a5",
+    "status": "draft",
+    "reason": "The source provides a browser Three.js camera and raycast-picking context sufficient for a self-contained creation task.",
+    "source_evidence": [
+      {
+        "path": "src/App.jsx",
+        "quote": "this.camera = new THREE.PerspectiveCamera(60, acspet, 1, 1000)",
+        "supports": "Shows the source uses a perspective camera for the 3D scene."
+      },
+      {
+        "path": "src/App.jsx",
+        "quote": "this.camera.position.set(0, 1.2, 2)",
+        "supports": "Shows explicit camera placement and view setup in the browser app."
+      },
+      {
+        "path": "src/App.jsx",
+        "quote": "this.eventHook = new EvtHook(this.el.current, this.scene, this.renderer, this.camera)",
+        "supports": "Shows the source wires scene, renderer, and camera into raycast-based picking."
+      }
+    ],
+    "task": {
+      "title": "Aperture Pick Lab",
+      "family": "cameras_picking",
+      "variation": "specific",
+      "requires_vision": false,
+      "candidate_instruction": "Build a single-page Three.js application called \"Aperture Pick Lab\" from the clean starter. Use only procedural geometry and local code; do not load models, textures, fonts, images, accounts, or network services. The world is Y-up, one unit is one meter, and the initial viewport is 1280×720.\n\n1. Scene: add a 20×20 m ground plane at y = -1.5 with a subtle grid. Add four pickable spheres, each radius 0.5 m, with userData.pickable = true and userData.id set: A at (0, 0, 6), B at (0, 0, 4), C at (0, 0, 2), and D at (2, 0, 4). Give A, B, C, and D distinct solid colors. Add a perspective camera with fov 50, near 0.1, far 100, initial position (0, 0, 10), and target (0, 0, 0). Add ambient and directional lighting so the spheres are visible.\n\n2. Camera controls: left-drag orbits around the target (0, 0, 0); wheel zoom changes camera distance and must clamp to [3, 20] m. Do not pan. Provide an HTML button labeled \"Reset View\" that calls the same reset behavior as window.resetView().\n\n3. Picking: on pointer move, cast a ray from the pointer using THREE.Raycaster.setFromCamera with NDC x = 2*(px/width)-1 and y = 1-2*(py/height). Consider only meshes with userData.pickable === true. Sort hits by distance ascending; if two distances differ by less than 0.0001, sort by userData.id lexicographically. The nearest hit is hovered. On click, the nearest hit becomes selected; clicking empty space clears selection. Hovered spheres must use an emissive highlight; the selected sphere must show a wireframe outline or scale 1.15. A HUD line must read exactly \"Hover: <id or none> | Selected: <id or none>\".\n\n4. Required global functions: window.resetView() restores the camera to position (0, 0, 10) and target (0, 0, 0), clears hover and selection, and returns true. window.pickProbe(xPct, yPct) accepts percentages in [0, 100] measured from the top-left of the canvas, casts the same ray, and returns an array of all pickable hits sorted as in requirement 3. Each hit is {id, distance, point: {x, y, z}} with distance and point components rounded to 3 decimals. pickProbe must not change hover or selection. window.getPickState() returns {hovered, selected, camera: {position: {x,y,z}, target: {x,y,z}}} using null for no hover/selection and numbers rounded to 3 decimals.\n\n5. Initial state: after load, call resetView(); hovered and selected are null, and the HUD reads \"Hover: none | Selected: none\". The center of the 1280×720 viewport is (50, 50). With the initial camera and 1280×720 viewport, pickProbe(50, 50) must return A, B, C in that order with distances 3.5, 5.5, and 7.5 m (±0.02 m), and the first point must be (0, 0, 6.5) (±0.02 m). D must not appear in that result. At the initial 1280×720 viewport, pickProbe(70, 50) must return D as the first hit.\n\n6. Keep the app deterministic: no random values, no time-based camera drift, and no external requests. The scene must remain interactive after reset.",
+      "source_rationale": "The source is a browser Three.js app with a perspective camera and raycast-based in-scene picking; this creation task isolates those camera and picking ideas into a deterministic, text-verifiable lab.",
+      "baseline_observations": [
+        "App.jsx creates a PerspectiveCamera with fov 60 and sets its position to (0, 1.2, 2).",
+        "App.jsx renders the scene with renderer.render(scene, camera) in the animation loop.",
+        "App.jsx constructs EvtHook with the scene, renderer, and camera, indicating raycast picking is wired through that helper."
+      ],
+      "candidate_inputs": [
+        "Clean starter with Three.js available locally and a full-window canvas.",
+        "No external assets; all geometry must be procedural.",
+        "Evaluator viewport is 1280×720 for the numeric picking examples."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "Add four pickable spheres, each radius 0.5 m, with userData.pickable = true and userData.id set: A at (0, 0, 6), B at (0, 0, 4), C at (0, 0, 2), and D at (2, 0, 4).",
+          "action": "Inspect the live scene graph for four sphere meshes with userData.pickable true and ids A, B, C, D.",
+          "expected": "Four sphere meshes exist with radius 0.5 m and centers at the specified coordinates.",
+          "observation": "geometry",
+          "tolerance": "0.01 m",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "With the initial camera and 1280×720 viewport, pickProbe(50, 50) must return A, B, C in that order with distances 3.5, 5.5, and 7.5 m (±0.02 m), and the first point must be (0, 0, 6.5) (±0.02 m).",
+          "action": "Call window.resetView(), then call window.pickProbe(50, 50) and inspect the returned array.",
+          "expected": "Returned ids are [A, B, C]; distances are [3.5, 5.5, 7.5]; first point is (0, 0, 6.5).",
+          "observation": "picking",
+          "tolerance": "±0.02 m",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "At the initial 1280×720 viewport, pickProbe(70, 50) must return D as the first hit.",
+          "action": "Call window.resetView(), then call window.pickProbe(70, 50) and inspect the first returned hit.",
+          "expected": "The first hit id is D; no other id precedes D in the returned array.",
+          "observation": "picking",
+          "tolerance": "first element id exact; viewport 1280×720",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "On click, the nearest hit becomes selected; clicking empty space clears selection.",
+          "action": "Dispatch a click at canvas center, then a click at (5, 5) after resetView.",
+          "expected": "Selected id is A after the center click; selected id is null after the empty-space click.",
+          "observation": "picking",
+          "tolerance": "exact id",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "window.resetView() restores the camera to position (0, 0, 10) and target (0, 0, 0), clears hover and selection, and returns true.",
+          "action": "Orbit and zoom the camera, select A, then call window.resetView().",
+          "expected": "resetView returns true; camera position is (0, 0, 10); target is (0, 0, 0); hovered and selected are null.",
+          "observation": "camera",
+          "tolerance": "0.01 m",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "window.getPickState() returns {hovered, selected, camera: {position: {x,y,z}, target: {x,y,z}}} using null for no hover/selection and numbers rounded to 3 decimals.",
+          "action": "Call window.getPickState() immediately after window.resetView().",
+          "expected": "Object has hovered null, selected null, camera position (0, 0, 10), and target (0, 0, 0).",
+          "observation": "serialization",
+          "tolerance": "exact keys; numeric 0.001",
+          "critical": false
+        },
+        {
+          "id": "T07",
+          "requirement_quote": "A HUD line must read exactly \"Hover: <id or none> | Selected: <id or none>\".",
+          "action": "Move the pointer to canvas center and read the HUD text.",
+          "expected": "HUD text is exactly \"Hover: A | Selected: none\".",
+          "observation": "ui_state",
+          "tolerance": "exact text",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Use the exposed functions and live scene graph. For T02, call resetView then pickProbe(50,50) and compare ids and distances with 0.02 m tolerance. For T03, use a 1280×720 viewport. For T04, dispatch pointerdown/up or click at the canvas center and then near the top-left. Do not inspect pixels or screenshots.",
+      "preparation_requirements": [
+        "Serve the app locally at a 1280×720 viewport.",
+        "Wait until window.pickProbe, window.resetView, and window.getPickState exist before running checks.",
+        "Use synthetic pointer events for hover and click checks.",
+        "Do not require screenshots or visual comparison."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "No vision-based checks; all checks rely on scene state and API returns.",
+        "Numeric examples assume a 1280×720 viewport and the specified initial camera."
+      ],
+      "required_functions": [
+        {
+          "name": "resetView",
+          "signature": "window.resetView(): boolean",
+          "description": "Restores the initial camera position and target, clears hover and selection, and returns true.",
+          "returns": "boolean"
+        },
+        {
+          "name": "pickProbe",
+          "signature": "window.pickProbe(xPct: number, yPct: number): Array<{id: string, distance: number, point: {x: number, y: number, z: number}}>",
+          "description": "Casts a ray through the given top-left percentage coordinates and returns all pickable hits sorted by distance.",
+          "returns": "Array of hit records with id, distance, and point"
+        },
+        {
+          "name": "getPickState",
+          "signature": "window.getPickState(): {hovered: string|null, selected: string|null, camera: {position: {x:number,y:number,z:number}, target: {x:number,y:number,z:number}}}",
+          "description": "Returns the current hovered id, selected id, and camera position/target rounded to 3 decimals.",
+          "returns": "Pick state object"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

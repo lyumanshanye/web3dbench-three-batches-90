@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 12,
+  "id": "e8273edc-0132-5471-ae0e-d34ab780d49e",
+  "title": "Skyline Sprint Club Landing",
+  "instruction": "Create a Three.js landing page for a rooftop running club that meets at golden hour. Show a stylized high-rise roof with a marked running lane, hurdles, and runners launching across the skyline as bold silhouettes against a saturated gradient sky. The page should feel like an athletic brand campaign, with punchy typographic areas floating in the 3D scene and a way to trigger a short starting-line burst of runners. Keep it fast, graphic, and kinetic.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "b1ed6fb386f7d7f5c780518010e8dca3b8bd6c6508cc22b962abdc178ca7e126",
+  "preview_url": "open/e8273edc-0132-5471-ae0e-d34ab780d49e/site/index.html",
+  "preview_bytes": 574634,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "用 Three.js 为一个在黄金时刻集合的屋顶跑步俱乐部制作落地页。展示风格化的高层屋顶、标记跑道、栏架，以及在天际线上腾跃的跑者剪影，背景是饱和的渐变天空。页面应像一个运动品牌广告活动，醒目文字区域漂浮在三维场景中，并提供触发起跑线短促冲刺的方式。保持快速、图形化与动感。\n"
+}

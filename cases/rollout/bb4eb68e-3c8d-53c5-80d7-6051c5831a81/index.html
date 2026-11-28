@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pause, speed, and simulated-day controls for the solar system animation</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 04 / 30</p><h1>Pause, speed, and simulated-day controls for the solar system animation</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">75/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/editing-063f64e4965b/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>I&#x27;d like to add a little time control to the solar system demo. Please put a small control bar on the page with a Pause/Resume button and a speed picker offering 0.5x, 1x, and 2x. When I pause, every planet&#x27;s orbit and spin should freeze; when I resume, they should continue from exactly where they stopped, without jumping. The speed picker should scale the simulation clock, so 2x makes the orbits and spins advance twice as fast and 0.5x makes them half as fast. Also show a small &quot;Day&quot; readout that starts at 0.0 when I click GO AHEAD and uses 1 real second at 1x = 10 simulated days, displayed to one decimal place; pausing should stop the day count and changing speed should scale it. Please keep the existing double-click planet info modal and camera controls working. Please expose window.getSimulationState() returning { paused, speed, days } so I can check the state.
+</pre>
+
+<p>来源：github dumitrux/solar-system-threejs · 类型：editing</p>
+<p class="muted">案例 ID：bb4eb68e-3c8d-53c5-80d7-6051c5831a81</p>
+<details><summary>评分 75/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：FAIL</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>3/4</td><td>Pause/Resume, speed selection, the Day HUD, getSimulationState, modal, and camera controls are all present and broadly functional. The core Day-start contract is wrong on first GO AHEAD, and 0.5x scaling narrowly exceeds the required deviation when measured through the UI.</td></tr><tr><td>交互体验</td><td>3/4</td><td>The required sequences work and remain stable across desktop/mobile, including repeated pause and resume. Local issues are the delayed first Day start, one-frame scaling inaccuracies at the speed boundaries, and somewhat inconsistent camera double-click targeting on small moving planets.</td></tr><tr><td>三维表现</td><td>3/4</td><td>The solar system is genuinely 3D with recognizable planet forms, texture, depth, and orbit geometry. Camera changes confirm spatial rendering. Relative scale is highly compressed and some planets/textures are dim, which limits fine surface detail, but key spatial relationships remain coherent.</td></tr><tr><td>实现稳定性</td><td>3/4</td><td>Repeated controls, modal recovery, resize, camera interaction, and reload were stable with no console errors or failed resources. Mobile layout is usable. The delayed start and timing-boundary imprecision are local nonblocking issues.</td></tr><tr><td>视觉设计</td><td>3/4</td><td>Composition, typography, color, and 3D form a consistent space-themed experience. The compact HUD is readable and unobtrusive on both viewports; small labels and some low-contrast planet surfaces are minor limitations.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;editing-063f64e4965b&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T03&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;When I pause, every planet&#x27;s orbit and spin should freeze&quot;,
+      &quot;action&quot;: &quot;Click Pause, record a planet orbit group&#x27;s rotation.y and its child mesh rotation.y, wait 1s, then read both values again.&quot;,
+      &quot;expected&quot;: &quot;Both the orbit-group rotation and the planet-mesh rotation are unchanged within 0.001 rad while paused. (Tolerance: 0.001 rad)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;when I resume, they should continue from exactly where they stopped, without jumping&quot;,
+      &quot;action&quot;: &quot;Pause, record a planet orbit group&#x27;s rotation.y and its child mesh rotation.y, wait 1s, click Resume, and immediately read both values again.&quot;,
+      &quot;expected&quot;: &quot;Both rotations at resume are within 0.01 rad of the paused values, with no visible phase jump. (Tolerance: 0.01 rad)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;The speed picker should scale the simulation clock, so 2x makes the orbits and spins advance twice as fast and 0.5x makes them half as fast.&quot;,
+      &quot;action&quot;: &quot;At 1x, measure the change in a planet orbit group&#x27;s rotation.y and its child mesh rotation.y over 1s; repeat at 2x and 0.5x.&quot;,
+      &quot;expected&quot;: &quot;For both orbit and spin, the 2x delta is about 2 times the 1x delta, and the 0.5x delta is about 0.5 times the 1x delta. (Tolerance: ±10%)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;Also show a small \&quot;Day\&quot; readout that starts at 0.0 when I click GO AHEAD and uses 1 real second at 1x = 10 simulated days, displayed to one decimal place; pausing should stop the day count and changing speed should scale it.&quot;,
+      &quot;action&quot;: &quot;Click GO AHEAD, read the Day HUD, wait 2s at 1x, read it again, pause for 1s and read it, then resume at 2x for 1s and read it.&quot;,
+      &quot;expected&quot;: &quot;Initial Day is 0.0; after 2s at 1x it is about 20.0 days; while paused it stays within 0.2 days; at 2x for 1s it advances about 20.0 days. (Tolerance: ±2.0 days for rate checks; ±0.2 days while paused)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;Please keep the existing double-click planet info modal and camera controls working.&quot;,
+      &quot;action&quot;: &quot;Double-click a planet and verify the modal opens with a non-empty name; then drag the canvas and verify the camera orbit responds.&quot;,
+      &quot;expected&quot;: &quot;The planet info modal opens with a non-empty name, and the existing camera orbit controls still respond to drag.&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;getSimulationState&quot;,
+      &quot;signature&quot;: &quot;window.getSimulationState = function()&quot;,
+      &quot;description&quot;: &quot;Returns the current pause flag, speed multiplier, and simulated day count for deterministic evaluation.&quot;,
+      &quot;returns&quot;: &quot;{ paused: boolean, speed: number, days: number }&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

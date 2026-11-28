@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2efe6" />
+    <meta
+      name="description"
+      content="Ridgeline is an interactive avalanche safety field guide for reading slope aspect, snowpack, and terrain."
+    />
+    <title>Ridgeline — Avalanche Field Guide</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/d5cf9437-5931-5117-9198-82627c14253f/site/assets/index-DiM43qLm.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/d5cf9437-5931-5117-9198-82627c14253f/site/assets/index-lyZhNW0I.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Ridgeline field guide home">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M3 34 16.5 8 27 27.5 34 16l7 18H3Z" fill="currentColor" />
+            <path d="m11.8 21.5 4.7-8.8 4.6 8.6-4.6-2.6-4.7 2.8Z" fill="#f2efe6" />
+            <path d="m30.7 22.5 3.3-6.5 3.4 8.7-3.4-2-3.3 2.3Z" fill="#f2efe6" />
+          </svg>
+          <span class="brand-copy">
+            <strong>RIDGELINE</strong>
+            <span>AVALANCHE FIELD GUIDE</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Field guide sections">
+          <a class="active" href="#slope-lab">Slope lab</a>
+          <a href="#field-read">Field read</a>
+          <a href="#danger-scale">Danger scale</a>
+        </nav>
+
+        <div class="brief-meta">
+          <span class="live-status"><i aria-hidden="true"></i> FIELD BRIEF LIVE</span>
+          <span class="brief-date">FRI 28 NOV · 07:40</span>
+        </div>
+      </header>
+
+      <main id="slope-lab">
+        <section class="hero-grid" aria-labelledby="page-title">
+          <div class="control-column">
+            <div class="intro-block">
+              <div class="eyebrow">
+                <span>FIELD MODULE 04</span>
+                <i aria-hidden="true"></i>
+                <span>SLOPE ASPECT</span>
+              </div>
+              <h1 id="page-title">
+                <span>READ THE</span>
+                <span>SLOPE<span class="title-dot">.</span></span>
+                <em>Choose the line.</em>
+              </h1>
+              <p class="intro-copy">
+                Aspect is the direction a slope faces. It changes how much sun, wind, and new snow the terrain receives — and often tells you where the weak layer is hiding.
+              </p>
+            </div>
+
+            <section class="aspect-selector" aria-labelledby="aspect-heading">
+              <div class="section-label">
+                <span class="section-number">01</span>
+                <h2 id="aspect-heading">Select slope aspect</h2>
+                <span class="bearing-readout" id="topBearing">315° NW</span>
+              </div>
+              <div class="compass-shell">
+                <div class="compass-ring" aria-hidden="true"></div>
+                <div class="aspect-grid" role="radiogroup" aria-label="Slope aspect">
+                  <button class="aspect-btn north" data-aspect="N" role="radio" aria-checked="false" aria-label="North aspect">N</button>
+                  <button class="aspect-btn northeast" data-aspect="NE" role="radio" aria-checked="false" aria-label="Northeast aspect">NE</button>
+                  <button class="aspect-btn east" data-aspect="E" role="radio" aria-checked="false" aria-label="East aspect">E</button>
+                  <button class="aspect-btn southeast" data-aspect="SE" role="radio" aria-checked="false" aria-label="Southeast aspect">SE</button>
+                  <button class="aspect-btn south" data-aspect="S" role="radio" aria-checked="false" aria-label="South aspect">S</button>
+                  <button class="aspect-btn southwest" data-aspect="SW" role="radio" aria-checked="false" aria-label="Southwest aspect">SW</button>
+                  <button class="aspect-btn west" data-aspect="W" role="radio" aria-checked="false" aria-label="West aspect">W</button>
+                  <button class="aspect-btn northwest" data-aspect="NW" role="radio" aria-checked="true" aria-label="Northwest aspect">NW</button>
+                  <div class="compass-center" aria-live="polite">
+                    <span class="center-direction" id="centerDirection">NW</span>
+                    <span class="center-bearing" id="centerBearing">315°</span>
+                    <span class="center-elevation">2,280 M</span>
+                  </div>
+                </div>
+              </div>
+              <p class="aspect-hint">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h8M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+                Tap a bearing to update the hazard read.
+              </p>
+            </section>
+
+            <article class="risk-card" id="riskCard" aria-live="polite">
+              <div class="risk-head">
+                <span class="risk-level"><i aria-hidden="true"></i><strong id="riskLevel">HIGH</strong></span>
+                <span class="risk-index">DANGER <b id="riskIndex">4</b> / 5</span>
+                <span class="risk-trigger" id="riskTrigger">HUMAN-TRIGGERED</span>
+              </div>
+              <h2 id="riskTitle">Wind slabs are sitting on weak facets.</h2>
+              <p id="riskSummary">Shaded north-facing slopes have stayed cold enough to preserve a buried weak layer. Expect smooth, pillowy slabs near ridgelines and convex rolls.</p>
+              <div class="risk-stats">
+                <div><span>Weak layer</span><strong id="weakLayer">Facets</strong></div>
+                <div><span>Wind loading</span><strong id="windLoading">Moderate</strong></div>
+                <div><span>Test slope</span><strong id="testSlope">30–34°</strong></div>
+              </div>
+              <div class="primary-concern">
+                <span>PRIMARY CONCERN</span>
+                <strong id="primaryConcern">Shallow, wind-loaded convex rolls</strong>
+              </div>
+            </article>
+
+            <section class="checklist" aria-labelledby="checklist-heading">
+              <div class="checklist-head">
+                <div>
+                  <span class="section-number">02</span>
+                  <h2 id="checklist-heading">Field checklist</h2>
+                </div>
+                <span class="check-progress" id="checkProgress">0 / 5</span>
+              </div>
+              <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+              <ul id="checklistItems"></ul>
+            </section>
+          </div>
+
+          <div class="scene-column">
+            <div class="scene-frame" id="sceneFrame">
+              <div class="scene-chrome">
+                <div class="model-label">
+                  <span class="model-live"><i aria-hidden="true"></i> LIVE TERRAIN MODEL</span>
+                  <span>01 / SNOWPACK CUTAWAY</span>
+                </div>
+                <div class="scene-aspect" id="sceneAspect">
+                  <span>SELECTED ASPECT</span>
+                  <strong>NW <b>315°</b></strong>
+                </div>
+              </div>
+
+              <div id="sceneMount" class="scene-mount" role="img" aria-label="Interactive 3D cutaway of a mountain slope showing snow layers, weak facets, and wind slab"></div>
+              <div class="scene-vignette" aria-hidden="true"></div>
+
+              <div class="terrain-tag ridge-tag"><i></i><span>RIDGELINE</span><strong>3,180 M</strong></div>
+              <div class="terrain-tag cut-tag"><i></i><span>CUTAWAY 02</span><strong>SNOWPACK</strong></div>
+              <div class="elevation-scale" aria-hidden="true">
+                <span>3,200</span><span>2,800</span><span>2,400</span><span>2,000</span>
+              </div>
+
+              <div class="scene-readout">
+                <div class="snowpack-key">
+                  <div class="snowpack-head">
+                    <span>SNOWPACK CUTAWAY</span>
+                    <span>DEPTH FROM SURFACE</span>
+                  </div>
+                  <div class="layer-list">
+                    <div class="layer-row">
+                      <i style="--swatch:#f3efe2"></i><span>New snow</span><b>0–18 cm</b>
+                    </div>
+                    <div class="layer-row">
+                      <i style="--swatch:#d8ba73"></i><span>Wind slab</span><b>18–52 cm</b>
+                    </div>
+                    <div class="layer-row weak-row">
+                      <i style="--swatch:#ff493d"></i><span>Facet weak layer</span><b>52–66 cm</b>
+                    </div>
+                    <div class="layer-row">
+                      <i style="--swatch:#b9c9bf"></i><span>Old snow</span><b>66–120 cm</b>
+                    </div>
+                    <div class="layer-row">
+                      <i style="--swatch:#4c8ba1"></i><span>Melt–freeze crust</span><b>120+ cm</b>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="scene-hazard">
+                  <span>HAZARD</span>
+                  <strong id="sceneHazard">4.0</strong>
+                  <b id="sceneHazardText">HIGH</b>
+                </div>
+              </div>
+
+              <div class="orbit-hint">
+                <svg viewBox="0 0 34 20" aria-hidden="true">
+                  <path d="M3 10c0-3.9 6.3-7 14-7s14 3.1 14 7-6.3 7-14 7S3 13.9 3 10Z" fill="none" stroke="currentColor" stroke-width="1.3" />
+                  <path d="m24 5.5 4 1.8-2.3 3.4" fill="none" stroke="currentColor" stroke-width="1.3" />
+                  <circle cx="17" cy="10" r="2" fill="currentColor" />
+                </svg>
+                <span>DRAG TO INSPECT</span>
+              </div>
+            </div>
+
+            <div class="scene-caption">
+              <span><b>MODEL KEY</b> 1 m ≈ 120 m terrain</span>
+              <span class="caption-rule" aria-hidden="true"></span>
+              <span><b>ASPECT</b> controls sun &amp; wind exposure</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="field-read" id="field-read" aria-labelledby="field-read-heading">
+          <div class="field-read-head">
+            <div>
+              <div class="eyebrow"><span>FIELD READ</span><i aria-hidden="true"></i><span>BEFORE YOU DROP IN</span></div>
+              <h2 id="field-read-heading">Three questions.<br /><em>No shortcuts.</em></h2>
+            </div>
+            <p>Use the slope model as a conversation starter. The decision still belongs to your group, on the snow, with current observations.</p>
+          </div>
+
+          <div class="field-cards">
+            <article class="field-card">
+              <div class="card-index">01</div>
+              <div class="card-icon terrain-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M5 51 22 17l10 19 7-12 20 27H5Z" fill="currentColor" /><path d="m16 29 6-12 5 10-5-3-6 5Z" fill="#f2efe6" /></svg>
+              </div>
+              <h3>What is above you?</h3>
+              <p>Look for convex rolls, cornices, and connected slabs. A slope can be safe where you stand and dangerous from the ridge above.</p>
+              <div class="card-tag"><i style="--tag:#ff7a1a"></i> TERRAIN TRAP CHECK</div>
+            </article>
+
+            <article class="field-card">
+              <div class="card-index">02</div>
+              <div class="card-icon snow-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M32 7v50M10.4 19.5l43.2 25M10.4 44.5l43.2-25" /><path d="m27 12 5 5 5-5M27 52l5-5 5 5M15 24l7-.5-1-6M49 40l-7 .5 1 6M15 40l7 .5-1 6M49 24l-7-.5 1-6" /></g></svg>
+              </div>
+              <h3>What is under you?</h3>
+              <p>Dig a quick hand pit on a similar slope. Feel for abrupt hardness changes and test the weak layer where it matters most.</p>
+              <div class="card-tag"><i style="--tag:#ffd23f"></i> SNOWPACK CHECK</div>
+            </article>
+
+            <article class="field-card">
+              <div class="card-index">03</div>
+              <div class="card-icon people-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="24" cy="23" r="7" /><circle cx="43" cy="27" r="5.5" /><path d="M11 52c1.5-9 6-14 13-14s11.5 5 13 14M35 51c1-6 4-9.5 8.5-9.5 4.2 0 7.4 3.4 8.5 9.5" /></g></svg>
+              </div>
+              <h3>Who is with you?</h3>
+              <p>Everyone carries a transceiver, probe, and shovel. Everyone knows the plan, the signal, and how to run a rescue.</p>
+              <div class="card-tag"><i style="--tag:#b8df3b"></i> RESCUE CHECK</div>
+            </article>
+          </div>
+
+          <div class="decision-strip">
+            <div class="decision-value"><span>GO / NO-GO</span><strong>One clear voice.</strong><p>If the group cannot agree on a safe line, choose another objective.</p></div>
+            <div class="decision-rule" aria-hidden="true"></div>
+            <div class="decision-quote">
+              <span>FIELD RULE 06</span>
+              <blockquote>“A good line is not the steepest one you can get away with. It is the one you can read from top to bottom.”</blockquote>
+            </div>
+          </div>
+        </section>
+
+        <section class="danger-scale" id="danger-scale" aria-labelledby="danger-heading">
+          <div class="scale-copy">
+            <div class="eyebrow"><span>REGIONAL SCALE</span><i aria-hidden="true"></i><span>NORTH AMERICAN</span></div>
+            <h2 id="danger-heading">Know the<br /><em>danger rating.</em></h2>
+            <p>Ratings describe the likelihood and size of avalanches, not your personal risk. Always read the forecast discussion and local observations.</p>
+          </div>
+          <div class="scale-grid" aria-label="Five-step avalanche danger scale">
+            <article class="scale-item low"><span>1</span><strong>LOW</strong><p>Natural and human-triggered avalanches are unlikely.</p></article>
+            <article class="scale-item moderate"><span>2</span><strong>MODERATE</strong><p>Human-triggered avalanches possible; evaluate terrain carefully.</p></article>
+            <article class="scale-item considerable"><span>3</span><strong>CONSIDERABLE</strong><p>Human-triggered avalanches likely. Extra caution and conservative choices.</p></article>
+            <article class="scale-item high"><span>4</span><strong>HIGH</strong><p>Human-triggered avalanches very likely. Travel in avalanche terrain is not recommended.</p></article>
+            <article class="scale-item extreme"><span>5</span><strong>EXTREME</strong><p>Avoid all avalanche terrain and runout zones.</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-brand">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 34 16.5 8 27 27.5 34 16l7 18H3Z" fill="currentColor" /></svg>
+          <span><strong>RIDGELINE</strong><small>READ THE TERRAIN. MAKE THE CALL.</small></span>
+        </div>
+        <p>Educational field aid only. Take a certified avalanche course and consult your local forecast center before entering avalanche terrain.</p>
+        <span class="footer-edition">EDITION 04 / WINTER 2026</span>
+      </footer>
+    </div>
+
+  </body>
+</html>

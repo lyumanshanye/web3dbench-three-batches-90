@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 20,
+  "id": "66b70fd3-15af-5526-a622-4bc0944b7491",
+  "title": "Kinetic Steel Drum Plaza",
+  "instruction": "Use Three.js to build a plaza of hanging steel-drum sculptures that visitors strike to trigger bright percussive loops. The mood is sunlit and graphic: painted metal, hard shadows, saturated color blocking. Let people wander the space and hit drums to layer rhythms, with a visible pulse traveling through the rigging as the groove builds.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "cfca4e67cc245f8c29667a3bd46768edcbb6f1a49f2b4d3ef8ae42ff05ed1c6b",
+  "preview_url": "open/66b70fd3-15af-5526-a622-4bc0944b7491/site/index.html",
+  "preview_bytes": 610664,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "使用 Three.js 搭建一个悬挂钢鼓雕塑广场，访客敲击它们即可触发明亮的打击乐循环。氛围阳光充足、图形感强烈：彩绘金属、硬朗阴影、饱和色块。让人们漫步其中、敲击鼓面来叠加节奏，并让可见的脉冲随律动增强而沿吊架传递。\n"
+}

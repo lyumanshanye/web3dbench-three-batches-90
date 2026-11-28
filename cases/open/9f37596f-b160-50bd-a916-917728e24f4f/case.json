@@ -1,0 +1,19 @@
+{
+  "group": "open",
+  "number": 1,
+  "id": "9f37596f-b160-50bd-a916-917728e24f4f",
+  "title": "Conductor's Whistle Orbital Map",
+  "instruction": "Use Three.js to render an orbital diagram of an interdimensional railway network as a floating 3D map. The user can click a station node to hear a short train whistle and watch a tiny train travel along the curved route to another node. Aim for a bright, high-contrast infographic style with electric colors, legible station names, and a sense of cosmic scale. The map should feel alive with subtle orbital motion.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "d9845838fd32c01cb1ea6e536ff0191aac10ea91c662a98e36c677ca2d2f4d2a",
+  "preview_url": "open/9f37596f-b160-50bd-a916-917728e24f4f/site/index.html",
+  "preview_bytes": 625902,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "使用 Three.js 将跨维度铁路网络渲染成一张漂浮的 3D 轨道图。用户可以点击一个站点节点，听到短促的火车汽笛声，并观看一列微型火车沿着弯曲路线驶向另一个节点。追求明亮、高对比度的信息图风格，使用电光色彩、清晰可读的站名和宏大的宇宙尺度感。地图应带有微妙的轨道运动，显得生机勃勃。\n",
+  "thumbnail": "thumbnails/9f37596f-b160-50bd-a916-917728e24f4f.jpg"
+}

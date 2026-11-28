@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rebuild DeepCAD record 00359409 as an animated parametric feature tree</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 30 / 30</p><h1>Rebuild DeepCAD record 00359409 as an animated parametric feature tree</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">未评分</span></p>
+<p class="muted">静态预览加载检查通过；功能评分另列。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-65d9ea56bc96/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>Build a browser Three.js app that reconstructs the CAD feature tree stored in ./fixtures/00359409.json and animates its construction sequence. The fixture is a DeepCAD JSON document with an `entities` map, a `properties.bounding_box`, and an ordered `sequence` array. Load it at runtime with fetch; do not hardcode the geometry values.
+
+Requirements:
+1. Parse the two Sketch entities (FmpB850BVfHrgP0_0 &quot;Sketch 1&quot; and FjjQIN4MfYNyDNT_1 &quot;Sketch 2&quot;). Each sketch has a transform (origin plus x/y/z axes) and one outer loop of Line3D curves with start_point/end_point in sketch-local coordinates. Build each loop as a closed polyline, then place it in world space by applying the sketch transform (local point p maps to origin + p.x*x_axis + p.y*y_axis + p.z*z_axis). Render sketches as thin line overlays.
+2. Parse the two ExtrudeFeature entities (F7hsFNDbbsm5oHO_0 &quot;Extrude 1&quot;, FJl7XmmKFVtniMM_0 &quot;Extrude 2&quot;). Extrude 2 references profile JGC in Sketch 1; Extrude 1 has an empty profiles list, so treat it as a no-op solid that produces no mesh. Extrude the referenced profile along the sketch plane normal by extent_one.distance.value (0.0254) to form a closed solid. Because Extrude 2 uses NewBodyFeatureOperation, it must be a separate mesh with a stable id.
+3. Expose window.log_stat() returning a JSON-serializable object with at least: sketchCount, extrudeCount, meshCount, and worldBounds (min/max x,y,z of all solid meshes). Expose window.goto_step(n) that sets the visible feature count to n (0..4) and returns the current step; step 0 shows nothing, step 1 shows Sketch 1, step 2 adds Extrude 2&#x27;s solid, step 3 adds Extrude 1 (no visible change), step 4 adds Sketch 2.
+4. Provide a Play/Pause control that advances the step every 800 ms from 0 to 4 and then stops at 4. A Reset control returns to step 0. Camera framing must be derived from the computed world bounds (not hardcoded), and OrbitControls must be enabled.
+5. The rebuilt solid&#x27;s world bounds must match the fixture&#x27;s properties.bounding_box within 1e-4 on every axis.
+
+Use only the bundled fixture; no network access at runtime.
+</pre>
+
+<p>来源：fubin deepcad · 类型：creation</p>
+<p class="muted">案例 ID：c56915dd-70df-54cf-80cb-0c02aaf5b10c</p>
+<details><summary>评分 未评分 · 展开五维评分和验收规则</summary>
+<p>运行：未评测 · 三维：未评测 · 必做：未评测</p>
+<p>本题没有有效的作品质量评分。未评分不等于 0 分。</p>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-65d9ea56bc96&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T02&quot;,
+    &quot;T03&quot;,
+    &quot;T04&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;Load it at runtime with fetch; do not hardcode the geometry values.&quot;,
+      &quot;action&quot;: &quot;Inspect network/source and call log_stat() after load.&quot;,
+      &quot;expected&quot;: &quot;Fixture is fetched from ./fixtures/00359409.json and log_stat() reports sketchCount 2 and extrudeCount 2. (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;Extrude 2 references profile JGC in Sketch 1&quot;,
+      &quot;action&quot;: &quot;Call goto_step(2) and inspect scene meshes.&quot;,
+      &quot;expected&quot;: &quot;Exactly one solid mesh exists, built from the Sketch 1 rectangle extruded by 0.0254. (Tolerance: 1e-4)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;treat it as a no-op solid that produces no mesh&quot;,
+      &quot;action&quot;: &quot;Call goto_step(3) and compare mesh count to step 2.&quot;,
+      &quot;expected&quot;: &quot;Mesh count is unchanged; Extrude 1 adds no visible mesh. (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;The rebuilt solid&#x27;s world bounds must match the fixture&#x27;s properties.bounding_box within 1e-4 on every axis.&quot;,
+      &quot;action&quot;: &quot;Read log_stat().worldBounds and compare to fixture bounding_box.&quot;,
+      &quot;expected&quot;: &quot;min/max on x,y,z each within 1e-4 of the documented bounding box. (Tolerance: 1e-4)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;Provide a Play/Pause control that advances the step every 800 ms from 0 to 4 and then stops at 4.&quot;,
+      &quot;action&quot;: &quot;Press Play and sample goto_step state over time.&quot;,
+      &quot;expected&quot;: &quot;Step increments roughly every 800 ms and halts at 4. (Tolerance: ±150 ms)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;Camera framing must be derived from the computed world bounds (not hardcoded)&quot;,
+      &quot;action&quot;: &quot;Change fixture bounds via a test override and observe camera distance.&quot;,
+      &quot;expected&quot;: &quot;Camera position/distance scales with computed bounds rather than a fixed constant.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

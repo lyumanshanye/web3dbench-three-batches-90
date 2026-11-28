@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b8492e" />
+    <meta name="description" content="Echo Basin Canyon — a field guide to stone, shadow, and the songs of the wind." />
+    <title>Echo Basin Canyon — Visitor Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/9046c599-0637-5d2a-b821-3db9a6f9c23f/site/assets/index-BVEbi0gu.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/9046c599-0637-5d2a-b821-3db9a6f9c23f/site/assets/index-BJlSGHrN.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="3D canyon landscape with wind ribbons"></canvas>
+
+      <header class="masthead">
+        <a class="brand" href="#" aria-label="Echo Basin Canyon home">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M5 39 15.5 12l6 13L28 6l15 33Z" />
+            <path d="M18.5 39 24 26l6 13" />
+          </svg>
+          <span class="brand-copy">
+            <span class="eyebrow">National Canyon Lands</span>
+            <span class="brand-name">ECHO BASIN</span>
+          </span>
+        </a>
+        <div class="masthead-meta">
+          <span class="live"><i></i> Trail open</span>
+          <span class="weather">78°F · Clear</span>
+          <span class="park-code">EB · 04</span>
+        </div>
+      </header>
+
+      <aside class="locator">
+        <div class="locator-heading">
+          <span class="eyebrow">Choose an overlook</span>
+          <span class="index" id="location-index">01 / 04</span>
+        </div>
+
+        <div class="map-wrap">
+          <svg class="park-map" viewBox="0 0 320 214" role="img" aria-label="Illustrated map of Echo Basin overlooks">
+            <defs>
+              <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="0.6" opacity=".25" />
+              </pattern>
+            </defs>
+            <path class="map-river" d="M18 171C57 154 72 164 96 137s50-28 69-48 31-51 68-69 54-4 90-17" />
+            <path class="map-trail" d="M43 151c47-9 65-27 104-25s60-23 78-41 31-30 51-37" />
+            <path class="map-contour c1" d="M-15 90c54-31 92-14 132-42s72-39 123-11 69 10 105-8" />
+            <path class="map-contour c2" d="M-8 112c43-25 78-3 116-34s87-30 127-7 61 20 102 20" />
+            <path class="map-contour c3" d="M5 128c35-23 68-4 95-30s54-30 95-23 64 4 109 22" />
+            <path class="map-mesa" d="M61 52h66l17 19-33 21-59-10Z" />
+            <path class="map-mesa" d="m193 32 56 5 34 31-25 25-72-19Z" />
+            <path class="map-mesa" d="m109 130 45-9 24 28-35 35-46-23Z" />
+            <path class="map-hatch" d="M61 52h66l17 19-33 21-59-10Z M193 32l56 5 34 31-25 25-72-19Z M109 130l45-9 24 28-35 35-46-23Z" />
+            <g class="map-road-labels">
+              <text x="13" y="194">RIM ROAD 7</text>
+              <text x="246" y="184">N ↑</text>
+            </g>
+            <g class="map-points" id="map-points"></g>
+          </svg>
+          <span class="map-scale"><i></i> ½ MI</span>
+        </div>
+
+        <nav class="overlook-list" id="overlook-list" aria-label="Overlooks"></nav>
+
+        <div class="locator-footer">
+          <span>37.0418° N</span>
+          <span>111.9212° W</span>
+          <span>4,980 FT</span>
+        </div>
+      </aside>
+
+      <main class="story" aria-live="polite">
+        <div class="story-kicker">
+          <span class="stop-number" id="stop-number">01</span>
+          <span class="line"></span>
+          <span class="eyebrow" id="stop-type">The first listening room</span>
+        </div>
+        <h1 id="stop-name">The<br /><em>Listening</em><br />Arch</h1>
+        <p class="story-copy" id="stop-copy">
+          A 90-foot span of wind-stripped sandstone. When afternoon air slides through,
+          the opening answers in a low, sustained chord.
+        </p>
+        <div class="story-details">
+          <div>
+            <span class="label">Listen for</span>
+            <strong id="stop-sound">Low C · hum</strong>
+          </div>
+          <div>
+            <span class="label">Walk</span>
+            <strong id="stop-walk">0.4 mi loop</strong>
+          </div>
+        </div>
+      </main>
+
+      <section class="sound-panel" aria-label="Ambient wind chord">
+        <div class="sound-header">
+          <div>
+            <span class="eyebrow">Wind register</span>
+            <p id="chord-name">C minor · A4</p>
+          </div>
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+            <span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sound-label">Hear the wind</span>
+          </button>
+        </div>
+        <div class="wave" aria-hidden="true">
+          <svg viewBox="0 0 420 54" preserveAspectRatio="none">
+            <path id="wave-path" d="" />
+          </svg>
+          <div class="wave-ticks"><span>0:00</span><span>LIVE WIND</span></div>
+        </div>
+      </section>
+
+      <footer class="field-note">
+        <span class="crosshair" aria-hidden="true"></span>
+        <p><strong>Field note 017</strong> — Echoes shift with temperature. Best heard between 11am and 2pm.</p>
+        <div class="compass" aria-hidden="true"><span>N</span><i></i></div>
+      </footer>
+
+      <div class="loading" id="loading">
+        <div class="loading-mark">EB</div>
+        <div class="loading-line"><i></i></div>
+        <span>Entering canyon</span>
+      </div>
+
+      <div class="grain" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>

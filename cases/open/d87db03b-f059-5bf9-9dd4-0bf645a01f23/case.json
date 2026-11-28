@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 17,
+  "id": "d87db03b-f059-5bf9-9dd4-0bf645a01f23",
+  "title": "Tacking Trainer",
+  "instruction": "Make a friendly Three.js training scene for learning to tack a small sailboat. A simplified boat with a visible sail and tiller sits on a bright, flat-shaded sea. Visitors use on-screen arrows to steer and swing the boom across, with the sail snapping and the boat carving a curved wake. A cheerful coach bubble gives playful feedback. Use a sunny, poster-like art direction with a limited palette and smooth, readable motion.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "83b6dd21d7787bc15ba4ad6b4bfa521a1f37bfb4a2b5c6878266445eabfcdfc7",
+  "preview_url": "open/d87db03b-f059-5bf9-9dd4-0bf645a01f23/site/index.html",
+  "preview_bytes": 603571,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "制作一个友好的 Three.js 训练场景，用于学习驾驶小帆船抢风转向。一艘带有可见帆和舵柄的简化船只位于明亮、平涂着色的海面上。访客使用屏幕上的箭头来转向并让帆桁摆过另一侧，帆会啪地一声到位，船划出弯曲的尾迹。一个欢快的教练气泡给出俏皮的反馈。使用阳光明媚、海报般的艺术方向，有限的配色和流畅、易读的动作。\n"
+}

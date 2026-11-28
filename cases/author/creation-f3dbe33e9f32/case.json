@@ -1,0 +1,200 @@
+{
+  "group": "author",
+  "number": 29,
+  "id": "creation-f3dbe33e9f32",
+  "title": "Aimpoint Pick Bench",
+  "instruction": "Build a single-page Three.js app called “Aimpoint Pick Bench” from the clean starter. Use meters, Y-up, and a right-handed world. No network, models, textures, or external assets. Include a full-window WebGL canvas, a status panel, and a Reset button.\n\n1. Scene and targets. Add a 20 m × 20 m ground plane at y=0 with a 20-division grid. Add exactly five axis-aligned box targets with these IDs, XZ centers, edge lengths, and colors: A (-4,0) 1.2 m 0xE4572E; B (0,-3) 1.0 m 0x17BEBB; C (3,2) 1.4 m 0xFFC914; D (-2,4) 0.8 m 0x76B041; E (5,-4) 1.0 m 0x8E6C88. Each box has its bottom on y=0, so its center y equals half its edge length. Use MeshStandardMaterial or MeshPhongMaterial with the given color.\n\n2. Camera and controls. Use a PerspectiveCamera with fov 50, near 0.1, far 100, initial position (8,6,10), and lookAt (0,1,0). Use OrbitControls with target (0,1,0), minDistance 4, maxDistance 30, enablePan false, minPolarAngle 0.2 rad, maxPolarAngle 1.45 rad. The initial camera must be exactly at (8,6,10) after load.\n\n3. Picking. On pointerdown on the canvas, convert the pointer to NDC using the canvas bounding rect: ndcX = ((clientX - rect.left) / rect.width) * 2 - 1; ndcY = -((clientY - rect.top) / rect.height) * 2 + 1. Raycast only against the five target meshes. If there are hits, select the hit with the smallest ray distance. If there are no hits, clear the selection. A selected target must be visibly highlighted (for example, emissive color 0x333333 or a wireframe outline) and all other targets must return to their base color.\n\n4. Status readout. The status panel must show exactly three lines: `selected: <ID>` or `selected: none`; `distance: <d>` where d is the Euclidean distance from the camera position to the selected target center, formatted to 2 decimals, or `distance: none`; `ndc: (<x>, <y>)` where x and y are the selected target center projected by the camera, formatted to 3 decimals, or `ndc: none`. Use the target center, not the hit point.\n\n5. Public test hooks. Expose `window.getPickState()` returning `{ selectedId, distance, ndc, camera, targetCount }`. `selectedId` is the selected ID or null; `distance` is the number from requirement 4 or null; `ndc` is `{x, y}` or null; `camera` is `{x, y, z}`; `targetCount` is 5. Expose `window.pickAt(ndcX, ndcY)` that performs the same raycast selection using the supplied NDC coordinates and returns the same state object. Expose `window.resetBench()` that restores the initial camera position and target, clears the selection, and returns the same state object.\n\n6. Reset and invalid input. The Reset button must call the same reset behavior as `window.resetBench()`. If `pickAt` receives non-finite coordinates or coordinates outside [-1,1], it must clear the selection and return the state object without throwing. Clicking empty space must clear the selection. Do not change target positions or sizes after load.",
+  "type": "creation",
+  "source": "Autodesk/3DViewerComponent",
+  "source_commit": "27a75b06c9fb258ba6226a9cae71f9654c9be139",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "Raycast only against the five target meshes.",
+      "action": "Project target C's center with the live camera to obtain NDC, call window.pickAt(ndc.x, ndc.y), then read window.getPickState().",
+      "expected": "selectedId is 'C'; targetCount is 5; distance is 10.82 ±0.02; ndc matches the projected center within 0.001.",
+      "observation": "picking",
+      "tolerance": "±0.02 m for distance; ±0.001 for NDC",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "The initial camera must be exactly at (8,6,10) after load.",
+      "action": "Read window.getPickState().camera immediately after load and again after window.resetBench().",
+      "expected": "camera is {x:8,y:6,z:10} within 0.001 both times; targetCount is 5.",
+      "observation": "camera",
+      "tolerance": "±0.001 m",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Each box has its bottom on y=0, so its center y equals half its edge length.",
+      "action": "Inspect the five target meshes' world bounding boxes.",
+      "expected": "A center y=0.6, B=0.5, C=0.7, D=0.4, E=0.5; each min y=0 within 0.001; edge lengths 1.2,1.0,1.4,0.8,1.0.",
+      "observation": "geometry",
+      "tolerance": "±0.001 m",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "The status panel must show exactly three lines",
+      "action": "Reset, select target B via window.pickAt using B's projected center, then read the status panel text.",
+      "expected": "exactly three lines; line 1 'selected: B'; line 2 starts 'distance: 16.22' ±0.01; line 3 starts 'ndc: (' and has 3 decimals.",
+      "observation": "ui_state",
+      "tolerance": "±0.01 for distance; exact line count",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "If `pickAt` receives non-finite coordinates or coordinates outside [-1,1], it must clear the selection and return the state object without throwing.",
+      "action": "Select A, then call window.pickAt(NaN, 0) and window.pickAt(1.5, 0).",
+      "expected": "both calls return selectedId null, distance null, ndc null, targetCount 5, and do not throw.",
+      "observation": "picking",
+      "tolerance": "exact nulls",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "Expose `window.resetBench()` that restores the initial camera position and target, clears the selection, and returns the same state object.",
+      "action": "Move the camera away from the initial view, select D, click the Reset button, then read window.getPickState().",
+      "expected": "camera returns to (8,6,10) ±0.001; selectedId null; distance null; ndc null; targetCount 5.",
+      "observation": "camera",
+      "tolerance": "±0.001 m",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-f3dbe33e9f32",
+    "task_type": "creation",
+    "source_name": "Autodesk/3DViewerComponent",
+    "source_commit": "27a75b06c9fb258ba6226a9cae71f9654c9be139",
+    "status": "draft",
+    "reason": "The source is a browser 3D viewer with a perspective camera and OrbitControls, but no raycast picking. A standalone creation task can exercise camera setup and pointer picking with authored procedural targets.",
+    "source_evidence": [
+      {
+        "path": "js/viewer.js",
+        "quote": "$this.camera.position.set(-9.5, 14, 11);",
+        "supports": "Shows the source's perspective camera placement and initial view."
+      },
+      {
+        "path": "js/viewer.js",
+        "quote": "$this.controls = new THREE.OrbitControls(self.camera, self.renderer.domElement);",
+        "supports": "Shows OrbitControls bound to the renderer canvas, the interaction model this task extends."
+      },
+      {
+        "path": "js/viewer.js",
+        "quote": "document.querySelector('body').addEventListener('click', function(event) {",
+        "supports": "Shows a click listener on the page, but it only stops rotation; the new task adds raycast picking."
+      }
+    ],
+    "task": {
+      "title": "Aimpoint Pick Bench",
+      "family": "cameras_picking",
+      "variation": "specific",
+      "requires_vision": false,
+      "candidate_instruction": "Build a single-page Three.js app called “Aimpoint Pick Bench” from the clean starter. Use meters, Y-up, and a right-handed world. No network, models, textures, or external assets. Include a full-window WebGL canvas, a status panel, and a Reset button.\n\n1. Scene and targets. Add a 20 m × 20 m ground plane at y=0 with a 20-division grid. Add exactly five axis-aligned box targets with these IDs, XZ centers, edge lengths, and colors: A (-4,0) 1.2 m 0xE4572E; B (0,-3) 1.0 m 0x17BEBB; C (3,2) 1.4 m 0xFFC914; D (-2,4) 0.8 m 0x76B041; E (5,-4) 1.0 m 0x8E6C88. Each box has its bottom on y=0, so its center y equals half its edge length. Use MeshStandardMaterial or MeshPhongMaterial with the given color.\n\n2. Camera and controls. Use a PerspectiveCamera with fov 50, near 0.1, far 100, initial position (8,6,10), and lookAt (0,1,0). Use OrbitControls with target (0,1,0), minDistance 4, maxDistance 30, enablePan false, minPolarAngle 0.2 rad, maxPolarAngle 1.45 rad. The initial camera must be exactly at (8,6,10) after load.\n\n3. Picking. On pointerdown on the canvas, convert the pointer to NDC using the canvas bounding rect: ndcX = ((clientX - rect.left) / rect.width) * 2 - 1; ndcY = -((clientY - rect.top) / rect.height) * 2 + 1. Raycast only against the five target meshes. If there are hits, select the hit with the smallest ray distance. If there are no hits, clear the selection. A selected target must be visibly highlighted (for example, emissive color 0x333333 or a wireframe outline) and all other targets must return to their base color.\n\n4. Status readout. The status panel must show exactly three lines: `selected: <ID>` or `selected: none`; `distance: <d>` where d is the Euclidean distance from the camera position to the selected target center, formatted to 2 decimals, or `distance: none`; `ndc: (<x>, <y>)` where x and y are the selected target center projected by the camera, formatted to 3 decimals, or `ndc: none`. Use the target center, not the hit point.\n\n5. Public test hooks. Expose `window.getPickState()` returning `{ selectedId, distance, ndc, camera, targetCount }`. `selectedId` is the selected ID or null; `distance` is the number from requirement 4 or null; `ndc` is `{x, y}` or null; `camera` is `{x, y, z}`; `targetCount` is 5. Expose `window.pickAt(ndcX, ndcY)` that performs the same raycast selection using the supplied NDC coordinates and returns the same state object. Expose `window.resetBench()` that restores the initial camera position and target, clears the selection, and returns the same state object.\n\n6. Reset and invalid input. The Reset button must call the same reset behavior as `window.resetBench()`. If `pickAt` receives non-finite coordinates or coordinates outside [-1,1], it must clear the selection and return the state object without throwing. Clicking empty space must clear the selection. Do not change target positions or sizes after load.",
+      "source_rationale": "The source is a Polymer 3D viewer that sets a perspective camera and OrbitControls and handles page clicks, but it does not raycast or select objects. This creation task turns those camera/interaction ideas into a standalone, deterministic picking bench with authored procedural targets.",
+      "baseline_observations": [
+        "The source viewer initializes a PerspectiveCamera at (-9.5, 14, 11) and binds OrbitControls to the renderer canvas.",
+        "The source click listener only stops auto-rotation; it does not perform raycasting or object selection.",
+        "The source normalizes loaded meshes with a uniform scale factor, while this task uses authored fixed-size boxes."
+      ],
+      "candidate_inputs": [
+        "Clean Three.js starter with a full-window canvas, local three.js, and local OrbitControls; no network access.",
+        "Inline target fixture: A (-4,0) edge 1.2 color 0xE4572E; B (0,-3) edge 1.0 color 0x17BEBB; C (3,2) edge 1.4 color 0xFFC914; D (-2,4) edge 0.8 color 0x76B041; E (5,-4) edge 1.0 color 0x8E6C88.",
+        "Status panel and Reset button DOM elements."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "Raycast only against the five target meshes.",
+          "action": "Project target C's center with the live camera to obtain NDC, call window.pickAt(ndc.x, ndc.y), then read window.getPickState().",
+          "expected": "selectedId is 'C'; targetCount is 5; distance is 10.82 ±0.02; ndc matches the projected center within 0.001.",
+          "observation": "picking",
+          "tolerance": "±0.02 m for distance; ±0.001 for NDC",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "The initial camera must be exactly at (8,6,10) after load.",
+          "action": "Read window.getPickState().camera immediately after load and again after window.resetBench().",
+          "expected": "camera is {x:8,y:6,z:10} within 0.001 both times; targetCount is 5.",
+          "observation": "camera",
+          "tolerance": "±0.001 m",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "Each box has its bottom on y=0, so its center y equals half its edge length.",
+          "action": "Inspect the five target meshes' world bounding boxes.",
+          "expected": "A center y=0.6, B=0.5, C=0.7, D=0.4, E=0.5; each min y=0 within 0.001; edge lengths 1.2,1.0,1.4,0.8,1.0.",
+          "observation": "geometry",
+          "tolerance": "±0.001 m",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "The status panel must show exactly three lines",
+          "action": "Reset, select target B via window.pickAt using B's projected center, then read the status panel text.",
+          "expected": "exactly three lines; line 1 'selected: B'; line 2 starts 'distance: 16.22' ±0.01; line 3 starts 'ndc: (' and has 3 decimals.",
+          "observation": "ui_state",
+          "tolerance": "±0.01 for distance; exact line count",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "If `pickAt` receives non-finite coordinates or coordinates outside [-1,1], it must clear the selection and return the state object without throwing.",
+          "action": "Select A, then call window.pickAt(NaN, 0) and window.pickAt(1.5, 0).",
+          "expected": "both calls return selectedId null, distance null, ndc null, targetCount 5, and do not throw.",
+          "observation": "picking",
+          "tolerance": "exact nulls",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "Expose `window.resetBench()` that restores the initial camera position and target, clears the selection, and returns the same state object.",
+          "action": "Move the camera away from the initial view, select D, click the Reset button, then read window.getPickState().",
+          "expected": "camera returns to (8,6,10) ±0.001; selectedId null; distance null; ndc null; targetCount 5.",
+          "observation": "camera",
+          "tolerance": "±0.001 m",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Use window.getPickState(), window.pickAt(), and window.resetBench() for deterministic checks. To test picking, project a target center with the live camera to obtain NDC, then call pickAt. Compare distance to the Euclidean formula and status text to the required format. No screenshots or visual judgment are needed.",
+      "preparation_requirements": [
+        "Provide a clean starter page with Three.js and OrbitControls available locally.",
+        "Provide a full-window canvas, status panel, and Reset button placeholders.",
+        "No model files, textures, or network access are required."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "No visual or screenshot-based validation is required; all checks are text/state based.",
+        "The source repository is a Polymer component; this creation task does not reuse its build or distribution files."
+      ],
+      "required_functions": [
+        {
+          "name": "getPickState",
+          "signature": "window.getPickState()",
+          "description": "Returns selectedId, distance, ndc, camera, and targetCount.",
+          "returns": "object"
+        },
+        {
+          "name": "pickAt",
+          "signature": "window.pickAt(ndcX, ndcY)",
+          "description": "Raycasts at supplied NDC coordinates and returns the same state object.",
+          "returns": "object"
+        },
+        {
+          "name": "resetBench",
+          "signature": "window.resetBench()",
+          "description": "Restores initial camera and clears selection, returning the same state object.",
+          "returns": "object"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

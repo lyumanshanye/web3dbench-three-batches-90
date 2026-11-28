@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creased Denim Cloth Panel with Tiled PBR Maps and Fold Displacement</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 28 / 30</p><h1>Creased Denim Cloth Panel with Tiled PBR Maps and Fold Displacement</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">71.2/100</span></p>
+<p class="muted">静态预览加载检查通过；功能评分另列。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-52a154485ab1/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>Build a single-page Three.js (r150+ via CDN or bundled) scene showing a hanging denim cloth panel using the three bundled texture maps. All coordinates are in meters, Y is up, and the camera looks down -Z toward the panel.
+
+1. Fixtures: load ./fixtures/denmin_fabric_02_diff_1k.jpg as map, ./fixtures/denmin_fabric_02_nor_gl_1k.jpg as normalMap (OpenGL convention, normalScale = (1,1)), and ./fixtures/denmin_fabric_02_rough_1k.jpg as roughnessMap. Set metalness = 0.0, roughness = 1.0 (modulated by the map), and set map.wrapS = map.wrapT = RepeatWrapping with repeat = (3,3) on all three maps. The panel must be a PlaneGeometry of width 1.2 and height 1.6 with 96 x 128 segments, positioned so its center is at (0, 0.8, 0) and it hangs in the XY plane facing +Z.
+
+2. Fold displacement: displace each vertex along +Z by a deterministic field z = 0.06 * sin(2*PI*x/0.4) * cos(2*PI*y/0.5) + 0.02 * sin(2*PI*(x+y)/0.3), where x and y are the vertex&#x27;s local coordinates before displacement. Recompute vertex normals after displacement. At the default fold amplitude of 1.0, the maximum |z| must not exceed 0.08; this 0.08 cap applies only to the default amplitude=1 configuration and does not constrain scaled amplitudes.
+
+3. Picking: on pointer click, raycast against the panel. If hit, place a small marker sphere (radius 0.02) at the hit point and log the hit&#x27;s local UV to the console as `UV: u,v` with 3 decimals. Clicking empty space removes the marker.
+
+4. Transform control: expose window.setFoldAmplitude(a) that scales the first sine term&#x27;s 0.06 coefficient by a (a in [0,2], clamp outside), rebuilds displacement, and returns the resulting maximum |z|. The returned max |z| is not clamped to 0.08; it follows the formula, so at a=2 the first term peaks at 0.12 and max |z| is approximately 0.14. Expose window.getPanelState() returning {maxAbsZ, vertexCount, repeat:[3,3]}.
+
+5. Camera: PerspectiveCamera fov 50, positioned at (0, 0.8, 2.5) looking at (0, 0.8, 0). Add a hemisphere light and a directional light from (1,2,3).
+
+6. Reset: pressing &#x27;R&#x27; restores fold amplitude to 1.0 and removes any marker.
+</pre>
+
+<p>来源：fubin polyhaven_textures · 类型：creation</p>
+<p class="muted">案例 ID：efec93fc-0c1e-5797-9f7f-1a729e5ac6ca</p>
+<details><summary>评分 71.2/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：FAIL</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>3/4</td><td>Core flows all work (state API, slider, picking/UV log, empty-click removal, reset, mobile/desktop), but the denim material is not delivered visually: the panel renders black, so the explicitly required texture-appearance requirement is not fulfilled.</td></tr><tr><td>交互体验</td><td>4/4</td><td>Primary slider, picking with UV feedback, empty-space removal, boundaries, exposure clamping and &#x27;R&#x27; reset all behave reliably across repeated sequences and viewports.</td></tr><tr><td>三维表现</td><td>2/4</td><td>The initial view works with convincing hanging fold geometry and edge occlusion, but the material/lighting is completely absent (pure black surface), a major spatial/material error revealed on every view.</td></tr><tr><td>实现稳定性</td><td>4/4</td><td>Reloads, resizes and repeated operations are stable; all resources load 200 and no console errors occur on desktop or mobile.</td></tr><tr><td>视觉设计</td><td>2/4</td><td>Dark editorial UI, serif heading and clean control hierarchy are readable, but the central 3D subject is an unlit black panel with no denim texture, a glaring scene inconsistency.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-52a154485ab1&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T04&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;The panel must be a PlaneGeometry of width 1.2 and height 1.6 with 96 x 128 segments&quot;,
+      &quot;action&quot;: &quot;Inspect the panel mesh geometry parameters via the live scene.&quot;,
+      &quot;expected&quot;: &quot;PlaneGeometry width 1.2, height 1.6, widthSegments 96, heightSegments 128. (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;displace each vertex along +Z by a deterministic field z = 0.06 * sin(2*PI*x/0.4) * cos(2*PI*y/0.5) + 0.02 * sin(2*PI*(x+y)/0.3)&quot;,
+      &quot;action&quot;: &quot;Sample several vertices and compare their z to the formula using pre-displacement local x,y.&quot;,
+      &quot;expected&quot;: &quot;Vertex z matches the formula within tolerance for sampled vertices.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;set map.wrapS = map.wrapT = RepeatWrapping with repeat = (3,3) on all three maps&quot;,
+      &quot;action&quot;: &quot;Read the three texture objects&#x27; wrap and repeat properties.&quot;,
+      &quot;expected&quot;: &quot;All three maps have RepeatWrapping on S and T and repeat (3,3). (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;expose window.setFoldAmplitude(a) that scales the first sine term&#x27;s 0.06 coefficient by a&quot;,
+      &quot;action&quot;: &quot;Call setFoldAmplitude(0) then setFoldAmplitude(2) and read returned max |z|.&quot;,
+      &quot;expected&quot;: &quot;At a=0 max|z| ~ 0.02; at a=2 max|z| ~ 0.14 (formula-consistent, not clamped to 0.08). (Tolerance: abs 5e-3)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;on pointer click, raycast against the panel. If hit, place a small marker sphere (radius 0.02) at the hit point&quot;,
+      &quot;action&quot;: &quot;Simulate a click at the panel center and check for a marker sphere at the hit point.&quot;,
+      &quot;expected&quot;: &quot;A sphere of radius 0.02 exists at the raycast hit point. (Tolerance: abs 1e-3)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;Expose window.getPanelState() returning {maxAbsZ, vertexCount, repeat:[3,3]}&quot;,
+      &quot;action&quot;: &quot;Call getPanelState() at default amplitude and after setFoldAmplitude(2), inspecting fields.&quot;,
+      &quot;expected&quot;: &quot;vertexCount = 97*129 = 12513, repeat = [3,3]; maxAbsZ within [0,0.08] at default amplitude and up to ~0.14 after setFoldAmplitude(2). (Tolerance: exact for counts, abs 1e-4 for maxAbsZ)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T07&quot;,
+      &quot;requirement&quot;: &quot;pressing &#x27;R&#x27; restores fold amplitude to 1.0 and removes any marker&quot;,
+      &quot;action&quot;: &quot;Set amplitude to 2, place a marker, press R, then read state.&quot;,
+      &quot;expected&quot;: &quot;Amplitude back to 1.0 (maxAbsZ matches a=1) and marker removed. (Tolerance: abs 1e-4)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;,
+        &quot;T07&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;,
+        &quot;T07&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

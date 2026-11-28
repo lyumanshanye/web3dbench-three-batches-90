@@ -1,0 +1,163 @@
+{
+  "group": "rollout",
+  "number": 9,
+  "id": "25c36d8b-d21c-5ea8-9b1d-9617bc972a67",
+  "title": "Blob Tide Scrubber",
+  "instruction": "I'd love a little Three.js page where a handful of gooey blobs drift around and melt into each other, like a lava lamp I can steer. Let me drag to orbit and scroll to zoom. Give me a play/pause button and a scrubber so I can drag through the motion by hand, and make the motion driven purely by that time value rather than by wall-clock time, so the same moment always gives me the same shapes. I also want a small readout that tells me how many blobs are in the scene and how big the merged surface is — showing the merged surface's bounding-box dimensions in scene units as three numbers (width, height, depth) is fine. Keep everything procedural, with no models or textures to download, and let me add or remove blobs with a slider.\n",
+  "type": "creation",
+  "source": "juniorxsound/Metaball_Simulation",
+  "cohort": "github",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 113,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-29-673Z.jpeg",
+          "evidence/page-2026-11-27T19-11-39-848Z.jpeg",
+          "evidence/page-2026-11-27T19-08-16-494Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered: procedural gooey drifting blobs, orbit drag, scroll zoom, play/pause, scrubber with time-only motion, blob count/size readout with three scene-unit numbers, and 2-12 blob slider.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-08-01-652Z.jpeg",
+          "evidence/page-2026-11-27T19-08-52-588Z.jpeg",
+          "evidence/page-2026-11-27T19-12-34-510Z.jpeg"
+        ],
+        "reason": "Core sequences (scrub reverse, pause/resume) are exact and deterministic, blob slider works at both bounds; orbit/zoom works but loses the subject and camera recovery is not natural.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-13-48-064Z.jpeg",
+          "evidence/page-2026-11-27T19-09-29-576Z.jpeg"
+        ],
+        "reason": "Gooey merged surface reads well in 3D with correct occlusion and specular lighting; but orbiting reveals stitching/seam artifacts between blobs and the camera target drifts so the subject can leave the frame.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-29-673Z.jpeg",
+          "evidence/page-2026-11-27T19-12-11-107Z.jpeg"
+        ],
+        "reason": "Reloads and repeated operations stable on desktop and mobile; only a non-blocking favicon 404 in console; screenshots occasionally slow but no freezes or crashes.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-15-29-673Z.jpeg",
+          "evidence/page-2026-11-27T19-12-11-107Z.jpeg"
+        ],
+        "reason": "Cohesive dark lava-lamp aesthetic: soft pink glow, subtle starfield, lime accent, clean type hierarchy that adapts well to mobile; controls communicate state clearly.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 24
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-5a9e9ded9418",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "make the motion driven purely by that time value rather than by wall-clock time",
+        "action": "Pause playback, record the merged surface's world-space bounding box, scrub to t = 2.0 s, then scrub to t = 5.0 s and back to t = 2.0 s, and compare the two samples taken at t = 2.0 s.",
+        "expected": "Both samples at t = 2.0 s produce the same bounding-box min/max values and the same vertex count, showing the surface depends only on the scrub time and not on how long the page has been open. (Tolerance: exact: max component difference <= 1e-4 scene units)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T02",
+        "requirement": "Give me a play/pause button and a scrubber",
+        "action": "Press play, let the animation run for about one second, press pause, capture the scrub time and the surface bounding box, wait two seconds of wall-clock time, then capture both again; finally press play again and capture the scrub time after about half a second of running.",
+        "expected": "While paused, the scrub time and the surface bounding box are unchanged between the two captures; after pressing play again the scrub time advances from the captured paused value (and the surface bounding box changes with it), confirming playback resumes from that same time value. (Tolerance: exact: no change in reported time or bounding box beyond 1e-4 while paused; resumed time must increase by more than 0.05 s)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T03",
+        "requirement": "a small readout that tells me how many blobs are in the scene and how big the merged surface is",
+        "action": "Read the blob-count value shown in the readout, move the blob slider to a different value, and read the readout again.",
+        "expected": "The readout's blob count always equals the current slider value, and the readout also shows numeric surface size values in scene units. (Tolerance: exact integer match for the blob count)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T04",
+        "requirement": "showing the merged surface's bounding-box dimensions in scene units as three numbers",
+        "action": "Compute the world-space bounding box of the merged surface mesh from the live scene and compare its width, height and depth against the three size numbers printed in the readout, in the same order.",
+        "expected": "The readout's three size numbers agree with the mesh bounding-box width, height and depth in scene units, and the box is non-degenerate on all three axes. (Tolerance: within 2% or 0.01 scene units, whichever is larger, per axis)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T05",
+        "requirement": "Let me drag to orbit and scroll to zoom",
+        "action": "Drag horizontally across the canvas, then scroll the wheel over the canvas, sampling the camera state before and after each gesture.",
+        "expected": "Dragging changes the camera azimuth around the blob cluster and scrolling changes the camera distance, with the cluster remaining in view after both gestures.",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-github100-rollouts/creation-5a9e9ded9418/site/index.html",
+  "preview_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+  "source_url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724",
+  "author_origin": "Web3DBench/dev/synthesis-ecc8882-100-20261127/generation/samples/creation-5a9e9ded9418/result.json",
+  "author_status": "draft"
+}

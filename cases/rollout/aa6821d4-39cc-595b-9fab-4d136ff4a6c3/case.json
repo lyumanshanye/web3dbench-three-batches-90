@@ -1,0 +1,166 @@
+{
+  "group": "rollout",
+  "number": 26,
+  "id": "aa6821d4-39cc-595b-9fab-4d136ff4a6c3",
+  "title": "Procedural Geometry Bake Cache with Frame-by-Frame Simulation",
+  "instruction": "I've been reading about Blender's geometry-node baking and I'd love a little Three.js playground that fakes the same idea. I want a 3x3 grid of cubes that I can \"bake\" — press a bake button and it steps through 10 frames one at a time, and each frame's cube positions depend on the previous frame (like a simulation bake), so the result is deterministic and repeatable. Use this exact rule: start every cube at y = 0, and on each frame set each cube's y to the previous frame's y plus 0.1 * sin(frame), where frame is the 1-based index of the frame being baked. While it's baking I want to see the current baked frame number on screen — the counter should show the index of the most recently completed frame, starting at 0 before any frame is baked. When it's done I want a list of the baked geometry pieces with their material references, plus a way to swap a material on one of them after baking and see the color change. I also want to be able to reload a previously baked state and get exactly the same positions back. Please make the bake progress and the reference list readable as text (I'll be checking them programmatically), and expose a small window.log_stat() that returns the current bake state as JSON so I can inspect it. Keep it all procedural — no external models needed.\n",
+  "type": "creation",
+  "source": "blender",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 63,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-38-206Z.jpeg",
+          "evidence/page-2026-11-27T19-27-19-920Z.jpeg",
+          "evidence/page-2026-11-27T19-26-05-926Z.jpeg"
+        ],
+        "reason": "Core bake, counter, reference list, material swap, and reload flows work with a coherent procedural scene. The specific minor-to-substantial inspection omission is that log_stat() exposes only final positions and rounds them, preventing exact per-frame and reload comparisons required by the prompt.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-31-594Z.jpeg",
+          "evidence/page-2026-11-27T19-27-19-920Z.jpeg",
+          "evidence/page-2026-11-27T19-28-27-991Z.jpeg"
+        ],
+        "reason": "The primary bake sequence, repeat bake, reset/reload recovery, material swap, and reference selection are reliable and clear. Minor transition/discoverability issues remain: the Bake button excludes logical-sized controls during the timed run, and the displayed geometry list is short enough that only seven of nine items are immediately visible on desktop without scrolling.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-14-708Z.jpeg",
+          "evidence/page-2026-11-27T19-27-19-920Z.jpeg",
+          "evidence/page-2026-11-27T19-28-49-008Z.jpeg"
+        ],
+        "reason": "Across three viewpoints the 3x3 grid remains coherent, with clear cube scale, perspective, lighting, cast shadows, and occlusion. Material swaps are localized and visually legible.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-27-47-410Z.jpeg",
+          "evidence/page-2026-11-27T19-27-56-054Z.jpeg",
+          "evidence/page-2026-11-27T19-28-27-991Z.jpeg"
+        ],
+        "reason": "Desktop and mobile layouts, scroll access to lower controls, repeated bake, reset/reload, and a full page reload all remained usable. Console had no errors or warnings and all static requests returned 200. The remaining local issue is exact-value inconsistency in log_stat() versus saved state.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-25-14-708Z.jpeg",
+          "evidence/page-2026-11-27T19-25-31-594Z.jpeg",
+          "evidence/page-2026-11-27T19-27-19-920Z.jpeg"
+        ],
+        "reason": "The layout, typography, amber progress hierarchy, muted cube palette, and dark 3D stage form a consistent visual expression. Baking status and changed material states are clearly communicated.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 16
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-fad3ffdc46f2",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T05"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "each frame's cube positions depend on the previous frame (like a simulation bake), so the result is deterministic and repeatable",
+        "action": "Trigger the bake, step through all 10 frames, and record each frame's cube positions via window.log_stat().",
+        "expected": "Each frame's y equals the previous frame's y plus 0.1 * sin(frame) with 1-based frame index starting from y = 0; re-running the bake from the same initial state yields identical positions. (Tolerance: exact match on logged positions across two runs)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T02",
+        "requirement": "the counter should show the index of the most recently completed frame, starting at 0 before any frame is baked",
+        "action": "Start the bake and read the on-screen bake progress text before baking and mid-bake.",
+        "expected": "The displayed counter reads 0 before any frame is baked and equals the index of the most recently completed frame as baking proceeds. (Tolerance: exact integer match)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T03",
+        "requirement": "When it's done I want a list of the baked geometry pieces with their material references",
+        "action": "Complete the bake and inspect the reference list in the DOM.",
+        "expected": "The list contains one entry per baked geometry piece, each showing its material reference.",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T04",
+        "requirement": "a way to swap a material on one of them after baking and see the color change",
+        "action": "Swap the material on one baked piece and inspect the scene.",
+        "expected": "The targeted piece's material/color changes while other pieces are unaffected.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T05",
+        "requirement": "reload a previously baked state and get exactly the same positions back",
+        "action": "Bake, save the state, mutate the scene, then reload the baked state and compare positions.",
+        "expected": "Reloaded positions exactly match the originally baked positions. (Tolerance: exact match)",
+        "dimension": "stability"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-fad3ffdc46f2/site/index.html",
+  "preview_note": "静态预览加载检查通过；功能评分另列。",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/baking.html",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-fad3ffdc46f2/result.json",
+  "author_status": "draft"
+}

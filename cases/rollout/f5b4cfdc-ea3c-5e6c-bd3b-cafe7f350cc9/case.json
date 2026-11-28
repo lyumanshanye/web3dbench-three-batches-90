@@ -1,0 +1,184 @@
+{
+  "group": "rollout",
+  "number": 5,
+  "id": "f5b4cfdc-ea3c-5e6c-bd3b-cafe7f350cc9",
+  "title": "Ground-picking waypoint marker with a testable camera-ray API",
+  "instruction": "This Next.js + React Three Fiber demo renders a third-person character over a large gray ground mesh. The `<Canvas>` in `components/MainScene.tsx` already has an `onPointerDown` handler, but it only stores a screen-centered offset in `state` that nothing ever reads. Replace that dead hook with a real ground-picking system and expose a small deterministic API so the behavior can be checked without inspecting pixels.\n\n1. **NDC mapping.** Add `window.to_ndc(clientX, clientY)` returning `{x, y}`. Read the live `<canvas>` element's `getBoundingClientRect()` and map with `x = ((clientX - rect.left) / rect.width) * 2 - 1` and `y = -((clientY - rect.top) / rect.height) * 2 + 1`. Round both components to 4 decimals.\n\n2. **Camera ray.** Add `window.make_ray(ndcX, ndcY, cam)` where `cam = {position:[px,py,pz], target:[tx,ty,tz], fov, aspect, near, far}`. Build a `THREE.PerspectiveCamera`, set its `fov`, `aspect`, `near`, and `far` from `cam`, set its position, call `lookAt(target)`, call `updateMatrixWorld()`, then use `THREE.Raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera)`. Return `{origin:[x,y,z], direction:[x,y,z]}` with the direction normalized and every component rounded to 4 decimals. For `cam = {position:[0,5,10], target:[0,0,0], fov:45, aspect:1, near:0.1, far:1000}` and `ndcX=0, ndcY=0` the result must be origin `[0,5,10]` and direction `[0,-0.4472,-0.8944]`.\n\n3. **Ground intersection.** Add `window.pick_ground(ndcX, ndcY, cam)` that intersects the ray from requirement 2 with the horizontal plane `y = -0.5`, the top face of the existing ground mesh at `position={[0,-1,1]}` with a unit box scaled `[1000,1,1000]`. Return `{hit, point, distance}`. When the ray is parallel to the plane or points away from it, return `{hit:false, point:null, distance:null}`. For the example camera above at NDC `(0,0)` the result must be `point = [0,-0.5,-1]` and `distance ≈ 12.2984`.\n\n4. **Marker.** Add a flat ring mesh named `pick-marker` (inner radius 0.4, outer radius 0.5, 32 segments) that starts hidden. Add `window.set_marker(x, z)` which places it at `(x, -0.49, z)`, rotates it `-Math.PI/2` about X so it lies on the ground, makes it visible, calls `invalidate()` from `useThree` so the `frameloop='demand'` canvas redraws, and returns the marker's world position as `[x, y, z]`. Add `window.log_marker()` returning `{visible, position:[x,y,z], rotation:[x,y,z], geometry:{innerRadius, outerRadius, thetaSegments}}` for the `pick-marker` ring so the geometry can be inspected without scene-graph access.\n\n5. **Wiring.** The `<Canvas>` `onPointerDown` must call `to_ndc` and then `pick_ground`, using the live camera's world position, `target = camera world position + camera forward direction`, and its `fov`, `aspect`, `near`, `far`. On a hit, move the marker to the hit point. Delete the unused `state`/`setState` pair.\n\n6. **Preserve** the existing character, `Floor` collider, sky, lights, ground mesh, and camera options. The picking feature must keep working when the FBX character fails to load.\n",
+  "type": "editing",
+  "source": "yasmeen2001234/r3f-Third-person-joysticks",
+  "cohort": "github",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 75.0,
+    "browser_calls": 50,
+    "end_to_end_Q_vlm": 75.0,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-31-417Z.jpeg",
+          "evidence/page-2026-11-27T19-41-58-887Z.jpeg"
+        ],
+        "reason": "The picking implementation and debug API are present and mostly correct, including UI wiring, marker geometry, and transform. The minor requested contract defect is pick_ground distance 12.2987 instead of 12.2984.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-55-201Z.jpeg",
+          "evidence/page-2026-11-27T19-41-18-745Z.jpeg",
+          "evidence/page-2026-11-27T19-41-31-429Z.jpeg"
+        ],
+        "reason": "Clicks reliably place and update the marker across desktop views, reload resets it, and invalid camera cases return no-hit. Some near-bottom mobile clicks did not update the marker, a local boundary reliability issue.",
+        "score": 3
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-08-240Z.jpeg",
+          "evidence/page-2026-11-27T19-40-40-166Z.jpeg",
+          "evidence/page-2026-11-27T19-41-07-802Z.jpeg"
+        ],
+        "reason": "Character geometry, ground depth, NDC/ray contracts, and marker geometry are coherent. The marker correctly lies on the ground in perspective, though its ring occupies ground space relative to the character.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-08-240Z.jpeg",
+          "evidence/page-2026-11-27T19-41-18-745Z.jpeg",
+          "evidence/page-2026-11-27T19-41-31-429Z.jpeg"
+        ],
+        "reason": "Desktop/mobile loads, resizing, repeated desktop picks, and reload worked. The only console error was favicon 404, with models and animations loading successfully. Mobile near-edge pick inconsistency is nonblocking but locally affects reliability.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-40-08-240Z.jpeg",
+          "evidence/page-2026-11-27T19-40-55-201Z.jpeg"
+        ],
+        "reason": "Composition, lighting, materials, and the contrasting marker are coherent and readable. The large flat gray field and sparse FPS overlay are simple but intentional; the marker's placement over the character's head at center is visually awkward.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 8
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "editing-421dbb4b9e7c",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T03",
+      "T06"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "`x = ((clientX - rect.left) / rect.width) * 2 - 1`",
+        "action": "Set the browser viewport so the canvas bounding rect is left=0, top=0, width=800, height=600, then call `window.to_ndc(600, 150)`.",
+        "expected": "Returns `{x: 0.5, y: 0.5}`; also verify `window.to_ndc(0, 0)` returns `{x: -1, y: 1}` and `window.to_ndc(800, 600)` returns `{x: 1, y: -1}`. (Tolerance: ±0.0001)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "the result must be origin `[0,5,10]` and direction `[0,-0.4472,-0.8944]`",
+        "action": "Call `window.make_ray(0, 0, {position:[0,5,10], target:[0,0,0], fov:45, aspect:1, near:0.1, far:1000})`.",
+        "expected": "Returns origin `[0, 5, 10]` and a unit-length direction `[0, -0.4472, -0.8944]`. (Tolerance: ±0.0002 per component)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "the result must be `point = [0,-0.5,-1]` and `distance ≈ 12.2984`",
+        "action": "Call `window.pick_ground(0, 0, {position:[0,5,10], target:[0,0,0], fov:45, aspect:1, near:0.1, far:1000})`.",
+        "expected": "Returns `hit: true`, `point` equal to `[0, -0.5, -1]`, and `distance` equal to 12.2984. (Tolerance: ±0.001)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T04",
+        "requirement": "When the ray is parallel to the plane or points away from it, return `{hit:false, point:null, distance:null}`",
+        "action": "Call `window.pick_ground(0, 0, {position:[0,5,10], target:[10,5,10], fov:45, aspect:1, near:0.1, far:1000})` (horizontal ray) and then `window.pick_ground(0, 0, {position:[0,5,10], target:[0,20,10], fov:45, aspect:1, near:0.1, far:1000})` (ray pointing up).",
+        "expected": "Both calls return `{hit: false, point: null, distance: null}` and do not throw. (Tolerance: exact)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "Add a flat ring mesh named `pick-marker` (inner radius 0.4, outer radius 0.5, 32 segments) that starts hidden.",
+        "action": "After page load, call `window.log_marker()` (the debug hook) and read its `geometry` field and `visible` flag.",
+        "expected": "The `pick-marker` ring geometry has `geometry.innerRadius` 0.4, `geometry.outerRadius` 0.5, `geometry.thetaSegments` 32, and `visible` is `false` before any pick. (Tolerance: exact)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T06",
+        "requirement": "places it at `(x, -0.49, z)`, rotates it `-Math.PI/2` about X",
+        "action": "Call `window.set_marker(2, -3)` and then `window.log_marker()`.",
+        "expected": "`log_marker()` reports `visible: true`, `position` equal to `[2, -0.49, -3]`, and `rotation` equal to `[-1.5708, 0, 0]`; the returned value of `set_marker` matches the same position. (Tolerance: ±0.001)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T07",
+        "requirement": "The `<Canvas>` `onPointerDown` must call `to_ndc` and then `pick_ground`",
+        "action": "Dispatch a `pointerdown` event at the center of the canvas element, then call `window.log_marker()`.",
+        "expected": "The marker becomes visible and its `position[1]` equals -0.49, confirming the click path ran through `to_ndc` and `pick_ground` and updated the marker. (Tolerance: ±0.001 on y)",
+        "dimension": "interaction"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": null,
+  "preview_note": "该产物需要本地构建或服务端运行，已提供题面及源码。",
+  "source_url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
+  "author_origin": "Web3DBench/dev/synthesis-ecc8882-100-20261127/generation-topup/samples/editing-421dbb4b9e7c/result.json",
+  "author_status": "draft"
+}

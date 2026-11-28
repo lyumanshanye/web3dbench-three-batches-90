@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a1020" />
+    <title>AURELIA — Departures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/d7abfde4-9d11-5f52-b391-bf99be5474f6/site/assets/index-CIt9RxYr.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/d7abfde4-9d11-5f52-b391-bf99be5474f6/site/assets/index-DpTginDx.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="A dawn-lit airport terminal with a departures board"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="hud">
+        <a class="brand" href="#" aria-label="Aurelia home">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M14 1.5 25.3 7.8v12.4L14 26.5 2.7 20.2V7.8L14 1.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M7.2 19.1 19.6 6.5l-3.4 10 4.6 2.3-4.2 2.1-2.3-4.2-7.1 2.4Z" fill="currentColor"/>
+          </svg>
+          <span>AURELIA<em>AIR</em></span>
+        </a>
+        <div class="clock-block">
+          <span class="live-dot"></span>
+          <span id="clock">05:42</span>
+          <span class="clock-label">LOCAL · TERMINAL 2</span>
+        </div>
+      </header>
+
+      <section class="hero-copy" aria-hidden="true">
+        <p class="eyebrow">FIRST LIGHT DEPARTURES</p>
+        <h1>Where will<br />the morning<br /><i>take you?</i></h1>
+        <p class="sub">The hall is quiet. The sky is wide open.<br />Every flight leaves a little before sunrise.</p>
+      </section>
+
+      <aside class="flight-card" id="flight-card" aria-live="polite">
+        <div class="card-landscape">
+          <div class="sun"></div>
+          <svg class="ridge ridge-back" viewBox="0 0 600 140" preserveAspectRatio="none">
+            <path d="M0 113 60 85 108 98 162 57 220 86 268 66 330 104 384 79 442 95 498 62 548 88 600 70V140H0Z"/>
+          </svg>
+          <svg class="ridge ridge-mid" viewBox="0 0 600 140" preserveAspectRatio="none">
+            <path d="M0 121 54 103 116 110 176 82 234 106 286 91 348 116 404 96 466 109 530 88 600 112V140H0Z"/>
+          </svg>
+          <svg class="ridge ridge-front" viewBox="0 0 600 140" preserveAspectRatio="none">
+            <path d="M0 130 70 118 128 124 190 108 252 122 312 111 372 126 440 116 500 127 556 115 600 124V140H0Z"/>
+          </svg>
+          <div class="card-skyline"></div>
+          <span class="card-index" id="card-index">01 / 08</span>
+        </div>
+        <div class="card-body">
+          <p class="card-kicker" id="card-kicker">BOARDING NOW</p>
+          <h2 id="card-destination">Lisbon</h2>
+          <p class="card-country" id="card-country">Portugal</p>
+          <div class="card-rule"></div>
+          <dl class="card-details">
+            <div><dt>FLIGHT</dt><dd id="card-flight">AU 218</dd></div>
+            <div><dt>DEPARTS</dt><dd id="card-time">06:15</dd></div>
+            <div><dt>GATE</dt><dd id="card-gate">A12</dd></div>
+          </dl>
+          <p class="card-note" id="card-note">Clear skies over the Tagus.</p>
+        </div>
+      </aside>
+
+      <div class="hint"><span class="hint-line"></span>HOVER THE BOARD TO EXPLORE</div>
+      <div class="footer">
+        <span>EST. 1978</span>
+        <span>SAFETY FIRST</span>
+        <span>TERMINAL 2 · NORTH HALL</span>
+      </div>
+    </div>
+  </body>
+</html>

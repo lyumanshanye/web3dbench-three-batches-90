@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 7,
+  "id": "84bd4fc5-37a4-5a0e-be51-5cd9d2d69b0c",
+  "title": "Cortex Clash — Brainwave Rhythm Site",
+  "instruction": "Create a Three.js experience for a fictional neurofeedback gym where visitors tune brainwave rhythms like a live performance. A dense, vivid 3D cortex surface pulses and morphs while bold waveform ribbons orbit it; sliders let visitors push the rhythm from alert gamma into relaxed slow waves and watch color, tempo and geometry respond. Wrap it in an energetic brand identity with membership tiers and punchy headlines. Loud, graphic, and unmistakably active.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker failed",
+  "worker_status": "failed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "e1cefbb4ce7c325f7ae5e367e72e666290ce49ac25b6f6c62a45c41047ed3b2e",
+  "preview_url": "open/84bd4fc5-37a4-5a0e-be51-5cd9d2d69b0c/site/index.html",
+  "preview_bytes": 939954,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "为一个虚构的神经反馈健身馆创建 Three.js 体验，让访客像现场演出一样调校脑波节律。密集、鲜艳的 3D 皮层表面脉动变形，醒目的波形丝带环绕其间；滑块让访客把节律从警觉伽马推向放松慢波，并观察颜色、速度与几何随动。以能量十足的品牌形象包装，含会员等级与有力标题。张扬、图形化，明确充满活力。\n"
+}

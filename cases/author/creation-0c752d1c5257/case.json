@@ -1,0 +1,167 @@
+{
+  "group": "author",
+  "number": 30,
+  "id": "creation-0c752d1c5257",
+  "title": "Space Ring Diorama",
+  "instruction": "Build me a little space diorama in the clean Three.js starter. I want a big glowing ring, roughly 4 units across with a tube about 1 unit thick, slowly spinning in place, and a small astronaut floating just above it. Please make the astronaut from simple procedural shapes—a round helmet, a body, arms, and legs—so there are no model or texture downloads. Let me drag to orbit around the scene and zoom with the wheel. When I click the astronaut, it should light up or switch its glow on and off. Add a reset button that puts the camera and the ring's spin back to the starting view. Keep everything local and make sure the ring and astronaut are real 3D objects, not a flat picture.",
+  "type": "creation",
+  "source": "J0SUKE/astronaut-envMap",
+  "source_commit": "0788702e743c359fe2035087b65715181d7e87f5",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "a big glowing ring, roughly 4 units across with a tube about 1 unit thick",
+      "action": "Inspect the live scene graph for a torus mesh and read its geometry parameters.",
+      "expected": "A visible torus exists with major radius 4 ±0.2 and tube radius 1 ±0.2.",
+      "observation": "geometry",
+      "tolerance": "±0.2 units",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "make the astronaut from simple procedural shapes—a round helmet, a body, arms, and legs",
+      "action": "Inspect the astronaut group and count its child meshes and primitive types.",
+      "expected": "At least six meshes form a helmet, body, two arms, and two legs; no GLTF/model loader is used.",
+      "observation": "geometry",
+      "tolerance": "qualitative",
+      "critical": false
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "slowly spinning in place",
+      "action": "Record the ring's local rotation, wait two seconds, and record it again.",
+      "expected": "The ring's rotation changes continuously around its local Z axis while the scene runs.",
+      "observation": "animation",
+      "tolerance": "qualitative",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "When I click the astronaut, it should light up or switch its glow on and off.",
+      "action": "Project the astronaut to screen space, dispatch a click there, and compare its material glow state before and after.",
+      "expected": "The astronaut toggles between two distinct glow states on successive clicks.",
+      "observation": "picking",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Let me drag to orbit around the scene and zoom with the wheel.",
+      "action": "Simulate a pointer drag and a wheel event over the canvas, then compare camera position and distance to target.",
+      "expected": "Dragging changes camera orbit position and wheel input changes camera distance.",
+      "observation": "camera",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-0c752d1c5257",
+    "task_type": "creation",
+    "source_name": "J0SUKE/astronaut-envMap",
+    "source_commit": "0788702e743c359fe2035087b65715181d7e87f5",
+    "status": "draft",
+    "reason": "Draft a casual creation task for a procedural space diorama using a torus ring and primitive astronaut, grounded in the source repo's ring-and-astronaut theme.",
+    "source_evidence": [
+      {
+        "path": "src/components/canvas.ts",
+        "quote": "this.torus = new THREE.Mesh(new THREE.TorusGeometry(4, 1), this.envMapShader)",
+        "supports": "Shows the source uses a torus as the procedural environment object, motivating a ring-centered diorama."
+      },
+      {
+        "path": "src/components/canvas.ts",
+        "quote": "this.cubeCamera.layers.set(1)",
+        "supports": "Shows layer-based capture of a dedicated environment object, an idea adapted as a glowing ring."
+      },
+      {
+        "path": "src/components/model.ts",
+        "quote": "this.model.position.y = -3.3",
+        "supports": "Shows the astronaut is positioned in the scene, motivating a floating procedural figure."
+      },
+      {
+        "path": "src/components/model.ts",
+        "quote": "this.mixer.clipAction(gltf.animations[0]).play()",
+        "supports": "Shows animation playback, motivating deterministic ring and figure motion."
+      }
+    ],
+    "task": {
+      "title": "Space Ring Diorama",
+      "family": "parametric_geometry",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "Build me a little space diorama in the clean Three.js starter. I want a big glowing ring, roughly 4 units across with a tube about 1 unit thick, slowly spinning in place, and a small astronaut floating just above it. Please make the astronaut from simple procedural shapes—a round helmet, a body, arms, and legs—so there are no model or texture downloads. Let me drag to orbit around the scene and zoom with the wheel. When I click the astronaut, it should light up or switch its glow on and off. Add a reset button that puts the camera and the ring's spin back to the starting view. Keep everything local and make sure the ring and astronaut are real 3D objects, not a flat picture.",
+      "source_rationale": "The source repo centers on a torus used to build a procedural environment map and a glTF astronaut animated in a Three.js scene. This creation task keeps the ring-and-astronaut spatial idea but replaces binary assets with procedural primitives so it is text-only and self-contained.",
+      "baseline_observations": [
+        "The provenance repo uses a torus as a dedicated environment object and a glTF astronaut as the visible subject.",
+        "The candidate starts from a clean Three.js starter with no pre-authored scene content.",
+        "No glTF, texture, or environment-map assets are supplied; all geometry must be procedural."
+      ],
+      "candidate_inputs": [
+        "Clean Three.js starter with a full-window canvas and local module support.",
+        "No external model, texture, or network assets.",
+        "A WebGL2-capable browser with pointer and wheel events."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "a big glowing ring, roughly 4 units across with a tube about 1 unit thick",
+          "action": "Inspect the live scene graph for a torus mesh and read its geometry parameters.",
+          "expected": "A visible torus exists with major radius 4 ±0.2 and tube radius 1 ±0.2.",
+          "observation": "geometry",
+          "tolerance": "±0.2 units",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "make the astronaut from simple procedural shapes—a round helmet, a body, arms, and legs",
+          "action": "Inspect the astronaut group and count its child meshes and primitive types.",
+          "expected": "At least six meshes form a helmet, body, two arms, and two legs; no GLTF/model loader is used.",
+          "observation": "geometry",
+          "tolerance": "qualitative",
+          "critical": false
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "slowly spinning in place",
+          "action": "Record the ring's local rotation, wait two seconds, and record it again.",
+          "expected": "The ring's rotation changes continuously around its local Z axis while the scene runs.",
+          "observation": "animation",
+          "tolerance": "qualitative",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "When I click the astronaut, it should light up or switch its glow on and off.",
+          "action": "Project the astronaut to screen space, dispatch a click there, and compare its material glow state before and after.",
+          "expected": "The astronaut toggles between two distinct glow states on successive clicks.",
+          "observation": "picking",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "Let me drag to orbit around the scene and zoom with the wheel.",
+          "action": "Simulate a pointer drag and a wheel event over the canvas, then compare camera position and distance to target.",
+          "expected": "Dragging changes camera orbit position and wheel input changes camera distance.",
+          "observation": "camera",
+          "tolerance": "qualitative",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Inspect the live Three.js scene graph rather than screenshots. For T01, find a TorusGeometry mesh and read its radius and tube values. For T02, verify the astronaut group contains primitive meshes and no GLTFLoader output. For T03, sample ring rotation over time. For T04, raycast or dispatch a click at the projected astronaut position and compare material emissive/color state. For T05, simulate drag and wheel events and compare camera transforms. Because this is a casual brief, qualitative tolerances are acceptable; verify the stated behaviors rather than exact colors.",
+      "preparation_requirements": [
+        "Provide a clean starter with Three.js available and a full-window canvas.",
+        "Ensure the app can run from a local static server without network access.",
+        "Keep the live scene graph accessible for evaluator inspection."
+      ],
+      "limitations": [
+        "Runtime validation has not been performed.",
+        "Reference implementation and evaluator validation have not been performed.",
+        "No screenshot or visual matching is used; checks rely on scene-graph and event inspection."
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

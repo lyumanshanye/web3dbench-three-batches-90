@@ -1,0 +1,219 @@
+{
+  "group": "author",
+  "number": 19,
+  "id": "editing-949732b103ed",
+  "title": "Deterministic fixed-timestep animation timeline and orbiting markers for Hellscape",
+  "instruction": "Extend the existing Hellscape three.js game (served from the repository root; `index.html` boots `js/main.js`, which constructs `js/SceneManager.js`) with a deterministic, fixed-timestep animation timeline and a scripted ring of orbiting markers. Keep the current gameplay, controls, and scene subjects working; only add the behavior described below.\n\n1. Fixed-timestep clock. In `SceneManager`, stop passing the raw `clock.getElapsedTime()` value to scene subjects and instead pass an accumulated animation time `animTime`. Use a fixed step `STEP = 1/60` seconds: each frame read the real delta with `clock.getDelta()`, add it to an accumulator, and while the accumulator is ≥ `STEP`, subtract `STEP`, add `STEP` to `animTime`, and increment a `frameCount` counter. Run at most 5 fixed steps per rendered frame (drop any excess). Every scene subject's `update()` must receive `animTime`. Existing subject behavior must be unchanged otherwise.\n\n2. Orbit markers. Add a new scene subject in `js/sceneSubjects/OrbitMarkers.js` and load it from `index.html` with a `<script>` tag placed after the other scene-subject scripts and before `js/SceneManager.js`. It creates 8 `THREE.Mesh` objects using `THREE.SphereGeometry(0.4, 16, 12)`, names them `orbitMarker_0` through `orbitMarker_7`, and adds them to the scene. For marker index `i` (0–7) at animation time `t` (seconds):\n   - `angle = 2π·t/8 + i·π/4`\n   - `x = 12·cos(angle)`, `z = 12·sin(angle)`\n   - `y = 6 + 1.5·sin(2π·t/4 + i·π/4)`\n\n3. Debug state hook. Expose `window.log_stat()` returning a JSON string with keys `animTime` (number), `frameCount` (integer), `markers` (array of 8 objects `{id, x, y, z}` in index order), `camera` (`{x, y, z}`), and `orbit` (boolean). Round every numeric coordinate to 3 decimals.\n\n4. Time jump hook. Expose `window.set_anim_time(t)` that sets `animTime = t`, sets `frameCount = Math.round(t / STEP)`, immediately recomputes every marker transform and the camera for the new time, and returns nothing.\n\n5. Camera orbit. Pressing the `o` key toggles an orbit camera, off by default. When on, each update sets the camera position to `(18·cos(2π·animTime/12), 10, 18·sin(2π·animTime/12))` and calls `camera.lookAt(0, 0, 0)`. When toggled off, restore the camera's startup position and quaternion (capture them when the camera is built). `log_stat().orbit` must reflect the current state.\n\nDo not add network requests, external assets, or new libraries; use the vendored three.js r94 already in `js/libs/`.",
+  "type": "editing",
+  "source": "ZentiNext/GameProject",
+  "source_commit": "b287c1bb253b60a1a55a7a9a02407273bbbb1486",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "sets `animTime = t`, sets `frameCount = Math.round(t / STEP)`",
+      "action": "Call window.set_anim_time(1.0), then parse the JSON returned by window.log_stat().",
+      "expected": "animTime equals 1.0 and frameCount equals 60.",
+      "observation": "animation",
+      "tolerance": "exact (0)",
+      "critical": false
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "while the accumulator is ≥ `STEP`, subtract `STEP`, add `STEP` to `animTime`, and increment a `frameCount` counter",
+      "action": "Load the page, let it render for at least 0.5 s, then parse window.log_stat().",
+      "expected": "animTime > 0 and |frameCount − animTime·60| ≤ 1, i.e. time advances only in whole 1/60 s steps.",
+      "observation": "animation",
+      "tolerance": "frameCount within ±1 of animTime*60",
+      "critical": false
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "names them `orbitMarker_0` through `orbitMarker_7`",
+      "action": "Call window.set_anim_time(0) and inspect the markers array in window.log_stat().",
+      "expected": "Exactly 8 markers with ids orbitMarker_0 through orbitMarker_7 in index order.",
+      "observation": "geometry",
+      "tolerance": "count exact; radius ±0.001 if geometry is inspected",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "`x = 12·cos(angle)`, `z = 12·sin(angle)`",
+      "action": "Call window.set_anim_time(0) and read the markers array from window.log_stat().",
+      "expected": "marker 0 at (12, 6, 0), marker 2 at (0, 7.5, 12), marker 6 at (0, 4.5, -12).",
+      "observation": "transforms",
+      "tolerance": "±0.01 per coordinate",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "`y = 6 + 1.5·sin(2π·t/4 + i·π/4)`",
+      "action": "Call window.set_anim_time(2) and read the markers array from window.log_stat().",
+      "expected": "marker 0 at (0, 6, 12) and marker 6 at (12, 7.5, 0).",
+      "observation": "transforms",
+      "tolerance": "±0.01 per coordinate",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "sets the camera position to `(18·cos(2π·animTime/12), 10, 18·sin(2π·animTime/12))`",
+      "action": "Dispatch a keydown for 'o', call window.set_anim_time(3), then read camera and orbit from window.log_stat().",
+      "expected": "orbit is true and camera is at (0, 10, 18).",
+      "observation": "camera",
+      "tolerance": "±0.01 per coordinate",
+      "critical": true
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "restore the camera's startup position and quaternion (capture them when the camera is built)",
+      "action": "Record camera from log_stat() before toggling, press 'o' twice, then read camera again.",
+      "expected": "After the second toggle, orbit is false and the camera position matches the recorded startup position.",
+      "observation": "camera",
+      "tolerance": "±0.001 per coordinate",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-949732b103ed",
+    "task_type": "editing",
+    "source_name": "ZentiNext/GameProject",
+    "source_commit": "b287c1bb253b60a1a55a7a9a02407273bbbb1486",
+    "status": "draft",
+    "reason": "The repository is a runnable browser three.js game with a clear per-frame update loop in js/SceneManager.js and a script-tag boot path in index.html, so a deterministic fixed-timestep animation timeline plus a scripted orbiting-marker subject can be authored as a text-only editing task grounded in the supplied baseline.",
+    "source_evidence": [
+      {
+        "path": "js/SceneManager.js",
+        "quote": "const elapsedTime = clock.getElapsedTime();",
+        "supports": "Baseline passes a raw wall-clock elapsed time into the per-frame update, which the task replaces with a fixed-step accumulated animation time."
+      },
+      {
+        "path": "js/SceneManager.js",
+        "quote": "sceneSubjects[i].update(elapsedTime);",
+        "supports": "Confirms the scene-subject update signature that the new animation time must be threaded through."
+      },
+      {
+        "path": "js/SceneManager.js",
+        "quote": "const camera = new THREE.PerspectiveCamera(fieldOfView, aspectRatio, nearPlane, farPlane);",
+        "supports": "Shows the camera is built in buildCamera with no position/lookAt, so the orbit toggle must capture and restore its startup transform."
+      },
+      {
+        "path": "index.html",
+        "quote": "<script src=\"js/sceneSubjects/GeneralLights.js\"></script>",
+        "supports": "Shows scene-subject scripts are loaded with individual script tags before SceneManager.js, the insertion point for the new OrbitMarkers subject."
+      }
+    ],
+    "task": {
+      "title": "Deterministic fixed-timestep animation timeline and orbiting markers for Hellscape",
+      "family": "animation_data",
+      "variation": "technical",
+      "requires_vision": false,
+      "candidate_instruction": "Extend the existing Hellscape three.js game (served from the repository root; `index.html` boots `js/main.js`, which constructs `js/SceneManager.js`) with a deterministic, fixed-timestep animation timeline and a scripted ring of orbiting markers. Keep the current gameplay, controls, and scene subjects working; only add the behavior described below.\n\n1. Fixed-timestep clock. In `SceneManager`, stop passing the raw `clock.getElapsedTime()` value to scene subjects and instead pass an accumulated animation time `animTime`. Use a fixed step `STEP = 1/60` seconds: each frame read the real delta with `clock.getDelta()`, add it to an accumulator, and while the accumulator is ≥ `STEP`, subtract `STEP`, add `STEP` to `animTime`, and increment a `frameCount` counter. Run at most 5 fixed steps per rendered frame (drop any excess). Every scene subject's `update()` must receive `animTime`. Existing subject behavior must be unchanged otherwise.\n\n2. Orbit markers. Add a new scene subject in `js/sceneSubjects/OrbitMarkers.js` and load it from `index.html` with a `<script>` tag placed after the other scene-subject scripts and before `js/SceneManager.js`. It creates 8 `THREE.Mesh` objects using `THREE.SphereGeometry(0.4, 16, 12)`, names them `orbitMarker_0` through `orbitMarker_7`, and adds them to the scene. For marker index `i` (0–7) at animation time `t` (seconds):\n   - `angle = 2π·t/8 + i·π/4`\n   - `x = 12·cos(angle)`, `z = 12·sin(angle)`\n   - `y = 6 + 1.5·sin(2π·t/4 + i·π/4)`\n\n3. Debug state hook. Expose `window.log_stat()` returning a JSON string with keys `animTime` (number), `frameCount` (integer), `markers` (array of 8 objects `{id, x, y, z}` in index order), `camera` (`{x, y, z}`), and `orbit` (boolean). Round every numeric coordinate to 3 decimals.\n\n4. Time jump hook. Expose `window.set_anim_time(t)` that sets `animTime = t`, sets `frameCount = Math.round(t / STEP)`, immediately recomputes every marker transform and the camera for the new time, and returns nothing.\n\n5. Camera orbit. Pressing the `o` key toggles an orbit camera, off by default. When on, each update sets the camera position to `(18·cos(2π·animTime/12), 10, 18·sin(2π·animTime/12))` and calls `camera.lookAt(0, 0, 0)`. When toggled off, restore the camera's startup position and quaternion (capture them when the camera is built). `log_stat().orbit` must reflect the current state.\n\nDo not add network requests, external assets, or new libraries; use the vendored three.js r94 already in `js/libs/`.",
+      "source_rationale": "The baseline already drives all animation from a single per-frame loop in js/SceneManager.js that reads clock.getElapsedTime() and forwards it to each scene subject's update(). That is exactly the seam needed for an animation_data editing task: replace the wall-clock value with a fixed-step accumulated time, add one new scene subject that animates deterministically from that time, and expose a small state hook so the animation can be inspected without vision. The camera is constructed in buildCamera with no explicit transform, so the orbit toggle is specified to capture and restore the startup transform rather than assume a value.",
+      "baseline_observations": [
+        "SceneManager.update() reads clock.getElapsedTime() once per frame and passes that value to every scene subject's update(elapsedTime).",
+        "The camera is a THREE.PerspectiveCamera with 40° FOV, near 1, far 100, built in buildCamera; no position or lookAt is set there.",
+        "Scene subjects are constructed in createSceneSubjects and pushed into a sceneSubjects array that update() iterates each frame.",
+        "index.html loads each scene-subject script with its own <script src> tag before js/SceneManager.js and js/main.js.",
+        "main.js drives the loop with requestAnimationFrame(render) calling sceneManager.update()."
+      ],
+      "candidate_inputs": [
+        "Frozen repository at commit b287c1bb253b60a1a55a7a9a02407273bbbb1486, served over HTTP from the repository root.",
+        "Vendored three.js r94 at js/libs/three.min.js and js/libs/three.js.",
+        "Existing files index.html, js/main.js, js/SceneManager.js, and the js/sceneSubjects/ scripts."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "sets `animTime = t`, sets `frameCount = Math.round(t / STEP)`",
+          "action": "Call window.set_anim_time(1.0), then parse the JSON returned by window.log_stat().",
+          "expected": "animTime equals 1.0 and frameCount equals 60.",
+          "observation": "animation",
+          "tolerance": "exact (0)",
+          "critical": false
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "while the accumulator is ≥ `STEP`, subtract `STEP`, add `STEP` to `animTime`, and increment a `frameCount` counter",
+          "action": "Load the page, let it render for at least 0.5 s, then parse window.log_stat().",
+          "expected": "animTime > 0 and |frameCount − animTime·60| ≤ 1, i.e. time advances only in whole 1/60 s steps.",
+          "observation": "animation",
+          "tolerance": "frameCount within ±1 of animTime*60",
+          "critical": false
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "names them `orbitMarker_0` through `orbitMarker_7`",
+          "action": "Call window.set_anim_time(0) and inspect the markers array in window.log_stat().",
+          "expected": "Exactly 8 markers with ids orbitMarker_0 through orbitMarker_7 in index order.",
+          "observation": "geometry",
+          "tolerance": "count exact; radius ±0.001 if geometry is inspected",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "`x = 12·cos(angle)`, `z = 12·sin(angle)`",
+          "action": "Call window.set_anim_time(0) and read the markers array from window.log_stat().",
+          "expected": "marker 0 at (12, 6, 0), marker 2 at (0, 7.5, 12), marker 6 at (0, 4.5, -12).",
+          "observation": "transforms",
+          "tolerance": "±0.01 per coordinate",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "`y = 6 + 1.5·sin(2π·t/4 + i·π/4)`",
+          "action": "Call window.set_anim_time(2) and read the markers array from window.log_stat().",
+          "expected": "marker 0 at (0, 6, 12) and marker 6 at (12, 7.5, 0).",
+          "observation": "transforms",
+          "tolerance": "±0.01 per coordinate",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "sets the camera position to `(18·cos(2π·animTime/12), 10, 18·sin(2π·animTime/12))`",
+          "action": "Dispatch a keydown for 'o', call window.set_anim_time(3), then read camera and orbit from window.log_stat().",
+          "expected": "orbit is true and camera is at (0, 10, 18).",
+          "observation": "camera",
+          "tolerance": "±0.01 per coordinate",
+          "critical": true
+        },
+        {
+          "id": "T07",
+          "requirement_quote": "restore the camera's startup position and quaternion (capture them when the camera is built)",
+          "action": "Record camera from log_stat() before toggling, press 'o' twice, then read camera again.",
+          "expected": "After the second toggle, orbit is false and the camera position matches the recorded startup position.",
+          "observation": "camera",
+          "tolerance": "±0.001 per coordinate",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Serve the repo root over HTTP and load index.html in a headless browser with WebGL. Use window.set_anim_time(t) to place the timeline at exact times, then parse window.log_stat() to read animTime, frameCount, the 8 marker positions, the camera position, and the orbit flag. Verify T04/T05 against the closed-form marker formulas (t=0 and t=2 give the listed coordinates). For T06/T07 dispatch a keydown for 'o' and confirm the camera moves to (0,10,18) at t=3 and returns to its captured startup transform after a second toggle. T02 checks the fixed-step loop by confirming frameCount tracks animTime*60 within one step. Do not require screenshots; all checks are numeric reads of the exposed state.",
+      "preparation_requirements": [
+        "Serve the repository root over HTTP (e.g. python3 -m http.server) so relative texture and audio paths resolve.",
+        "Provide a headless browser harness that can evaluate window.log_stat() and window.set_anim_time(t) and dispatch a keydown event for 'o'.",
+        "Capture the camera's startup position and quaternion before toggling orbit so the restore check has a reference."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "Only index.html, js/SceneManager.js, and js/main.js were supplied as evidence; Ball/Brick/Handle internals are unverified.",
+        "The exact startup camera transform is not asserted; the evaluator must capture it at runtime before toggling orbit."
+      ],
+      "required_functions": [
+        {
+          "name": "log_stat",
+          "signature": "window.log_stat()",
+          "description": "Returns a JSON string with animTime, frameCount, markers (8 entries with id,x,y,z in index order), camera {x,y,z}, and orbit boolean; coordinates rounded to 3 decimals.",
+          "returns": "string (JSON)"
+        },
+        {
+          "name": "set_anim_time",
+          "signature": "window.set_anim_time(t)",
+          "description": "Sets animTime to t, sets frameCount to Math.round(t/STEP), and immediately recomputes every marker transform and the camera for the new time.",
+          "returns": "undefined"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

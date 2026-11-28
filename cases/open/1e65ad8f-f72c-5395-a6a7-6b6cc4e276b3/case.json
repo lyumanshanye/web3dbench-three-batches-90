@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 27,
+  "id": "1e65ad8f-f72c-5395-a6a7-6b6cc4e276b3",
+  "title": "Prosthetic Hand Configurator",
+  "instruction": "Build an information-rich Three.js configurator for a modern prosthetic hand, with a precise clinical-meets-industrial aesthetic in teal, bone white, and warm gray. Visitors choose grip style, socket color, and finger configuration, watching the model update in real time on a dark display pedestal. Side panels explain materials and daily-use scenarios in readable text, and a compare view lets users weigh two setups side by side.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "29b287a3b61481282ee719470e0d6b759b8a63ee72d635be2427f0a2bb847631",
+  "preview_url": "open/1e65ad8f-f72c-5395-a6a7-6b6cc4e276b3/site/index.html",
+  "preview_bytes": 1470685,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "为一个现代假手构建信息丰富的 Three.js 配置器，采用精准的临床与工业结合美学，使用青绿、骨白和暖灰色。访客选择握持风格、接受腔颜色和手指配置，在深色展示台上实时观看模型更新。侧面板以可读文字解释材料和日常使用场景，比较视图让用户并排权衡两种配置。\n"
+}

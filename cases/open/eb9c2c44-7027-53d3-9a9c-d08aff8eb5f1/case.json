@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 24,
+  "id": "eb9c2c44-7027-53d3-9a9c-d08aff8eb5f1",
+  "title": "Shinkansen Punctuality Report",
+  "instruction": "Create a Three.js infographic-style scene presenting a high-speed rail operator's on-time performance story. Use crisp white, signal red, and graphite, with clean geometric platforms and a sleek train silhouette. Animate a restrained timeline of a day's departures across a stylized route map so visitors can hover a few key services to reveal their status. The feeling is precise, professional, and quietly dramatic, like a great annual report cover brought to life.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "95f5c8888e4edfe0f5353039b2ab50d44a50ba94d206829c7e87e5bc2be55cad",
+  "preview_url": "open/eb9c2c44-7027-53d3-9a9c-d08aff8eb5f1/site/index.html",
+  "preview_bytes": 1216689,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "创建一个 Three.js 信息图风格场景，讲述一家高速铁路运营商的准点表现故事。使用清爽白色、信号红与石墨灰，搭配干净的几何站台和流线型列车剪影。在风格化路线图上以克制方式动画呈现一天的发车时间线，让访客悬停几个关键班次以查看状态。整体感觉精准、专业、含蓄而富有戏剧性，像一份出色年报封面被赋予生命。\n"
+}

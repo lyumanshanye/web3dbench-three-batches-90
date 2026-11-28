@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 15,
+  "id": "ae647c34-cb8b-5ddc-81d4-69d4a650d713",
+  "title": "Rooftop Camp Vertical City",
+  "instruction": "Use Three.js to build a rooftop music festival camp layered atop a dense city block, with tents, string lights, and DJ booths perched on stacked terraces at dusk. The viewer looks across the vertical sprawl as city windows blink and festival lights pulse in sync. Include a scroll or drag that lifts the viewpoint up the terraces, revealing new stages. Aim for a graphic, urban, high-energy mood with bold neon accents against concrete and violet sky.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "16806c7a7b29d94b379ea7a41317f87cf09af0d3d56d2a1b0e850a6b1d8599f2",
+  "preview_url": "open/ae647c34-cb8b-5ddc-81d4-69d4a650d713/site/index.html",
+  "preview_bytes": 1213355,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "用 Three.js 在密集城市街区之上构建一个屋顶音乐节营地，帐篷、串灯和 DJ 台栖息在层叠的露台上，正值黄昏。观者眺望这垂直蔓延的景象，城市窗户闪烁，音乐节灯光同步脉动。加入滚动或拖动来沿露台抬高视角，揭示新的舞台。追求图形化、都市、高能量的氛围，以大胆的霓虹点缀衬托混凝土与紫罗兰色天空。\n"
+}

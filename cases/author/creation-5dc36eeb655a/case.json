@@ -1,0 +1,216 @@
+{
+  "group": "author",
+  "number": 11,
+  "id": "creation-5dc36eeb655a",
+  "title": "Graph Keyframe Replay Studio",
+  "instruction": "Build a self-contained Three.js page called **Graph Keyframe Replay Studio** that plays back a deterministic 3D graph animation. Use Y-up, right-handed coordinates, and meters. No network requests, external models, textures, or fonts. The starter already provides Three.js and OrbitControls locally.\n\n1. **Scene and graph fixture.** Render exactly 6 node spheres (IDs `n0`–`n5`, radius `0.35 m`) and 8 link line segments (`e0`–`e7`). Links are `e0:n0-n1`, `e1:n1-n2`, `e2:n2-n3`, `e3:n3-n4`, `e4:n4-n5`, `e5:n5-n0`, `e6:n0-n3`, `e7:n2-n5`. Use `SphereGeometry(0.35, 24, 16)` for nodes and a two-vertex `BufferGeometry` line for each link. Node base colors: `n0 #ff6b6b`, `n1 #4ecdc4`, `n2 #ffe66d`, `n3 #a78bfa`, `n4 #60a5fa`, `n5 #f472b6`. Link base color `#334155`.\n\n2. **Keyframe data.** The animation timeline is integer ticks `0..120`. Node positions (meters) at keyframes:\n\n| tick | n0 | n1 | n2 | n3 | n4 | n5 |\n|---|---|---|---|---|---|---|\n| 0 | (0,0,0) | (2,0,0) | (2,0,2) | (0,0,2) | (-2,0,0) | (0,0,-2) |\n| 40 | (0,1,0) | (2,1,0) | (2,1,2) | (0,1,2) | (-2,1,0) | (0,1,-2) |\n| 80 | (0,2,0) | (1,2,1) | (0,2,2) | (-1,2,1) | (-2,2,0) | (-1,2,-1) |\n| 120 | (0,3,0) | (1,3,0) | (1,3,1) | (0,3,1) | (-1,3,0) | (0,3,-1) |\n\nAt tick `t`, interpolate each node position linearly between the two surrounding keyframes: `P(t) = (1-u)P_k + uP_{k+1}`, where `u = (t - t_k) / (t_{k+1} - t_k)`. At exact keyframes use the keyframe value. Update each link's two endpoints from its node positions every tick.\n\n3. **Playback and API.** Expose `window.setTick(tick)` and `window.getState()` as top-level functions. `setTick` clamps to `[0,120]`, updates all node/link positions immediately, and pauses playback. `getState()` returns `{ tick, playing, selectedNodeId, selectedLinkIds, nodePositions }`, where `nodePositions` maps each node ID to `[x,y,z]`. Initial state is `tick = 0`, `playing = false`, `selectedNodeId = null`, `selectedLinkIds = []`. Playback advances the tick at `60 ticks per second`; at tick `120` playback stops with `playing = false` and never wraps. A Play/Pause button and a range slider (`0..120`, step `1`) must stay synchronized with the state.\n\n4. **Picking and highlight.** Clicking a node sphere selects it: set `selectedNodeId` to that node, set `selectedLinkIds` to the lexicographically sorted incident link IDs, scale that node to `1.25`, and set every incident link color to `#ffffff` while all other links use `#334155`. Clicking empty space clears the selection and restores base scales (`1.0`) and colors. Use raycasting against node spheres only.\n\n5. **Camera.** Use a `PerspectiveCamera` with `fov = 50`, initial position `(0, 6, 14)`, and look target `(0, 1.5, 0)`. OrbitControls must target `(0, 1.5, 0)`, allow rotate and zoom, and disable pan. Add a subtle `GridHelper(20, 20)` at `y = 0`.",
+  "type": "creation",
+  "source": "anvaka/ngraph.three",
+  "source_commit": "7a1cc19574f27207a04f3ba269538b904c406161",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "At tick `t`, interpolate each node position linearly between the two surrounding keyframes: `P(t) = (1-u)P_k + uP_{k+1}`, where `u = (t - t_k) / (t_{k+1} - t_k)`.",
+      "action": "Call `window.setTick(60)` and read `window.getState().nodePositions`.",
+      "expected": "`n1` is `[1.5,1.5,0.5]` and `n4` is `[-2,1.5,0]` within 0.001 m; link `e0` endpoints match `n0=[0,1.5,0]` and `n1`.",
+      "observation": "animation",
+      "tolerance": "0.001 m",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "Clicking a node sphere selects it: set `selectedNodeId` to that node, set `selectedLinkIds` to the lexicographically sorted incident link IDs, scale that node to `1.25`, and set every incident link color to `#ffffff` while all other links use `#334155`.",
+      "action": "At tick 60, raycast-click the sphere for `n4` at its projected screen position and read `window.getState()`.",
+      "expected": "`selectedNodeId` is `n4`; `selectedLinkIds` is `['e3','e4']`; `n4` scale is 1.25; `e3` and `e4` are `#ffffff`, other links are `#334155`.",
+      "observation": "picking",
+      "tolerance": "exact IDs and colors; 0.01 scale",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Render exactly 6 node spheres (IDs `n0`–`n5`, radius `0.35 m`) and 8 link line segments (`e0`–`e7`).",
+      "action": "Inspect the scene graph after load.",
+      "expected": "Exactly 6 sphere meshes with radius 0.35 and 8 line objects; node IDs `n0`–`n5` and link IDs `e0`–`e7` are present.",
+      "observation": "geometry",
+      "tolerance": "0.01 m; exact counts",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Update each link's two endpoints from its node positions every tick.",
+      "action": "Call `window.setTick(20)` and inspect link `e0`'s two vertex positions.",
+      "expected": "`e0` endpoints are `n0=[0,0.5,0]` and `n1=[2,0.5,0]` within 0.001 m.",
+      "observation": "transforms",
+      "tolerance": "0.001 m",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "`setTick` clamps to `[0,120]`, updates all node/link positions immediately, and pauses playback.",
+      "action": "Call `window.setTick(-5)`, then `window.setTick(200)`, reading `window.getState().tick` after each.",
+      "expected": "First call yields tick 0; second yields tick 120; `playing` is false after both.",
+      "observation": "ui_state",
+      "tolerance": "exact tick",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "Playback advances the tick at `60 ticks per second`; at tick `120` playback stops with `playing = false` and never wraps.",
+      "action": "Call `window.setTick(120)`, trigger Play, wait 0.5 s, and read `window.getState()`.",
+      "expected": "`tick` remains 120 and `playing` is false; no wrap to 0.",
+      "observation": "animation",
+      "tolerance": "0.05 s; exact tick",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "Use a `PerspectiveCamera` with `fov = 50`, initial position `(0, 6, 14)`, and look target `(0, 1.5, 0)`.",
+      "action": "Read camera position, fov, and OrbitControls target after load.",
+      "expected": "Camera position is `(0,6,14)`, fov is 50, target is `(0,1.5,0)`, and pan is disabled.",
+      "observation": "camera",
+      "tolerance": "0.01",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-5dc36eeb655a",
+    "task_type": "creation",
+    "source_name": "anvaka/ngraph.three",
+    "source_commit": "7a1cc19574f27207a04f3ba269538b904c406161",
+    "status": "draft",
+    "reason": "The source is a browser 3D graph renderer with a per-frame layout/render loop and node/link UI callbacks, which supports a deterministic graph-animation replay creation task.",
+    "source_evidence": [
+      {
+        "path": "index.js",
+        "quote": "isStable = layout.step();",
+        "supports": "The source steps a layout each frame until stable, motivating a deterministic tick-driven animation loop."
+      },
+      {
+        "path": "index.js",
+        "quote": "ui.pos = layout.getNodePosition(node.id);",
+        "supports": "Node UI objects read layout positions, so graph animation is position-driven."
+      },
+      {
+        "path": "example/basic/index.js",
+        "quote": "graphics.run(); // begin animation loop:",
+        "supports": "The example starts a browser animation loop, confirming the browser runtime."
+      },
+      {
+        "path": "example/dynamic/index.js",
+        "quote": "var nodeGeometry = new THREE.BoxGeometry(size, size, size);",
+        "supports": "The source builds procedural node geometry, supporting a procedural sphere/line graph task."
+      }
+    ],
+    "task": {
+      "title": "Graph Keyframe Replay Studio",
+      "family": "animation_data",
+      "variation": "specific",
+      "requires_vision": false,
+      "candidate_instruction": "Build a self-contained Three.js page called **Graph Keyframe Replay Studio** that plays back a deterministic 3D graph animation. Use Y-up, right-handed coordinates, and meters. No network requests, external models, textures, or fonts. The starter already provides Three.js and OrbitControls locally.\n\n1. **Scene and graph fixture.** Render exactly 6 node spheres (IDs `n0`–`n5`, radius `0.35 m`) and 8 link line segments (`e0`–`e7`). Links are `e0:n0-n1`, `e1:n1-n2`, `e2:n2-n3`, `e3:n3-n4`, `e4:n4-n5`, `e5:n5-n0`, `e6:n0-n3`, `e7:n2-n5`. Use `SphereGeometry(0.35, 24, 16)` for nodes and a two-vertex `BufferGeometry` line for each link. Node base colors: `n0 #ff6b6b`, `n1 #4ecdc4`, `n2 #ffe66d`, `n3 #a78bfa`, `n4 #60a5fa`, `n5 #f472b6`. Link base color `#334155`.\n\n2. **Keyframe data.** The animation timeline is integer ticks `0..120`. Node positions (meters) at keyframes:\n\n| tick | n0 | n1 | n2 | n3 | n4 | n5 |\n|---|---|---|---|---|---|---|\n| 0 | (0,0,0) | (2,0,0) | (2,0,2) | (0,0,2) | (-2,0,0) | (0,0,-2) |\n| 40 | (0,1,0) | (2,1,0) | (2,1,2) | (0,1,2) | (-2,1,0) | (0,1,-2) |\n| 80 | (0,2,0) | (1,2,1) | (0,2,2) | (-1,2,1) | (-2,2,0) | (-1,2,-1) |\n| 120 | (0,3,0) | (1,3,0) | (1,3,1) | (0,3,1) | (-1,3,0) | (0,3,-1) |\n\nAt tick `t`, interpolate each node position linearly between the two surrounding keyframes: `P(t) = (1-u)P_k + uP_{k+1}`, where `u = (t - t_k) / (t_{k+1} - t_k)`. At exact keyframes use the keyframe value. Update each link's two endpoints from its node positions every tick.\n\n3. **Playback and API.** Expose `window.setTick(tick)` and `window.getState()` as top-level functions. `setTick` clamps to `[0,120]`, updates all node/link positions immediately, and pauses playback. `getState()` returns `{ tick, playing, selectedNodeId, selectedLinkIds, nodePositions }`, where `nodePositions` maps each node ID to `[x,y,z]`. Initial state is `tick = 0`, `playing = false`, `selectedNodeId = null`, `selectedLinkIds = []`. Playback advances the tick at `60 ticks per second`; at tick `120` playback stops with `playing = false` and never wraps. A Play/Pause button and a range slider (`0..120`, step `1`) must stay synchronized with the state.\n\n4. **Picking and highlight.** Clicking a node sphere selects it: set `selectedNodeId` to that node, set `selectedLinkIds` to the lexicographically sorted incident link IDs, scale that node to `1.25`, and set every incident link color to `#ffffff` while all other links use `#334155`. Clicking empty space clears the selection and restores base scales (`1.0`) and colors. Use raycasting against node spheres only.\n\n5. **Camera.** Use a `PerspectiveCamera` with `fov = 50`, initial position `(0, 6, 14)`, and look target `(0, 1.5, 0)`. OrbitControls must target `(0, 1.5, 0)`, allow rotate and zoom, and disable pan. Add a subtle `GridHelper(20, 20)` at `y = 0`.",
+      "source_rationale": "The source is a 3D graph renderer that steps a force layout each frame and copies layout positions into node/link UI objects. This task preserves that graph-in-3D framing but replaces live physics with a deterministic keyframe timeline, making animation state inspectable and testable.",
+      "baseline_observations": [
+        "No baseline application is supplied; the candidate starts from a clean local Three.js starter.",
+        "The source renderer drives animation with requestAnimationFrame and steps the layout only while `isStable` is false.",
+        "Node and link UI objects store references to layout position vectors, so per-frame rendering reads mutated positions.",
+        "The source has no automated tests; all upstream verification is manual and visual."
+      ],
+      "candidate_inputs": [
+        "Inline 6-node, 8-link graph fixture from the brief.",
+        "Inline 4-keyframe position table at ticks 0, 40, 80, and 120.",
+        "Clean local Three.js starter with OrbitControls and a full-window canvas.",
+        "No external models, textures, fonts, or network data."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "At tick `t`, interpolate each node position linearly between the two surrounding keyframes: `P(t) = (1-u)P_k + uP_{k+1}`, where `u = (t - t_k) / (t_{k+1} - t_k)`.",
+          "action": "Call `window.setTick(60)` and read `window.getState().nodePositions`.",
+          "expected": "`n1` is `[1.5,1.5,0.5]` and `n4` is `[-2,1.5,0]` within 0.001 m; link `e0` endpoints match `n0=[0,1.5,0]` and `n1`.",
+          "observation": "animation",
+          "tolerance": "0.001 m",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "Clicking a node sphere selects it: set `selectedNodeId` to that node, set `selectedLinkIds` to the lexicographically sorted incident link IDs, scale that node to `1.25`, and set every incident link color to `#ffffff` while all other links use `#334155`.",
+          "action": "At tick 60, raycast-click the sphere for `n4` at its projected screen position and read `window.getState()`.",
+          "expected": "`selectedNodeId` is `n4`; `selectedLinkIds` is `['e3','e4']`; `n4` scale is 1.25; `e3` and `e4` are `#ffffff`, other links are `#334155`.",
+          "observation": "picking",
+          "tolerance": "exact IDs and colors; 0.01 scale",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "Render exactly 6 node spheres (IDs `n0`–`n5`, radius `0.35 m`) and 8 link line segments (`e0`–`e7`).",
+          "action": "Inspect the scene graph after load.",
+          "expected": "Exactly 6 sphere meshes with radius 0.35 and 8 line objects; node IDs `n0`–`n5` and link IDs `e0`–`e7` are present.",
+          "observation": "geometry",
+          "tolerance": "0.01 m; exact counts",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "Update each link's two endpoints from its node positions every tick.",
+          "action": "Call `window.setTick(20)` and inspect link `e0`'s two vertex positions.",
+          "expected": "`e0` endpoints are `n0=[0,0.5,0]` and `n1=[2,0.5,0]` within 0.001 m.",
+          "observation": "transforms",
+          "tolerance": "0.001 m",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "`setTick` clamps to `[0,120]`, updates all node/link positions immediately, and pauses playback.",
+          "action": "Call `window.setTick(-5)`, then `window.setTick(200)`, reading `window.getState().tick` after each.",
+          "expected": "First call yields tick 0; second yields tick 120; `playing` is false after both.",
+          "observation": "ui_state",
+          "tolerance": "exact tick",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "Playback advances the tick at `60 ticks per second`; at tick `120` playback stops with `playing = false` and never wraps.",
+          "action": "Call `window.setTick(120)`, trigger Play, wait 0.5 s, and read `window.getState()`.",
+          "expected": "`tick` remains 120 and `playing` is false; no wrap to 0.",
+          "observation": "animation",
+          "tolerance": "0.05 s; exact tick",
+          "critical": false
+        },
+        {
+          "id": "T07",
+          "requirement_quote": "Use a `PerspectiveCamera` with `fov = 50`, initial position `(0, 6, 14)`, and look target `(0, 1.5, 0)`.",
+          "action": "Read camera position, fov, and OrbitControls target after load.",
+          "expected": "Camera position is `(0,6,14)`, fov is 50, target is `(0,1.5,0)`, and pan is disabled.",
+          "observation": "camera",
+          "tolerance": "0.01",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Use `window.setTick` and `window.getState` for deterministic checks. For picking, project `n4`'s world position with the live camera to screen coordinates and dispatch a pointer/click event at that point; verify state and material colors. Allow small floating-point tolerance. Do not judge visual appearance.",
+      "preparation_requirements": [
+        "Provide a clean single-page Three.js starter with local three and OrbitControls modules, a full-window canvas, and no network access.",
+        "Do not pre-create graph meshes, keyframe data, or animation state; the candidate must build them from the brief."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "No screenshots or visual matching are required; all checks are numeric or state-based.",
+        "The source repository has no test suite, so no upstream regression baseline exists."
+      ],
+      "required_functions": [
+        {
+          "name": "setTick",
+          "signature": "window.setTick(tick: number): void",
+          "description": "Clamps tick to [0,120], updates all node/link positions immediately, and pauses playback."
+        },
+        {
+          "name": "getState",
+          "signature": "window.getState(): { tick: number, playing: boolean, selectedNodeId: string|null, selectedLinkIds: string[], nodePositions: Record<string, [number,number,number]> }",
+          "description": "Returns current playback and selection state."
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

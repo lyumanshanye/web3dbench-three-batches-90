@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4ede0" />
+    <link rel="icon" href="/web3dbench-three-batches-90/open/95096cbd-bbd9-5f54-b9c2-0452f02f1837/site/favicon.svg" type="image/svg+xml" />
+    <title>Snacklab 64 — Vending Machine Teardown</title>
+    <meta name="description" content="A playful, hands-on teardown of a vending machine. Follow one coin from slot to snack drop." />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/95096cbd-bbd9-5f54-b9c2-0452f02f1837/site/assets/index-DhpKvjIK.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/95096cbd-bbd9-5f54-b9c2-0452f02f1837/site/assets/index-CmOmdYNr.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Snacklab 64 home">
+          <span class="brand-mark">S<span>64</span></span>
+          <span class="brand-word">SNACKLAB<br /><i>TEARDOWN DEPT.</i></span>
+        </a>
+        <div class="topbar-center">
+          <span class="status-light"></span>
+          <span id="unit-status">UNIT 07 · READY</span>
+        </div>
+        <nav class="top-actions" aria-label="Main controls">
+          <button id="help-button" class="ghost-button" type="button">How it works <kbd>?</kbd></button>
+          <button id="sound-button" class="icon-button" type="button" aria-label="Toggle sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.7 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </nav>
+      </header>
+
+      <aside class="intro-panel" id="intro-panel">
+        <div class="eyebrow"><span class="dot"></span> A FIELD GUIDE TO EVERYDAY MACHINES</div>
+        <h1>Meet the<br /><em>snack robot.</em></h1>
+        <p>One coin. One candy bar. A beautifully mechanical chain reaction. Stack a coin, pick a treat and watch the guts do their thing.</p>
+        <div class="intro-steps" aria-hidden="true">
+          <span><b>01</b> Coin</span><i></i>
+          <span><b>02</b> Pick</span><i></i>
+          <span><b>03</b> Drop</span>
+        </div>
+        <button id="start-button" class="primary-button" type="button">
+          <span>Start the teardown</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="intro-foot"><span>Drag to orbit</span><span>Scroll to zoom</span><span>Click parts to poke</span></div>
+      </aside>
+
+      <aside class="species-card" id="species-card">
+        <span class="card-tag">SPECIMEN</span>
+        <strong>Automat 64-C</strong>
+        <small>Electromechanical snack dispenser</small>
+        <div class="species-rule"></div>
+        <div class="species-stats"><span>MOTORS · 5</span><span>SPIRALS · 5</span></div>
+      </aside>
+
+      <section class="step-rail" id="step-rail" aria-label="Teardown steps">
+        <div class="rail-heading"><span>THE TEARDOWN</span><span id="step-counter">01 / 04</span></div>
+        <ol>
+          <li data-step="0" class="active"><span class="step-index">01</span><span class="step-label">Insert coin<small>Slot → escrow</small></span><span class="step-icon">¢</span></li>
+          <li data-step="1"><span class="step-index">02</span><span class="step-label">Choose a snack<small>Keypad → logic</small></span><span class="step-icon">⌁</span></li>
+          <li data-step="2"><span class="step-index">03</span><span class="step-label">Spiral turn<small>Motor → spring</small></span><span class="step-icon">◎</span></li>
+          <li data-step="3"><span class="step-index">04</span><span class="step-label">Snack drop<small>Gravity → bin</small></span><span class="step-icon">↓</span></li>
+        </ol>
+      </section>
+
+      <section class="action-panel" id="action-panel">
+        <div class="action-info">
+          <div class="action-kicker" id="action-kicker"><span class="pulse-dot"></span><span>STEP 1 · PAYMENT</span></div>
+          <h2 id="action-title">Feed the machine</h2>
+          <p id="action-copy">This chunky coin travels past an infrared sensor. Two beams break = the machine knows it's real.</p>
+        </div>
+        <div class="action-controls">
+          <div class="coin-display" aria-label="Coin balance">
+            <div class="coin-stack" id="coin-stack" aria-hidden="true">
+              <span class="coin-face coin-1">25</span>
+              <span class="coin-face coin-2">25</span>
+              <span class="coin-face coin-3">25</span>
+            </div>
+            <div><small>CREDIT</small><strong id="credit-value">$0.00</strong></div>
+          </div>
+          <button id="insert-button" class="primary-button compact" type="button">
+            <span id="insert-label">Insert a coin</span>
+            <span class="button-price">25¢</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="snack-panel" id="snack-panel" hidden>
+        <div class="snack-panel-head">
+          <div class="action-kicker"><span class="pulse-dot coral"></span><span>STEP 2 · SELECTION</span></div>
+          <h2>Pick your poison.</h2>
+          <p>Keypad code lights up a relay, then tells the chosen spiral motor to move.</p>
+        </div>
+        <div class="snack-grid" id="snack-grid"></div>
+        <div class="snack-panel-foot"><span>All snacks are fictional and contain 100% crunchy pixels.</span><button id="eject-button" type="button">Cancel · Eject coin</button></div>
+      </section>
+
+      <section class="drop-panel" id="drop-panel" hidden>
+        <div class="action-kicker"><span class="pulse-dot lime"></span><span>DELIVERY IN PROGRESS</span></div>
+        <h2 id="drop-title">Going down.</h2>
+        <p id="drop-copy">Gravity handles the last leg.</p>
+        <button id="again-button" class="primary-button compact" type="button" hidden>
+          <span>Run it again</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 11a8 8 0 1 0-1.3 5.5M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </section>
+
+      <div class="annotations" id="annotations" aria-hidden="true"></div>
+      <div class="callout" id="callout" hidden>
+        <span class="callout-line"></span>
+        <div class="callout-box"><span class="callout-tag" id="callout-tag">PART 04</span><strong id="callout-title">Spiral motor</strong><p id="callout-body">Turns a helix, one rotation at a time.</p></div>
+      </div>
+
+      <div class="control-hint">
+        <span class="mouse-orbit"><i></i></span><span>DRAG TO ORBIT</span><span class="hint-divider"></span><span>SCROLL TO ZOOM</span>
+        <button id="reset-view" type="button">RESET VIEW</button>
+      </div>
+
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div class="tour-toolbar" id="tour-toolbar" hidden>
+        <button id="tour-back" type="button" aria-label="Previous step">←</button>
+        <span id="tour-progress">01 — 04</span>
+        <button id="tour-next" type="button" aria-label="Next step">→</button>
+      </div>
+
+      <div class="modal-backdrop" id="help-modal" hidden>
+        <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <button class="modal-close" id="help-close" type="button" aria-label="Close">×</button>
+          <span class="card-tag">FIELD NOTES</span>
+          <h2 id="help-title">Anatomy of a<br />snack dispensary.</h2>
+          <div class="help-grid">
+            <div><span>01</span><strong>Coin mech</strong><p>A sensor checks the coin's metal and size, then banks it in escrow.</p></div>
+            <div><span>02</span><strong>Keypad</strong><p>Your selection closes a relay, which wakes the right motor.</p></div>
+            <div><span>03</span><strong>Spiral motor</strong><p>One turn nudges the front item off the helix and into the chute.</p></div>
+            <div><span>04</span><strong>Drop bin</strong><p>A hinged flap softens the fall. Snack acquired.</p></div>
+          </div>
+          <p class="help-note">Click machine parts to inspect them. Everything is built with primitives, springs and a little bit of cartoon physics.</p>
+        </div>
+      </div>
+
+      <div class="loading" id="loading"><div class="loading-mark">S64</div><span>Wiring up the machine…</span></div>
+    </div>
+  </body>
+</html>

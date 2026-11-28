@@ -1,0 +1,162 @@
+{
+  "group": "rollout",
+  "number": 23,
+  "id": "c7fd57a5-97b3-5e0f-9d51-b4200b8f6a77",
+  "title": "Split-to-Instances Grid: Group Faces by Integer ID and Instance Them",
+  "instruction": "I've been reading about Blender's \"Split to Instances\" node and I'd love a little Three.js playground that does the same thing, but with a plain grid instead of a Voronoi texture so I can actually see what's going on.\n\nHere's the idea: build a flat grid of square faces in the XY plane (Z = 0), say 20 by 20 cells, each cell 1 unit wide, centered on the origin. Give every face an integer group ID from a small inline table I can edit (a JSON array of 400 numbers, row-major, values 0 to 5). Then, just like the node, all faces with the same ID should be pulled together into one group and shown as a single instance of that group's merged geometry — so I should end up with one instance per distinct ID that actually appears.\n\nEach instance should be lifted off the plane by a Z offset that depends only on its group ID (something like id * 0.5), so the groups visibly separate into layers. I'd also like a simple domain switch: when it's set to \"face\" I get the grouping above, and when I set it to \"point\" the grid's vertices get grouped by the same ID table read at their cell instead, and the faces themselves disappear from the output.\n\nPlease let me click an instance to select it and show its group ID and how many faces it contains, and add a reset button that puts everything back to the initial state. A small on-screen readout of the instance count would be great too. Keep it all deterministic so the same table always gives the same result.\n",
+  "type": "creation",
+  "source": "blender",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 91.2,
+    "browser_calls": 105,
+    "end_to_end_Q_vlm": 91.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-16-48-733Z.jpeg",
+          "evidence/page-2026-11-27T19-20-51-349Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered: 20x20 XY grid, editable 400-value JSON table, one merged instance per distinct ID, id*0.5 lift, Face/Point domain switch with faces hidden in Point, click selection with ID and face count, instance count readout, deterministic reset.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-18-16-594Z.jpeg",
+          "evidence/page-2026-11-27T19-18-56-496Z.jpeg",
+          "evidence/page-2026-11-27T19-20-14-970Z.jpeg"
+        ],
+        "reason": "Selection, domain toggle, apply, invalid-input error with state preserved, reset, repeat/reload and keyboard activation all work reliably with clear feedback on desktop and mobile.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-32-726Z.jpeg",
+          "evidence/page-2026-11-27T19-17-14-513Z.jpeg"
+        ],
+        "reason": "Merged geometry, membership and Z offsets are correct, but the 0.5-unit layers are mostly coplanar and visually subtle at the default camera, so spatial separation reads weakly; no major errors appear on orbit.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-19-26-282Z.jpeg",
+          "evidence/page-2026-11-27T19-18-50-220Z.jpeg"
+        ],
+        "reason": "Loaded repeatedly without console errors or failed resources; desktop and mobile layouts usable, lower controls reachable, repeated domain/reset/apply flows stable.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-17-22-997Z.jpeg",
+          "evidence/page-2026-11-27T19-18-36-278Z.jpeg"
+        ],
+        "reason": "Coherent dark technical aesthetic with pastel groups, legible type, clear hierarchy and responsive panel arrangement; selected-state tinting and info panel improve understanding.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 20
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-7922e4c0d6d6",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "all faces with the same ID should be pulled together into one group and shown as a single instance of that group's merged geometry",
+        "action": "Load the page with the default ID table and count the rendered instance objects and their face membership.",
+        "expected": "Exactly one instance per distinct ID present in the table, and each instance's merged geometry contains exactly the faces whose ID matches that group. (Tolerance: exact count match; face membership exact)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "Each instance should be lifted off the plane by a Z offset that depends only on its group ID (something like id * 0.5)",
+        "action": "Inspect each instance's world Z position after load.",
+        "expected": "Instance for group id g sits at Z = g * 0.5 (within tolerance) and all faces within it share that Z.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "when I set it to \"point\" the grid's vertices get grouped by the same ID table read at their cell instead, and the faces themselves disappear from the output",
+        "action": "Switch the domain control to \"point\" and inspect the scene.",
+        "expected": "No face meshes remain; vertices are grouped by the ID of their owning cell and rendered as point/vertex instances.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "let me click an instance to select it and show its group ID and how many faces it contains",
+        "action": "Click a visible instance and read the selection readout.",
+        "expected": "Readout shows the clicked instance's group ID and its face count matching the ID table. (Tolerance: exact ID and count)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "add a reset button that puts everything back to the initial state",
+        "action": "Change domain and selection, then press reset.",
+        "expected": "Scene returns to the initial face-domain grouping with default ID table, no selection, and the instance count readout restored.",
+        "dimension": "interaction"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-7922e4c0d6d6/site/index.html",
+  "preview_note": "静态预览加载检查通过；功能评分另列。",
+  "source_url": "https://docs.blender.org/manual/zh-hans/latest/modeling/geometry_nodes/geometry/operations/split_to_instances.html",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-7922e4c0d6d6/result.json",
+  "author_status": "draft"
+}

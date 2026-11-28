@@ -1,0 +1,144 @@
+{
+  "group": "author",
+  "number": 12,
+  "id": "creation-e8169e7ab08a",
+  "title": "Bookmark Lens Camera Picking Viewer",
+  "instruction": "Build me a small Three.js viewer called “Bookmark Lens” where I can click on a 3D object to save camera viewpoints and then jump back to them. Use a clean starter page with a full-window canvas, a perspective camera, orbit controls, and a simple lit scene: a 4 m × 4 m ground plane at y=0 and a 2 m cube centered at (0,1,0). Clicking the cube should raycast and drop a small colored sphere marker exactly at the hit point, and the marker should stay attached to that world position. Add a “Save view” button that stores the current camera position and orbit target as a numbered bookmark (up to 3), and let me press 1, 2, or 3 to smoothly move the camera back to that saved view. Show a short text status with the marker count and the active bookmark. Include a reset button that clears markers and bookmarks and returns the camera to (6,5,8) looking at (0,1,0). For checking, treat marker placement as correct within 0.05 m, camera restoration within 0.1 m, and marker world position as fixed within 0.01 m while orbiting. No external assets or network calls.",
+  "type": "creation",
+  "source": "binary-opacity-grid/binary-opacity-grid.github.io",
+  "source_commit": "c86d5690e7d96dd2a932fb16040c91395ec68381",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "Clicking the cube should raycast and drop a small colored sphere marker exactly at the hit point",
+      "action": "Click the visible center of the cube, then inspect the new marker's world position and the raycast hit point.",
+      "expected": "A marker sphere exists at the cube surface hit point; its world position matches the ray intersection within 0.05 m.",
+      "observation": "picking",
+      "tolerance": "0.05 m",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "let me press 1, 2, or 3 to smoothly move the camera back to that saved view",
+      "action": "Orbit away from the initial view, click Save view, move the camera elsewhere, then press 1 and wait for motion to settle.",
+      "expected": "Camera position and orbit target return to the saved view within 0.1 m; bookmark 1 is active.",
+      "observation": "camera",
+      "tolerance": "0.1 m",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "the marker should stay attached to that world position",
+      "action": "Click the cube to create a marker, orbit the camera around the scene, and re-read the marker's world position.",
+      "expected": "Marker world position is unchanged after orbiting, within 0.01 m.",
+      "observation": "transforms",
+      "tolerance": "0.01 m",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Include a reset button that clears markers and bookmarks and returns the camera to (6,5,8) looking at (0,1,0).",
+      "action": "Create at least one marker and one bookmark, then click reset and inspect scene state.",
+      "expected": "Marker count is 0, bookmark count is 0, camera position is (6,5,8) within 0.1 m, and orbit target is (0,1,0) within 0.1 m.",
+      "observation": "camera",
+      "tolerance": "0.1 m",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-e8169e7ab08a",
+    "task_type": "creation",
+    "source_name": "binary-opacity-grid/binary-opacity-grid.github.io",
+    "source_commit": "c86d5690e7d96dd2a932fb16040c91395ec68381",
+    "status": "draft",
+    "reason": "The source provides a browser Three.js viewer with explicit camera pose restoration and orbit controls, supporting a self-contained camera/picking creation task.",
+    "source_evidence": [
+      {
+        "path": "viewer/benchmark.js",
+        "quote": "  camera.position.fromArray(gBenchmarkCameras[index]['position']);",
+        "supports": "Baseline restores camera position from stored benchmark data, motivating bookmark-based camera pose restoration."
+      },
+      {
+        "path": "viewer/benchmark.js",
+        "quote": "  camera.setRotationFromMatrix(camera_rotation);",
+        "supports": "Baseline restores camera orientation explicitly, so camera pose state is a first-class inspectable value."
+      },
+      {
+        "path": "viewer/sg_renderer.js",
+        "quote": "    gCamera.updateProjectionMatrix();",
+        "supports": "Baseline updates the camera projection each frame, relevant to camera-state and orbit checks."
+      }
+    ],
+    "task": {
+      "title": "Bookmark Lens Camera Picking Viewer",
+      "family": "cameras_picking",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "Build me a small Three.js viewer called “Bookmark Lens” where I can click on a 3D object to save camera viewpoints and then jump back to them. Use a clean starter page with a full-window canvas, a perspective camera, orbit controls, and a simple lit scene: a 4 m × 4 m ground plane at y=0 and a 2 m cube centered at (0,1,0). Clicking the cube should raycast and drop a small colored sphere marker exactly at the hit point, and the marker should stay attached to that world position. Add a “Save view” button that stores the current camera position and orbit target as a numbered bookmark (up to 3), and let me press 1, 2, or 3 to smoothly move the camera back to that saved view. Show a short text status with the marker count and the active bookmark. Include a reset button that clears markers and bookmarks and returns the camera to (6,5,8) looking at (0,1,0). For checking, treat marker placement as correct within 0.05 m, camera restoration within 0.1 m, and marker world position as fixed within 0.01 m while orbiting. No external assets or network calls.",
+      "source_rationale": "The source is a browser Three.js mesh viewer with explicit camera pose restoration and orbit controls; this creation task isolates those camera and picking ideas into a self-contained bookmark viewer.",
+      "baseline_observations": [
+        "The source viewer uses OrbitControls and updates camera matrices each frame.",
+        "Benchmark code restores camera position and rotation from stored arrays.",
+        "The supplied evidence does not include a click-to-place bookmark or picking UI."
+      ],
+      "candidate_inputs": [
+        "Clean Three.js starter page with a full-window canvas and local Three.js import.",
+        "Procedural geometry only: 4 m × 4 m ground plane and 2 m cube at (0,1,0).",
+        "Browser with WebGL and pointer/keyboard events; no network access."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "Clicking the cube should raycast and drop a small colored sphere marker exactly at the hit point",
+          "action": "Click the visible center of the cube, then inspect the new marker's world position and the raycast hit point.",
+          "expected": "A marker sphere exists at the cube surface hit point; its world position matches the ray intersection within 0.05 m.",
+          "observation": "picking",
+          "tolerance": "0.05 m",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "let me press 1, 2, or 3 to smoothly move the camera back to that saved view",
+          "action": "Orbit away from the initial view, click Save view, move the camera elsewhere, then press 1 and wait for motion to settle.",
+          "expected": "Camera position and orbit target return to the saved view within 0.1 m; bookmark 1 is active.",
+          "observation": "camera",
+          "tolerance": "0.1 m",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "the marker should stay attached to that world position",
+          "action": "Click the cube to create a marker, orbit the camera around the scene, and re-read the marker's world position.",
+          "expected": "Marker world position is unchanged after orbiting, within 0.01 m.",
+          "observation": "transforms",
+          "tolerance": "0.01 m",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "Include a reset button that clears markers and bookmarks and returns the camera to (6,5,8) looking at (0,1,0).",
+          "action": "Create at least one marker and one bookmark, then click reset and inspect scene state.",
+          "expected": "Marker count is 0, bookmark count is 0, camera position is (6,5,8) within 0.1 m, and orbit target is (0,1,0) within 0.1 m.",
+          "observation": "camera",
+          "tolerance": "0.1 m",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Use browser automation to click the canvas center, read the Three.js scene graph for marker meshes, and read camera.position plus controls.target. For T02, allow the smooth transition to finish before sampling. For T04, verify both scene objects and camera state.",
+      "preparation_requirements": [
+        "Provide a clean starter with Three.js available locally and a full-window canvas.",
+        "Ensure the page can run offline with no external models, textures, or network requests.",
+        "Evaluator should inspect the Three.js scene graph, camera, and orbit controls state."
+      ],
+      "limitations": [
+        "Runtime validation has not been performed.",
+        "Reference implementation and evaluator validation have not been performed.",
+        "No screenshot or visual validation is used; checks rely on scene and camera state."
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chase Camera and Click-to-Select for the Car Demo</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">① 新管线造题草稿 · 05 / 30</p><h1>Chase Camera and Click-to-Select for the Car Demo</h1>
+<p><span class="badge">造题草稿 · 未接该次草稿的 rollout</span> <span class="badge">未评分</span></p>
+<p class="muted">这批是 400 请求试跑中的草稿，不存在对应的已生成网页。</p><p><span class="unavailable">没有可用的作品网页</span></p>
+<h2>题目原文</h2><pre>Right now the camera just floats wherever I orbit it, so I lose the car as soon as I drive away. I&#x27;d like a simple chase camera: press C to toggle it on, and while it&#x27;s on the camera should sit a few car-lengths behind the car (opposite the car&#x27;s local +Z forward direction) and keep looking at the car as I drive with WASD/arrows. Press C again to go back to the existing free-orbit camera. Also, clicking directly on the car should select it and show a small on-screen label with the car&#x27;s current world position, rounded to one decimal place. Keep the current driving controls and orbit behavior working when chase mode is off, and don&#x27;t add new model files or network assets.</pre>
+
+<p>来源： abhicominin/Car-Controller-Threejs · 类型：editing</p>
+<p class="muted">案例 ID：editing-fa9d258d5c30</p>
+<details><summary>评分 未评分 · 展开五维评分和验收规则</summary>
+<p>运行：未评测 · 三维：未评测 · 必做：未评测</p>
+<p>本题没有有效的作品质量评分。未评分不等于 0 分。</p>
+<details><summary>Specific rubric / 具体检查项</summary><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;press C to toggle it on, and while it&#x27;s on the camera should sit a few car-lengths behind the car (opposite the car&#x27;s local +Z forward direction) and keep looking at the car as I drive with WASD/arrows.&quot;,
+    &quot;action&quot;: &quot;Load the app, wait for the car model, press C, then read the camera and chassis world transforms.&quot;,
+    &quot;expected&quot;: &quot;Chase mode is active; the camera is behind the car (positive dot product with local +Z) and its view direction points at the car within 15 degrees.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;dot product &gt; 0; look-at angle error &lt;= 15 degrees&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;clicking directly on the car should select it and show a small on-screen label with the car&#x27;s current world position, rounded to one decimal place.&quot;,
+    &quot;action&quot;: &quot;Project the chassis world position to screen coordinates, dispatch a click there, and read the label text.&quot;,
+    &quot;expected&quot;: &quot;A visible label appears containing three numbers matching the chassis world position x/y/z to one decimal place.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;each coordinate within 0.1 world units; label visible&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;Press C again to go back to the existing free-orbit camera.&quot;,
+    &quot;action&quot;: &quot;While chase mode is on, press C again, then drag the mouse across the canvas.&quot;,
+    &quot;expected&quot;: &quot;Chase mode is off; dragging changes the camera and the camera no longer tracks the car when it drives.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;camera position changes by &gt; 0.1 world units after drag; no follow after 1 s of driving&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;Keep the current driving controls and orbit behavior working when chase mode is off&quot;,
+    &quot;action&quot;: &quot;In free-orbit mode, press W for 1 second and read the chassis position.&quot;,
+    &quot;expected&quot;: &quot;The chassis moves forward from its start position, confirming existing keyboard driving still works.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;forward displacement &gt; 0.5 world units after 1 s&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;don&#x27;t add new model files or network assets.&quot;,
+    &quot;action&quot;: &quot;Inspect network requests and loaded asset URLs after toggling chase mode and clicking the car.&quot;,
+    &quot;expected&quot;: &quot;No new external model, texture, or network asset requests are introduced beyond the baseline app&#x27;s existing requests.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;qualitative&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

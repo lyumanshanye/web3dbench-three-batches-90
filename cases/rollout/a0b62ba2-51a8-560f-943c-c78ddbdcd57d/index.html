@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mouse and scripted vertex placement for Okyp&#x27;s triangle modeler</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 12 / 30</p><h1>Mouse and scripted vertex placement for Okyp&#x27;s triangle modeler</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">50/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/editing-e60b7401795e/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>Okyp currently builds triangles only from Leap Motion gestures, so the modeling pipeline cannot be driven or tested without the hardware. Extend the existing app so the same triangle-creation pipeline can be driven by the mouse and by a small scripted API, without changing the existing geometry, materials, camera, or Leap path.
+
+Scene conventions: world units match the existing scene (SCENE_SIZE = 1000). The ground plane is y = 0. The main camera must stay at its initial position (0, 1000, 2000) looking at the origin with fov 60. proxVal stays 180 scene units.
+
+1. Scripted placement — expose `window.placePointAt(x, y, z)`. It sets the active cursor to the given world coordinates and runs the existing A→B→C point state machine (the same one `createPoint()` uses). Each placed point must be stored as an independent copy (clone the vector), so later placements never mutate earlier vertices. Return `{ index, snapped, vertex, triangleCreated }`: `index` is the 0-based placement index, `snapped` is true when the point was welded to an existing vertex, `vertex` is the final stored [x, y, z], and `triangleCreated` is true when this placement completed a triangle.
+
+2. Proximity welding — keep the existing rule: a new point is welded to the nearest previously stored vertex whose distance is strictly less than proxVal (180). Distance exactly 180 is not welded. Welded points reuse the existing vertex coordinates and set `snapped` true.
+
+3. State log — expose `window.log_stat()` returning a JSON object `{ pointCount, triangleCount, snappedCount, vertices }`. `pointCount` is the number of placements, `triangleCount` the number of triangle meshes created, `snappedCount` the number of welded placements, and `vertices` the stored vertex coordinates in placement order as arrays `[x, y, z]`.
+
+4. Reset — expose `window.resetScene()` that removes every triangle and vertex sphere created by the app, empties the point/triangle arrays, and resets the placement counter so the next placement is index 0.
+
+5. Mouse placement — a left click that does not drag (pointer down and up within a few pixels) must raycast from the camera through the pointer onto the y = 0 plane and place a point at the intersection using the same state machine; dragging must still orbit the camera via the existing controls. Clicking the exact canvas center must place a point at approximately (0, 0, 0) (tolerance 5 units).
+
+6. Preserve behavior — triangle meshes must still be built as a THREE.Geometry with one Face3(0, 1, 2), computeFaceNormals(), and the existing blue MeshPhongMaterial; vertex spheres keep the existing radius-10 sphere marker. The Leap gesture path must remain functional.
+</pre>
+
+<p>来源：github marcteys/okyp · 类型：editing</p>
+<p class="muted">案例 ID：a0b62ba2-51a8-560f-943c-c78ddbdcd57d</p>
+<details><summary>评分 50/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：FAIL · 必做：FAIL</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>2/4</td><td>Mouse raycast, scripted A→B→C placement, logging, and reset counters work. However, the 180-unit welding rule fails and triangle geometry was observed as all-zero, leaving substantial task requirements unmet.</td></tr><tr><td>交互体验</td><td>2/4</td><td>Mouse placement, orbit/zoom, scripted placement, repeat triangle creation, and reload respond visibly. However, welding feedback and the required reset/recovery behavior fail: snapped never became true for the tested near points, and a triangle remained displayed after reset/reload with empty logged state.</td></tr><tr><td>三维表现</td><td>2/4</td><td>The ground grid has coherent perspective and orbit parallax, and the blue material is visible. A replayed triangle with vertices (0,0,0), (100,0,0), and (540,0,540) rendered as a narrow line toward the horizon instead of a filled triangle connecting those points, revealing a major spatial geometry failure.</td></tr><tr><td>实现稳定性</td><td>2/4</td><td>The page loads, reloads, and remains interactive without crashes, and repeated placement works. Reset/reload repeatedly leaves stale visible geometry with zero logged state and a major narrow-layout UI obstruction, which are major repeat-operation and mobile problems.</td></tr><tr><td>视觉设计</td><td>2/4</td><td>The dark monochrome workspace has a readable, coherent core style and blue triangle highlights. On mobile the large help panel covers a major part of the canvas and the scene is cropped, creating an obvious layout inconsistency.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;editing-e60b7401795e&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T05&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;`triangleCount` the number of triangle meshes created&quot;,
+      &quot;action&quot;: &quot;Call resetScene(); then placePointAt(0,0,0), placePointAt(300,0,0), placePointAt(0,0,300); then read log_stat().&quot;,
+      &quot;expected&quot;: &quot;log_stat() reports pointCount 3, triangleCount 1, snappedCount 0; the third placement returns triangleCreated true and vertex [0,0,300]. (Tolerance: exact integer counts; vertex coordinates within 0.001 units)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;a new point is welded to the nearest previously stored vertex whose distance is strictly less than proxVal (180)&quot;,
+      &quot;action&quot;: &quot;Call resetScene(); placePointAt(0,0,0); placePointAt(100,0,0); read the second return value and log_stat().&quot;,
+      &quot;expected&quot;: &quot;Second placement returns snapped true and vertex [0,0,0]; log_stat() reports pointCount 2, snappedCount 1, vertices [[0,0,0],[0,0,0]]. (Tolerance: exact booleans; coordinates within 0.001 units)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;Distance exactly 180 is not welded.&quot;,
+      &quot;action&quot;: &quot;resetScene(); placePointAt(0,0,0); placePointAt(179,0,0) -&gt; expect snapped true. resetScene(); placePointAt(0,0,0); placePointAt(180,0,0) -&gt; expect snapped false.&quot;,
+      &quot;expected&quot;: &quot;Distance 179 welds (snapped true, vertex [0,0,0]); distance exactly 180 does not weld (snapped false, vertex [180,0,0]). (Tolerance: exact booleans; coordinates within 0.001 units)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;removes every triangle and vertex sphere created by the app&quot;,
+      &quot;action&quot;: &quot;Place three points to create a triangle, then call resetScene() and read log_stat(); then placePointAt(0,0,0) and read its index.&quot;,
+      &quot;expected&quot;: &quot;log_stat() reports pointCount 0, triangleCount 0, snappedCount 0, vertices []; the next placePointAt returns index 0. (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;Clicking the exact canvas center must place a point at approximately (0, 0, 0)&quot;,
+      &quot;action&quot;: &quot;Load the page without moving the camera; dispatch a pointer down and up at the exact canvas center; read log_stat().&quot;,
+      &quot;expected&quot;: &quot;A point is placed at approximately (0,0,0) within 5 units; log_stat() pointCount increases by 1. (Tolerance: 5 world units)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;expose `window.log_stat()` returning a JSON object&quot;,
+      &quot;action&quot;: &quot;Call log_stat() on a fresh scene and inspect the returned object shape.&quot;,
+      &quot;expected&quot;: &quot;Returns a JSON object with numeric pointCount, triangleCount, snappedCount and an array vertices of [x,y,z] triples. (Tolerance: exact keys and types)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;placePointAt&quot;,
+      &quot;signature&quot;: &quot;placePointAt(x, y, z)&quot;,
+      &quot;description&quot;: &quot;Places a vertex at world coordinates (x,y,z) through the existing A→B→C state machine and returns { index, snapped, vertex, triangleCreated }.&quot;,
+      &quot;returns&quot;: &quot;object&quot;
+    },
+    {
+      &quot;name&quot;: &quot;log_stat&quot;,
+      &quot;signature&quot;: &quot;log_stat()&quot;,
+      &quot;description&quot;: &quot;Returns { pointCount, triangleCount, snappedCount, vertices } describing the current model state.&quot;,
+      &quot;returns&quot;: &quot;object&quot;
+    },
+    {
+      &quot;name&quot;: &quot;resetScene&quot;,
+      &quot;signature&quot;: &quot;resetScene()&quot;,
+      &quot;description&quot;: &quot;Removes all created triangles and vertex spheres and resets placement counters.&quot;,
+      &quot;returns&quot;: &quot;void&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

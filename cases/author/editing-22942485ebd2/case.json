@@ -1,0 +1,183 @@
+{
+  "group": "author",
+  "number": 24,
+  "id": "editing-22942485ebd2",
+  "title": "Click-to-focus orbit highlight and live angle readout in SolarSys",
+  "instruction": "Hey, I'm playing with the SolarSys demo and I'd love a simple focus-a-planet mode. When I click a planet in the 3D view, please make that planet's orbit line stand out in a warm orange color (#ff8800) while the other orbit lines stay as they are, and show a small label with the planet's name and its current orbital angle in degrees. Clicking empty space should clear the focus and put the orbit line back to normal. Keep that angle updating while the simulation runs, and make sure the existing camera dropdown and orbit lines keep working. To make it easy to test, please expose `window.selectBody(name)` that selects a body by its existing name (for example `'Earth'`) and `window.getSelectedBodyInfo()` that returns `{ name, angleDeg }` for the current selection, or `null` when nothing is selected. The angle should be the same orbital angle the app already uses for that body, in degrees. Thanks!",
+  "type": "editing",
+  "source": "solarcg/SolarSys",
+  "source_commit": "08e63f40708ed8ca0e63c79c511e176709269d77",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "please expose `window.selectBody(name)` that selects a body by its existing name",
+      "action": "Call window.selectBody('Earth') from the browser console, then read window.getSelectedBodyInfo().",
+      "expected": "Returns an object with name 'Earth' and a finite numeric angleDeg; Earth's orbit line uses #ff8800 as its visible color.",
+      "observation": "picking",
+      "tolerance": "Exact name match; color exact #ff8800; angleDeg finite number.",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "When I click a planet in the 3D view, please make that planet's orbit line stand out in a warm orange color (#ff8800)",
+      "action": "Project Earth's world position to screen coordinates and dispatch a click at that point in the live scene.",
+      "expected": "Earth becomes selected and its orbit line uses #ff8800 while other orbit lines keep their baseline colors.",
+      "observation": "picking",
+      "tolerance": "Click within 5 px of projected center; color exact.",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Clicking empty space should clear the focus and put the orbit line back to normal.",
+      "action": "With Earth selected, click a screen point that does not hit any celestial body.",
+      "expected": "window.getSelectedBodyInfo() returns null and Earth's orbit line returns to its pre-selection visible color.",
+      "observation": "picking",
+      "tolerance": "Exact null; color equality to baseline.",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "show a small label with the planet's name and its current orbital angle in degrees",
+      "action": "Select Earth, record angleDeg and label text, advance animation by at least 1 second, then read both again.",
+      "expected": "Label contains 'Earth' and a degree value; angleDeg changes between samples while the simulation is running.",
+      "observation": "animation",
+      "tolerance": "Angle change > 0.01 degrees; label text contains 'Earth'.",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "the existing camera dropdown and orbit lines keep working",
+      "action": "Use the existing Camera dropdown to switch to Mars, then inspect the orbit lines.",
+      "expected": "Camera target changes to Mars and all baseline orbit lines remain present.",
+      "observation": "camera",
+      "tolerance": "Camera target equals 'Mars'; orbitDraw keys unchanged.",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-22942485ebd2",
+    "task_type": "editing",
+    "source_name": "solarcg/SolarSys",
+    "source_commit": "08e63f40708ed8ca0e63c79c511e176709269d77",
+    "status": "draft",
+    "reason": "Draft editing task grounded in the existing orbit-line and camera systems; no runtime validation performed.",
+    "source_evidence": [
+      {
+        "path": "js/main.js",
+        "quote": "var orbitDraw = new Map();",
+        "supports": "Baseline stores orbit line objects in a global Map keyed by body name, so a focus feature can reuse them."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "function drawOrbit(celestialBody) {",
+        "supports": "Baseline has a drawOrbit function that returns a THREE.Line for a celestial body."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "orbitDraw[orbits[i]] = drawOrbit(celestialBodies[orbits[i]]);",
+        "supports": "Baseline populates orbitDraw for the listed orbit bodies during initObjects."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "var planets = [\"Sun\", \"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\", \"Pluto\"];",
+        "supports": "Baseline uses these existing body names when initializing camera tracking."
+      }
+    ],
+    "task": {
+      "title": "Click-to-focus orbit highlight and live angle readout in SolarSys",
+      "family": "animation_data",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "Hey, I'm playing with the SolarSys demo and I'd love a simple focus-a-planet mode. When I click a planet in the 3D view, please make that planet's orbit line stand out in a warm orange color (#ff8800) while the other orbit lines stay as they are, and show a small label with the planet's name and its current orbital angle in degrees. Clicking empty space should clear the focus and put the orbit line back to normal. Keep that angle updating while the simulation runs, and make sure the existing camera dropdown and orbit lines keep working. To make it easy to test, please expose `window.selectBody(name)` that selects a body by its existing name (for example `'Earth'`) and `window.getSelectedBodyInfo()` that returns `{ name, angleDeg }` for the current selection, or `null` when nothing is selected. The angle should be the same orbital angle the app already uses for that body, in degrees. Thanks!",
+      "source_rationale": "The baseline already has per-body orbit lines in orbitDraw and a camera dropdown; the task extends those existing systems with picking, highlight state, and a live angle readout rather than replacing them.",
+      "baseline_observations": [
+        "The baseline creates orbit lines in initObjects and stores them in the global orbitDraw Map keyed by body name.",
+        "drawOrbit(celestialBody) returns a THREE.Line built from the body's orbit parameters.",
+        "The camera dropdown is populated with Galaxy, Sun, Comet, Ship, and the named planets.",
+        "The app references a global celestialBodies map when drawing orbits and initializing cameras."
+      ],
+      "candidate_inputs": [
+        "Frozen SolarSys repository at commit 08e63f40708ed8ca0e63c79c511e176709269d77.",
+        "Existing browser entry point index.html and first-party scripts including js/main.js, js/data.js, js/orbit.js, js/animation.js, and js/control.js.",
+        "Existing textures, models, and vendored Three.js libraries under res/ and js/libs/.",
+        "A local static HTTP server; no build step or network access is required."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "please expose `window.selectBody(name)` that selects a body by its existing name",
+          "action": "Call window.selectBody('Earth') from the browser console, then read window.getSelectedBodyInfo().",
+          "expected": "Returns an object with name 'Earth' and a finite numeric angleDeg; Earth's orbit line uses #ff8800 as its visible color.",
+          "observation": "picking",
+          "tolerance": "Exact name match; color exact #ff8800; angleDeg finite number.",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "When I click a planet in the 3D view, please make that planet's orbit line stand out in a warm orange color (#ff8800)",
+          "action": "Project Earth's world position to screen coordinates and dispatch a click at that point in the live scene.",
+          "expected": "Earth becomes selected and its orbit line uses #ff8800 while other orbit lines keep their baseline colors.",
+          "observation": "picking",
+          "tolerance": "Click within 5 px of projected center; color exact.",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "Clicking empty space should clear the focus and put the orbit line back to normal.",
+          "action": "With Earth selected, click a screen point that does not hit any celestial body.",
+          "expected": "window.getSelectedBodyInfo() returns null and Earth's orbit line returns to its pre-selection visible color.",
+          "observation": "picking",
+          "tolerance": "Exact null; color equality to baseline.",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "show a small label with the planet's name and its current orbital angle in degrees",
+          "action": "Select Earth, record angleDeg and label text, advance animation by at least 1 second, then read both again.",
+          "expected": "Label contains 'Earth' and a degree value; angleDeg changes between samples while the simulation is running.",
+          "observation": "animation",
+          "tolerance": "Angle change > 0.01 degrees; label text contains 'Earth'.",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "the existing camera dropdown and orbit lines keep working",
+          "action": "Use the existing Camera dropdown to switch to Mars, then inspect the orbit lines.",
+          "expected": "Camera target changes to Mars and all baseline orbit lines remain present.",
+          "observation": "camera",
+          "tolerance": "Camera target equals 'Mars'; orbitDraw keys unchanged.",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Serve the frozen repository with a static HTTP server and use browser automation that can call window functions and inspect Three.js scene globals. For T02, compute Earth's screen position from the active camera and click within 5 px of that projection. For T04, sample after at least 1 second of animation with TimeScale greater than zero. For T05, inspect the existing camera selection state and confirm orbitDraw still contains the baseline orbit keys. Do not require screenshots or visual judgment; accept either material color or vertex-color changes as long as the visible orbit color is #ff8800.",
+      "preparation_requirements": [
+        "Freeze the repository at the supplied commit and serve it with a local static HTTP server; no build step.",
+        "Provide a browser automation harness with access to window functions and Three.js scene objects.",
+        "Do not pre-modify the baseline before the candidate works on it."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "The exact orbital-angle formula is inherited from the baseline and was not independently re-derived in this draft.",
+        "No screenshot or visual-style validation is required; checks rely on scene state, DOM text, and window functions."
+      ],
+      "required_functions": [
+        {
+          "name": "selectBody",
+          "signature": "window.selectBody(name)",
+          "description": "Selects the named celestial body, highlights its orbit line, and updates the focus label.",
+          "returns": "void"
+        },
+        {
+          "name": "getSelectedBodyInfo",
+          "signature": "window.getSelectedBodyInfo()",
+          "description": "Returns { name, angleDeg } for the current selection or null when nothing is selected.",
+          "returns": "Object|null"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

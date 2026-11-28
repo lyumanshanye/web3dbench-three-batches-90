@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 16,
+  "id": "55128433-0386-50cf-8ce1-38b53325d8c1",
+  "title": "Firefly Circuit Meadow",
+  "instruction": "Create a Three.js night meadow as a path puzzle: fireflies perch on tall grass stems, and you route a glowing trail through them in one continuous stroke that never crosses itself. Hovering shows the trail preview; releasing commits it. Use deep indigo air, electric lime and warm amber fireflies, drifting pollen, and a graphic diorama feel. The goal is a satisfying, readable solve.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "342257685dda9ae66b5f53844cd28d06fc13c5a6ad7a6f79c585c100e3afe4f0",
+  "preview_url": "open/55128433-0386-50cf-8ce1-38b53325d8c1/site/index.html",
+  "preview_bytes": 579168,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "用 Three.js 打造一片夜间草地作为路径谜题：萤火虫栖息在高高的草茎上，你需要以一笔连续且不自我交叉的发光轨迹依次穿过它们。悬停时显示轨迹预览，松开即确认。采用深靛蓝的空气、电光石绿与暖琥珀色的萤火虫、飘浮的花粉，营造图形立体景箱感。目标是令人满足且易读的解法。\n"
+}

@@ -1,0 +1,167 @@
+{
+  "group": "rollout",
+  "number": 16,
+  "id": "1b4dc3cd-539f-5a45-8b40-6dcafc3e6cbc",
+  "title": "Spiral-Free Tubular Retopology with Guide Curves",
+  "instruction": "I've been fighting ZRemesher spirals on a character's arm and want a little browser toy that shows the problem and the fix. Build a Three.js scene with a tubular limb (a bent cylinder, like an arm) that has visible edge loops running around it. Somewhere along the tube, show a spiral defect: instead of clean rings, the loop winds around and drifts along the tube axis, and I want to be able to see that clearly (highlight the spiral edges in a different color from the normal rings).\n\nThen let me fix it the way the docs describe: I click on the tube to drop points that form a closed guide curve around the limb, and there's a Curve Strength slider from 0 to 100. When I push it to 100, the spiral should be replaced by a clean edge loop right where my guide curve sits, and the spiral highlight should disappear. Below 100 it should stay spiral-y. I'd also like a small readout telling me whether the current topology is clean or has a spiral, and a reset button to go back to the broken state.\n\nKeep it all procedural, no external models, and make sure I can orbit around the arm to check the loops from different angles.\n",
+  "type": "creation",
+  "source": "zbrush",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 76.2,
+    "browser_calls": 117,
+    "end_to_end_Q_vlm": 76.2,
+    "full_task_pass": false,
+    "infra_status": "NORMAL",
+    "must_status": "FAIL",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-02-15-907Z.jpeg",
+          "evidence/page-2026-11-27T20-02-23-926Z.jpeg",
+          "evidence/page-2026-11-27T20-05-52-035Z.jpeg"
+        ],
+        "reason": "The requested toy, spiral defect, highlight, guide curve, strength slider, readout, reset, and orbit flow are present, and the repair works when a closed guide is achieved. The specific omission is reliable point placement and strict adherence to the seven-point closure contract.",
+        "score": 3
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-02-01-790Z.jpeg",
+          "evidence/page-2026-11-27T20-02-15-907Z.jpeg",
+          "evidence/page-2026-11-27T20-06-44-280Z.jpeg"
+        ],
+        "reason": "Individual controls react meaningfully and a single repair sequence works, but the required placement sequence and repeat/recovery flow are unreliable: repeated clicks often add no points after about four, and the closure count can overshoot.",
+        "score": 2
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-01-34-188Z.jpeg",
+          "evidence/page-2026-11-27T20-01-52-395Z.jpeg",
+          "evidence/page-2026-11-27T20-02-15-907Z.jpeg"
+        ],
+        "reason": "The bent arm reads clearly as a tubular limb, with convincing surface depth, occlusion, lighting, and edge-loop flow. Orbit views remain coherent, 60% preserves the spiral, and 100% creates a clean circumferential ring at the guide location.",
+        "score": 4
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-05-13-819Z.jpeg",
+          "evidence/page-2026-11-27T20-05-52-035Z.jpeg",
+          "evidence/page-2026-11-27T20-07-12-641Z.jpeg"
+        ],
+        "reason": "The page loads and its main desktop state remains usable, but repeat guide placement frequently stops advancing without a visible error, and the narrow layout substantially obstructs the task view. No blocking resource failure occurred.",
+        "score": 2
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T20-02-15-907Z.jpeg",
+          "evidence/page-2026-11-27T20-05-08-884Z.jpeg"
+        ],
+        "reason": "The technical lab treatment, typography, legend, status colors, and 3D material form a coherent whole. The primary weakness is mobile composition, where the overlay hides much of the subject and its spiral zone.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 19
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-8eb514309b9a",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T03",
+      "T04"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "Build a Three.js scene with a tubular limb (a bent cylinder, like an arm) that has visible edge loops running around it.",
+        "action": "Load the page and inspect the scene graph for a tubular mesh with ring edge loops.",
+        "expected": "A tube-like mesh exists with multiple ring loops distributed along its length.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "highlight the spiral edges in a different color from the normal rings",
+        "action": "Inspect the initial (broken) state for a highlighted spiral segment distinct from normal ring loops.",
+        "expected": "A subset of edges is rendered in a distinct highlight color and winds around and along the tube axis.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "I click on the tube to drop points that form a closed guide curve around the limb",
+        "action": "Click several points on the tube surface to place guide points and close the curve.",
+        "expected": "A closed guide curve is created on the tube surface from the clicked points.",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T04",
+        "requirement": "When I push it to 100, the spiral should be replaced by a clean edge loop right where my guide curve sits, and the spiral highlight should disappear.",
+        "action": "Set Curve Strength to 100 with a closed guide curve present and re-inspect topology.",
+        "expected": "The spiral highlight is gone and a clean ring edge loop appears at the guide location.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T05",
+        "requirement": "a small readout telling me whether the current topology is clean or has a spiral, and a reset button to go back to the broken state",
+        "action": "Read the status readout before and after repair, then press reset.",
+        "expected": "Readout reports spiral in the broken state and clean after repair; reset restores the spiral state.",
+        "dimension": "interaction"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-8eb514309b9a/site/index.html",
+  "preview_note": "静态预览加载检查通过；功能评分另列。",
+  "source_url": "https://help.maxon.net/zbr/en-us/Content/html/user-guide/3d-modeling/topology/zremesher/spirals/spirals.html",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-8eb514309b9a/result.json",
+  "author_status": "draft"
+}

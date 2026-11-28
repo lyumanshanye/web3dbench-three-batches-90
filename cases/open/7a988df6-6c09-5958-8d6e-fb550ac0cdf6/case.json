@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 5,
+  "id": "7a988df6-6c09-5958-8d6e-fb550ac0cdf6",
+  "title": "Moiré Skate Park",
+  "instruction": "Make a Three.js skate park built entirely from moiré patterns. Layered grids and dense line fields ripple as the rider carves through bowls, producing shimmering interference that shifts with speed and angle. Visitors control the rider's path with the pointer and can freeze the pattern to inspect how the illusion is constructed. Give it a zine-like street style with loud graphics, concrete textures, and fast fluid camera work.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "8e409db08b052251b934572ecd2ecf1e6ca86ee7bd288dc8b3461541dfb2bba2",
+  "preview_url": "open/7a988df6-6c09-5958-8d6e-fb550ac0cdf6/site/index.html",
+  "preview_bytes": 588483,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "用 Three.js 打造一座完全由莫尔条纹构成的滑板公园。当滑手穿越碗池时，层层网格和密集的线条场泛起涟漪，产生随速度和角度变化的闪烁干涉。访客用指针控制滑手的路线，还能冻结图案来观察错觉是如何构成的。赋予它小志般的街头风格：张扬的图形、混凝土质感和快速流畅的镜头运动。\n"
+}

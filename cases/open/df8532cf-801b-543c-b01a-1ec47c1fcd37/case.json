@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 30,
+  "id": "df8532cf-801b-543c-b01a-1ec47c1fcd37",
+  "title": "Urban Balcony Farm Co.",
+  "instruction": "Build a Three.js website for a city balcony farming brand selling modular planter towers and drip kits. Make it information-rich: a bright editorial layout with clear sections, big confident type, and a hero 3D scene of stacked modular planters on a sunlit balcony. Let visitors switch between planter configurations and see the assembly update in real time, while small captions explain each component. Aim for a crisp, graphic, modern-gardening identity.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "9099f76f1d4d968d84011d23803b8f42badd67cc0d14624cfc620d53c30a3c6b",
+  "preview_url": "open/df8532cf-801b-543c-b01a-1ec47c1fcd37/site/index.html",
+  "preview_bytes": 1076591,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "为一家销售模块化种植塔和滴灌套件的城市阳台农业品牌构建一个 Three.js 网站。让它信息丰富：采用明亮的编辑式布局、清晰的分区、醒目自信的字体，并以阳光阳台上堆叠模块化花箱的 3D 主视觉场景呈现。让访客在种植箱配置之间切换，并实时看到组装随之更新，同时用小字说明每个部件。目标是清晰、图形化、现代园艺的视觉形象。\n"
+}

@@ -1,0 +1,16 @@
+{
+  "group": "open",
+  "number": 14,
+  "id": "7d1f563c-ac70-5b2e-82d0-300ac7fdc5fc",
+  "title": "The Indigo Loom",
+  "instruction": "Use Three.js to create a coastal cottage loom scene: a half-woven tapestry recounts a fishing village in indigo wool. The room is dim and salt-washed, with hanging skeins and a window of grey sea light. As the viewer scrolls or drags the shuttle, new woven bands appear and small scenes surface in the cloth, turning the loom into a quiet storybook.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker failed",
+  "worker_status": "failed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "455ff914ae99137035756a597a22d9387c6b6f84ec3bcb5cf09499770f9beb81",
+  "preview_note": "归档没有静态入口；保留题目，不另选替代案例。",
+  "instruction_zh": "使用 Three.js 创建一个海边小屋的织机场景：一幅织到一半的挂毯用靛蓝羊毛讲述着一个渔村的故事。房间昏暗而带着海盐气息，悬挂着线束，窗外透进灰色海光。当观者滚动或拖动梭子时，新的织带出现，细小的场景浮现在织物中，让织机变成一本安静的故事书。\n"
+}

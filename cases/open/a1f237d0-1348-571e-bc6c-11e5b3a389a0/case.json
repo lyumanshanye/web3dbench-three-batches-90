@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 23,
+  "id": "a1f237d0-1348-571e-bc6c-11e5b3a389a0",
+  "title": "Sugar Rush Showroom",
+  "instruction": "Use Three.js to create a high-voltage showroom for an electric candy and confection toolkit, full of molds, thermometers, and pourers. The scene spins through glossy pink, acid green, and chrome while visitors swap tools and trigger a quick pour or mold-release moment. The mood is arcade-like and loud, with neon highlights, snappy transitions, and a layout that keeps moving. Keep it coherent enough to read each product at a glance.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "8ed22618132137178276cc783acab76975031ed40e4d1caba0eb6ddcb1ebdb23",
+  "preview_url": "open/a1f237d0-1348-571e-bc6c-11e5b3a389a0/site/index.html",
+  "preview_bytes": 926881,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "使用 Three.js 为一个电动糖果与甜点工具包创建高能展厅，里面摆满模具、温度计和浇注器。场景在亮粉、酸绿和镀铬之间旋转，访客可切换工具并触发一次快速浇注或脱模瞬间。氛围像街机般喧闹，带霓虹高光、利落转场和持续运动的版式。同时保持足够的连贯性，让人一眼读懂每件产品。\n"
+}

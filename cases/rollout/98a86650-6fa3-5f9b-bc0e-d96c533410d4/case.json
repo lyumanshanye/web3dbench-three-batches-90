@@ -1,0 +1,123 @@
+{
+  "group": "rollout",
+  "number": 29,
+  "id": "98a86650-6fa3-5f9b-bc0e-d96c533410d4",
+  "title": "Procedural 3D Paint-Layer Compositor with Blend Modes and Opacity",
+  "instruction": "Build a self-contained browser app (Three.js or equivalent, no network access) that simulates a Substance-style Paint effect: painting strokes onto a 3D mesh surface as stackable layers, each with a blend mode and an opacity control, and persisting the layer stack.\n\nScene: a procedurally generated sphere of radius 1.0 centered at the origin, subdivided enough to look smooth (e.g., 64x64 segments), rendered with a neutral base material. Use a perspective camera at (0, 0, 3.5) looking at the origin. No external assets are provided; generate all geometry procedurally.\n\nRequirements:\n1. Painting: clicking on the sphere must raycast from the camera through the pointer, and if it hits the mesh, record a stroke point at the world-space hit position. A stroke is a sequence of points; render each stroke as a small colored disc (radius 0.05 world units) oriented to the surface normal at the hit point. Strokes belong to the currently selected layer.\n2. Layer stack: maintain an ordered list of paint layers, each with a name, a color (hex), a blend mode in {normal, multiply, add}, and an opacity in [0,1] defaulting to 1.0. Layers composite bottom-to-top; a layer's effective contribution is its color scaled by its opacity, combined with the layers below per its blend mode. Provide UI to add a layer, select the active layer, change its blend mode and opacity, and delete a layer. Layer indices are 0-based: the first (bottom) layer is index 0 and the last (top) layer is index layerCount - 1.\n3. Determinism: expose window.log_stat() returning a JSON-serializable object with the layer count, the active layer index (0-based), and for each layer its name, blend mode, opacity, stroke count, and the world-space positions of its stroke points (as arrays of [x, y, z]). Expose window.goto_page(n) to select layer index n (clamped to the valid 0-based range [0, layerCount - 1]).\n4. Persistence: serialize the full layer stack (layers, their properties, and stroke point positions) to localStorage under key 'paint-layers' on every change, and restore it on load. A 'Reset' button clears storage and restores a single default layer named 'Layer 1' with color #ff0000, blend mode normal, opacity 1.0, and zero strokes.\n5. Camera: allow orbit rotation of the camera around the origin with the mouse drag; painting must still raycast correctly after rotation.\n\nAll numeric values above are exact; use them as specified.\n",
+  "type": "creation",
+  "source": "substance",
+  "cohort": "fubin",
+  "status": "执行超时",
+  "grade": null,
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-5112d0b3ff1f",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T04"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "clicking on the sphere must raycast from the camera through the pointer, and if it hits the mesh, record a stroke point at the world-space hit position",
+        "action": "Simulate a pointer click at the screen center (where the sphere is) and read window.log_stat().",
+        "expected": "The active layer's stroke count increases by 1 and the recorded stroke point position lies on the sphere surface (|p| approx 1.0). (Tolerance: radius within 0.02 of 1.0)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T02",
+        "requirement": "an opacity in [0,1] defaulting to 1.0",
+        "action": "Add a new layer and read its opacity from window.log_stat().",
+        "expected": "The new layer's opacity equals 1.0 by default. (Tolerance: exact 1.0)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T03",
+        "requirement": "a blend mode in {normal, multiply, add}",
+        "action": "Set the active layer's blend mode to 'multiply' and read window.log_stat().",
+        "expected": "The reported blend mode for that layer is 'multiply'. (Tolerance: exact string match)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T04",
+        "requirement": "serialize the full layer stack (layers, their properties, and stroke point positions) to localStorage under key 'paint-layers'",
+        "action": "Paint a stroke, then reload the page and read window.log_stat().",
+        "expected": "The layer count, blend modes, opacities, stroke counts, and stroke point positions match the pre-reload state. (Tolerance: exact match on counts, properties, and positions)",
+        "dimension": "stability"
+      },
+      {
+        "id": "T05",
+        "requirement": "A 'Reset' button clears storage and restores a single default layer named 'Layer 1' with color #ff0000, blend mode normal, opacity 1.0, and zero strokes.",
+        "action": "Click Reset and read window.log_stat().",
+        "expected": "Exactly one layer named 'Layer 1', blend mode 'normal', opacity 1.0, zero strokes. (Tolerance: exact match)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T06",
+        "requirement": "Expose window.goto_page(n) to select layer index n (clamped to the valid 0-based range [0, layerCount - 1]).",
+        "action": "Call window.goto_page(99) with 2 layers present and read the active layer index.",
+        "expected": "The active layer index is clamped to the last valid 0-based index (1). (Tolerance: exact integer)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T07",
+        "requirement": "allow orbit rotation of the camera around the origin with the mouse drag; painting must still raycast correctly after rotation",
+        "action": "Drag to rotate the camera, then click the sphere center and read window.log_stat().",
+        "expected": "A new stroke point is recorded whose position lies on the sphere surface after rotation. (Tolerance: radius within 0.02 of 1.0)",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02",
+          "T03"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": null,
+  "preview_note": "尚无完整网页归档。",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/effects/paint",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-5112d0b3ff1f/result.json",
+  "author_status": "draft"
+}

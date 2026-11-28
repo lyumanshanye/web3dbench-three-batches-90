@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 10,
+  "id": "f8cf5a64-9bdc-5cd4-8a4a-850e8970c84a",
+  "title": "Sediment Sorting Lab",
+  "instruction": "Design a Three.js interactive where users tilt and pour a virtual riverbed to see how gravel, sand, and clay settle at different rates. The scene is a bright, graphic cutaway with chunky isometric layers and vivid color coding. A compact controls panel lets visitors switch between flood and calm-flow conditions and watch the deposit change dramatically.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker timed_out",
+  "worker_status": "timed_out",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "72c41affa3b6566b4bb577b756dda2fcc7f5b186f38179ae146e0e52f7f0cd06",
+  "preview_url": "open/f8cf5a64-9bdc-5cd4-8a4a-850e8970c84a/site/index.html",
+  "preview_bytes": 753703,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "设计一个 Three.js 交互作品，用户可倾斜并倾倒虚拟河床，观察砾石、沙和黏土以不同速度沉降。场景是明快的图形化剖面，采用厚实的等距图层和鲜艳的颜色编码。一个紧凑的控制面板让访客在洪水与平缓水流条件之间切换，观看沉积物发生显著变化。\n"
+}

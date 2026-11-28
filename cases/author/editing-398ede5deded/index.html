@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deterministic inline-path animation clock for svg-to-3d-mesh</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">① 新管线造题草稿 · 27 / 30</p><h1>Deterministic inline-path animation clock for svg-to-3d-mesh</h1>
+<p><span class="badge">造题草稿 · 未接该次草稿的 rollout</span> <span class="badge">未评分</span></p>
+<p class="muted">这批是 400 请求试跑中的草稿，不存在对应的已生成网页。</p><p><span class="unavailable">没有可用的作品网页</span></p>
+<h2>题目原文</h2><pre>You are editing the existing `&lt;svg-to-3d-mesh&gt;` Stencil component (`src/components/svg-to-3d-mesh/svg-to-3d-mesh.tsx`). Preserve all existing props, the shader material, and the default RAF-driven animation. Add a deterministic, network-free animation mode and a state logger as specified below. All angles are radians, all times are milliseconds unless stated, and the Y axis is up.
+
+1. Inline path input. Add a prop `paths: string[]` (default `[]`). When `paths` is non-empty, build each mesh directly from the raw SVG path `d` string using `svgMesh3d(path, { scale: 10, simplify: 0.01, randomization: 1500 })` (skip `fetch` and `getSvgPaths`), and build the first mesh synchronously on load. Cycle round-robin over `paths`; when `paths` is empty, keep the existing `svgs` URL behavior. No network request may occur when `paths` is non-empty.
+
+2. Manual clock. Add a prop `manualClock: boolean` (default `false`). When `true`, the RAF loop must not advance the animation; only `window.stepAnimation(dtMs)` advances it by `dtMs` milliseconds. When `false`, behavior is unchanged.
+
+3. Deterministic timeline. Let a=explodeInDuration, b=scaleUpDuration, c=scaleDownDuration, d=explodeOutDuration, and T=a+b+c+d (seconds). Maintain `elapsedMs` starting at 0. Phase p = ((elapsedMs/1000) mod T)/T. Segment boundaries: s1=a/T, s2=(a+b)/T, s3=(a+b+c)/T. Set the material uniforms by piecewise-linear interpolation:
+   - opacity and animate: 0 at p=0, rise linearly to 1 at p=s1, hold 1 through p=s3, fall linearly to 0 at p=1.
+   - scale: 0 for p in [0,s1], rise linearly 0→1 over [s1,s2], fall linearly 1→0 over [s2,s3], 0 for p in [s3,1].
+
+4. Rotation. Add a prop `rotationSpeed: number` (default `0.6`, radians per second). In manual clock mode each step adds `rotationSpeed * (dtMs/1000)` to the current mesh&#x27;s `rotation.y`.
+
+5. Cycle advance. When `elapsedMs` reaches or exceeds T*1000, subtract T*1000 (repeat if needed), advance the displayed path index by 1 modulo the number of paths, rebuild the mesh from the new path, and reset the new mesh&#x27;s `rotation.y` to 0.
+
+6. State logger. Expose `window.log_stat()` returning a JSON object with: `pathIndex` (0-based index of the currently displayed path), `elapsedMs`, `phase` (p), `uniforms` = { `opacity`, `scale`, `animate` }, `rotationY`, `vertexCount`, `triangleCount`.
+
+7. Demo. Update `src/index.html` to set `paths = [&quot;M0,0 L10,0 L5,10 Z&quot;, &quot;M0,0 L10,0 L10,10 L0,10 Z&quot;]` and `manualClock = true` so the page loads without network access.</pre>
+
+<p>来源： anhnicky66/svg-to-3d-mesh · 类型：editing</p>
+<p class="muted">案例 ID：editing-398ede5deded</p>
+<details><summary>评分 未评分 · 展开五维评分和验收规则</summary>
+<p>运行：未评测 · 三维：未评测 · 必做：未评测</p>
+<p>本题没有有效的作品质量评分。未评分不等于 0 分。</p>
+<details><summary>Specific rubric / 具体检查项</summary><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;When `paths` is non-empty, build each mesh directly from the raw SVG path `d` string&quot;,
+    &quot;action&quot;: &quot;Load the page with the two inline paths and manualClock=true, then read log_stat().&quot;,
+    &quot;expected&quot;: &quot;A mesh is built with vertexCount&gt;0 and triangleCount&gt;0, and no network fetch occurs.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;vertexCount and triangleCount each &gt; 0&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;When `true`, the RAF loop must not advance the animation; only `window.stepAnimation(dtMs)` advances it by `dtMs` milliseconds.&quot;,
+    &quot;action&quot;: &quot;With manualClock=true, wait 500 ms real time without stepping and read log_stat(); then call stepAnimation(1000) and read again.&quot;,
+    &quot;expected&quot;: &quot;elapsedMs is 0 before stepping and 1000 after the single step.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;elapsedMs exactly 0 then exactly 1000 (±1 ms)&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;opacity and animate: 0 at p=0, rise linearly to 1 at p=s1, hold 1 through p=s3, fall linearly to 0 at p=1&quot;,
+    &quot;action&quot;: &quot;Step to elapsedMs=750 (p=0.1875) and read uniforms.&quot;,
+    &quot;expected&quot;: &quot;opacity≈0.5 and animate≈0.5.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;±0.01&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;scale: 0 for p in [0,s1], rise linearly 0→1 over [s1,s2], fall linearly 1→0 over [s2,s3], 0 for p in [s3,1]&quot;,
+    &quot;action&quot;: &quot;Step to elapsedMs=2000 (p=0.5) and read scale; then step to elapsedMs=3000 (p=0.75) and read scale.&quot;,
+    &quot;expected&quot;: &quot;scale≈0.5 at p=0.5 and scale≈0.3333 at p=0.75.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;±0.01&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;each step adds `rotationSpeed * (dtMs/1000)` to the current mesh&#x27;s `rotation.y`&quot;,
+    &quot;action&quot;: &quot;With rotationSpeed=0.6, perform a single stepAnimation(1000) within one cycle and read rotationY.&quot;,
+    &quot;expected&quot;: &quot;rotationY≈0.6 radians.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.001 rad&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;When `elapsedMs` reaches or exceeds T*1000, subtract T*1000 (repeat if needed), advance the displayed path index by 1 modulo the number of paths&quot;,
+    &quot;action&quot;: &quot;Step a total of 4500 ms (T=4000 ms) and read log_stat().&quot;,
+    &quot;expected&quot;: &quot;pathIndex=1, elapsedMs=500, phase=0.125.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;pathIndex exact; elapsedMs ±1; phase ±0.001&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

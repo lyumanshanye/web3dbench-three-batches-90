@@ -1,0 +1,18 @@
+{
+  "group": "open",
+  "number": 9,
+  "id": "8016f832-3e96-546e-87ce-976c5fc2b95e",
+  "title": "The Long Dinner Table",
+  "instruction": "Use Three.js to create a vast, dreamlike dining hall where a family dinner stretches across many interconnected tables, chairs, and sideboards. The ritual is setting the table and sharing a meal. Let visitors click a plate to light a candle or serve a dish. Aim for warm communal abundance, generous food, long shadows, and a sense of many hands.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker failed",
+  "worker_status": "failed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "e82df4548bf94c447281c278232ca0e132b0f1060223fb28e836a644a01a80ae",
+  "preview_url": "open/8016f832-3e96-546e-87ce-976c5fc2b95e/site/index.html",
+  "preview_bytes": 588305,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "用 Three.js 创造一个广阔、梦幻的餐厅，一场家庭晚餐延伸穿过许多相连的桌子、椅子和餐边柜。仪式是摆桌和共享一餐。让访客点击盘子来点亮蜡烛或端上一道菜。追求温暖的 communal 丰盛感、丰盛的食物、长长的影子，以及许多双手共同参与的感觉。\n"
+}

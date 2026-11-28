@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parametric Folded Canopy Bench</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 15 / 30</p><h1>Parametric Folded Canopy Bench</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">86.2/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/creation-41730ba6a06a/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>Build a self-contained Three.js browser workbench called “Parametric Folded Canopy.” Use the clean starter and procedural geometry only; do not load models, textures, fonts, remote data, or network services. World units are meters, Y is up, X is width, and Z is depth. The page must contain a full-window WebGL canvas, a control panel, and a text status area.
+
+1. Scene baseline: use a PerspectiveCamera with fov 50, near 0.1, far 100, positioned at (6, 5, 8) and looking at (0, 1, 0). Add a 10 m × 10 m ground grid centered at the origin on the XZ plane, a HemisphereLight, and a DirectionalLight at (5, 10, 7). The background is 0x111820. Provide a “Reset view” button that restores the camera position and target exactly.
+
+2. Canopy geometry: create one mesh with id “canopy” from parameters span S, depth D, fold count N, amplitude A, and base height H. The cross-section has N+1 stations at x_i = -S/2 + i·S/N for i = 0…N. Station height is y_i = H + A when i is even, and y_i = H − A when i is odd. Extrude the polyline along Z from −D/2 to +D/2. Build an indexed BufferGeometry with exactly 2(N+1) position entries and 2N triangles; compute vertex normals. Use MeshStandardMaterial color 0x88aacc, roughness 0.55, metalness 0.05, side DoubleSide. Initial values: S=6, D=4, N=6, A=0.6, H=1.2. Valid ranges: S 2–10, D 1–8, N integer 2–12, A 0–1.5, H 0–3. Clamp out-of-range values to the nearest bound and rebuild.
+
+3. Controls: provide range inputs for S, D, A, H and an integer input/range for N. Every change rebuilds the canopy immediately and updates the status text to `S=&lt;value&gt; D=&lt;value&gt; N=&lt;value&gt; A=&lt;value&gt; H=&lt;value&gt; vertices=&lt;count&gt; triangles=&lt;count&gt;`. The status must report the actual BufferGeometry counts. Add a “Reset parameters” button that restores the initial values and rebuilds.
+
+4. Picking: on pointerdown, raycast from the camera through the pointer against the canopy. If there is a hit, place a red sphere of radius 0.08 at the intersection point and set the status to `hit face &lt;faceIndex&gt;`; if there is no hit, remove the marker and set the status to `miss`. The marker must be a separate object named “hit-marker” and must not be part of the canopy geometry.
+
+5. Deterministic fold sweep: add a “Sweep” button. When pressed, linearly animate a multiplier m from 1.0 to 0.0 and back to 1.0 over exactly 2.0 seconds using requestAnimationFrame and elapsed time, rebuilding the canopy with amplitude A·m each frame. The sweep must end at m=1.0 and restore the original amplitude. A “Stop” button cancels the sweep and restores m=1.0.
+
+6. Expose `window.setCanopyParams({span, depth, folds, amplitude, baseHeight})` to set all five parameters, clamp them to the ranges above, rebuild the canopy, and return the same status string shown in the status area. Expose `window.getCanopyStats()` returning `{span, depth, folds, amplitude, baseHeight, vertexCount, triangleCount, boundingBox:{min:[x,y,z], max:[x,y,z]}}` for the current canopy. Both functions must be available on `window`.
+</pre>
+
+<p>来源：github yomotsu/threejs-examples · 类型：creation</p>
+<p class="muted">案例 ID：2128031b-b1ed-5651-922b-e789b63fbc73</p>
+<details><summary>评分 86.2/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>3/4</td><td>Core scene, canopy geometry, controls, picking, sweep, resets, and required globals work coherently. A specific minor omission remains: displayed/returned status values use two-decimal formatting rather than exact specified numeric forms.</td></tr><tr><td>交互体验</td><td>3/4</td><td>Live sliders, picking/miss feedback, reset parameter and view recovery, sweep, and keyboard operation work. Local issues include the transient sweep preventing an observed mid-animation Stop and portrait mobile panel obscuring scene interaction area.</td></tr><tr><td>三维表现</td><td>4/4</td><td>Canopy geometry and world-space bounds match the parametric contract across initial, changed, and clamped states; depth, fold occlusion, scale against the 10 m grid, lighting, and viewpoints are consistently coherent.</td></tr><tr><td>实现稳定性</td><td>4/4</td><td>Multiple parameter changes, API boundary clamping, reset, sweep repeat, view reset, reload, and desktop/mobile layout checks remained stable. App assets loaded successfully; the missing favicon was nonblocking.</td></tr><tr><td>视觉设计</td><td>3/4</td><td>A coherent dark technical-workbench aesthetic, clear typography, and suitable canopy material/lighting support the purpose. Mobile composition is less effective because the tall floating panel hides most of the canopy.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-41730ba6a06a&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T03&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;Initial values: S=6, D=4, N=6, A=0.6, H=1.2.&quot;,
+      &quot;action&quot;: &quot;Load the page and inspect the canopy mesh geometry and world-space bounding box.&quot;,
+      &quot;expected&quot;: &quot;The canopy has 14 position entries, 12 triangles, and bounding box min [-3, 0.6, -2], max [3, 1.8, 2]. (Tolerance: Counts exact; bounds ±0.001 m.)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;Every change rebuilds the canopy immediately and updates the status text&quot;,
+      &quot;action&quot;: &quot;Set S=8, D=5, N=4, A=0.5, H=2 through the controls and inspect the canopy and status text.&quot;,
+      &quot;expected&quot;: &quot;The canopy has 10 position entries, 8 triangles, bounding box min [-4, 1.5, -2.5], max [4, 2.5, 2.5], and the status contains S=8 D=5 N=4 A=0.5 H=2 vertices=10 triangles=8. (Tolerance: Counts exact; bounds ±0.001 m; numeric status values exact.)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;If there is a hit, place a red sphere of radius 0.08 at the intersection point and set the status to `hit face &lt;faceIndex&gt;`&quot;,
+      &quot;action&quot;: &quot;Click a visible point on the canopy and inspect the hit-marker object and status text.&quot;,
+      &quot;expected&quot;: &quot;A separate object named hit-marker exists at the ray intersection, is not a child of the canopy, and the status matches `hit face &lt;integer&gt;`. (Tolerance: Face index integer; marker position ±0.01 m.)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;Provide a “Reset view” button that restores the camera position and target exactly.&quot;,
+      &quot;action&quot;: &quot;Change the camera view, then click Reset view and inspect the camera position and target.&quot;,
+      &quot;expected&quot;: &quot;The camera position is (6, 5, 8) and the target is (0, 1, 0). (Tolerance: ±0.001 m.)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;linearly animate a multiplier m from 1.0 to 0.0 and back to 1.0 over exactly 2.0 seconds&quot;,
+      &quot;action&quot;: &quot;Click Sweep, sample the canopy amplitude at 1.0 s and 2.1 s after the click, then click Stop.&quot;,
+      &quot;expected&quot;: &quot;At 1.0 s the amplitude is approximately 0.0; at 2.1 s the amplitude is restored to 0.6 and m=1.0; Stop restores m=1.0. (Tolerance: Amplitude ±0.05; timing ±0.1 s.)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;Expose `window.setCanopyParams({span, depth, folds, amplitude, baseHeight})` to set all five parameters, clamp them to the ranges above, rebuild the canopy, and return the same status string shown in the status area.&quot;,
+      &quot;action&quot;: &quot;Call window.setCanopyParams({span:20, depth:0, folds:1, amplitude:2, baseHeight:-1}) and then window.getCanopyStats().&quot;,
+      &quot;expected&quot;: &quot;Parameters clamp to S=10, D=1, N=2, A=1.5, H=0; the returned status contains S=10 D=1 N=2 A=1.5 H=0 vertices=6 triangles=4; getCanopyStats reports 6 vertices, 4 triangles, bbox min [-5, -1.5, -0.5], max [5, 1.5, 0.5]. (Tolerance: Counts exact; bounds ±0.001 m; numeric values exact.)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;setCanopyParams&quot;,
+      &quot;signature&quot;: &quot;setCanopyParams({span, depth, folds, amplitude, baseHeight})&quot;,
+      &quot;description&quot;: &quot;Sets span, depth, folds, amplitude, and baseHeight; clamps to the documented ranges; rebuilds the canopy; returns the status string.&quot;,
+      &quot;returns&quot;: &quot;string&quot;
+    },
+    {
+      &quot;name&quot;: &quot;getCanopyStats&quot;,
+      &quot;signature&quot;: &quot;getCanopyStats()&quot;,
+      &quot;description&quot;: &quot;Returns current parameters, vertex/triangle counts, and world-space bounding box for the canopy.&quot;,
+      &quot;returns&quot;: &quot;object&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

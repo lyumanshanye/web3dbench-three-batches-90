@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reconstruct DeepCAD record 00524212 as parametric extruded solids</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 21 / 30</p><h1>Reconstruct DeepCAD record 00524212 as parametric extruded solids</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">100/100</span></p>
+<p class="muted">该产物需要本地构建或服务端运行，已提供题面及源码。</p><p><span class="unavailable">没有可用的作品网页</span></p>
+<h2>题目原文</h2><pre>Build a single-page Three.js app (no build step, no network) that reconstructs the CAD record bundled at ./fixtures/00524212.json as 3D geometry. The fixture is a DeepCAD JSON document with entities: a Sketch (&quot;Sketch 1&quot;) whose outer profile JGC is a rectangle, an ExtrudeFeature (&quot;Extrude 1&quot;) that extrudes JGC along +Z by 1.97, and a second Sketch (&quot;Sketch 2&quot;) whose outer profile JJy is a rectangle with a slot pattern. All sketch coordinates are in the XY plane (z=0); the sketch transform is identity. Units are arbitrary; use them directly as world units.
+
+1. Base solid: extrude Sketch 1 profile JGC from z=0 to z=1.97. JGC is the rectangle with corners (x,y) = (0,0), (-0.48,0), (-0.48,0.34), (0,0.34). Render it as a closed solid (BoxGeometry 0.48 x 0.34 x 1.97 positioned so its min corner is at x=-0.48, y=0, z=0). Give it a distinct material and name the mesh &quot;base&quot;.
+
+2. Slot plate: extrude Sketch 2 profile JJy from z=0 to z=1.97. JJy is the rectangle x in [-0.24, 0.24], y in [-0.985, 0.985]. Inside it, the record defines a vertical slot pattern: the outer loop has a notch cut at y in [-0.985, -0.935] with x in [-0.19, 0.19], and the inner loops JJW, JJu, JJS, JJq, JJO, JJm, JJK, JJi, JJG, JJe, JJC are rectangular cutouts. Reconstruct the plate as the outer rectangle minus these rectangular cutouts, using the exact loop coordinates from the fixture (read them from the JSON at runtime; do not hardcode). Name the mesh &quot;plate&quot;.
+
+3. Spatial constraint: the plate must be positioned so its bottom face is coplanar with the base solid&#x27;s bottom face (both at z=0) and the plate&#x27;s x-center is at x=0. The base solid&#x27;s x-center is at x=-0.24. Expose a slider (range -1.0 to 1.0, step 0.01, default 0.0) that offsets the plate along X; the plate must never intersect the base solid when the offset is 0.0 (they are separated in X by at least 0.0).
+
+4. Camera and picking: frame the camera so both solids are fully visible from a 3/4 view. Implement raycast picking: clicking the base or plate highlights it (emissive color change) and logs its name to the console. Clicking empty space clears the highlight.
+
+5. Deterministic logging: implement window.log_stat() returning a JSON string with keys baseMin, baseMax, plateMin, plateMax (each an [x,y,z] array of the mesh&#x27;s world-space bounding box), and plateOffsetX (current slider value). Implement window.setOffsetX(v) to set the slider programmatically and update the plate position.
+
+6. Reset: a &quot;Reset&quot; button restores the slider to 0.0 and clears any highlight.
+</pre>
+
+<p>来源：fubin deepcad · 类型：creation</p>
+<p class="muted">案例 ID：d4a8c8f4-3176-505b-8555-45361c58a6da</p>
+<details><summary>评分 100/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>4/4</td><td>All stated requirements are delivered coherently: base box, cutout plate from runtime fixture, coplanar bottoms, slider, picking with emissive highlight and console log, log_stat/setOffsetX, and Reset.</td></tr><tr><td>交互体验</td><td>4/4</td><td>Pointer picking, highlight clearing, slider drag/keyboard/boundaries, programmatic offset, and Reset all behave reliably and give clear visual feedback.</td></tr><tr><td>三维表现</td><td>4/4</td><td>Measured bounds match the CAD record; geometry, depth, occlusion, and slot recesses remain coherent across multiple orbit views and both slider extremes.</td></tr><tr><td>实现稳定性</td><td>4/4</td><td>Reload is clean, all requests return 200, no console errors, and both desktop and mobile layouts remain readable and functional through repeat operations.</td></tr><tr><td>视觉设计</td><td>4/4</td><td>The composition, contrasting materials, legible labels and legend, and highlighted state changes consistently aid understanding of the CAD assembly.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-b89b4faadcab&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T03&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;extrude Sketch 1 profile JGC from z=0 to z=1.97&quot;,
+      &quot;action&quot;: &quot;Call window.log_stat() and read baseMin/baseMax.&quot;,
+      &quot;expected&quot;: &quot;baseMin ≈ [-0.48, 0, 0] and baseMax ≈ [0, 0.34, 1.97]. (Tolerance: ±0.01 per component)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;Reconstruct the plate as the outer rectangle minus these rectangular cutouts&quot;,
+      &quot;action&quot;: &quot;Inspect the plate mesh geometry and count distinct rectangular cutout regions in the XY footprint.&quot;,
+      &quot;expected&quot;: &quot;Plate footprint spans x in [-0.24,0.24], y in [-0.985,0.985] with the documented rectangular cutouts present (e.g., slot at y in [-0.985,-0.935]). (Tolerance: ±0.01)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;the plate must never intersect the base solid when the offset is 0.0&quot;,
+      &quot;action&quot;: &quot;Call window.setOffsetX(0.0) then window.log_stat(); compare baseMax[0] and plateMin[0].&quot;,
+      &quot;expected&quot;: &quot;plateMin[0] &gt;= baseMax[0] (no X overlap at offset 0). (Tolerance: ±0.01)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;Expose a slider (range -1.0 to 1.0, step 0.01, default 0.0)&quot;,
+      &quot;action&quot;: &quot;Read the slider element attributes and initial value.&quot;,
+      &quot;expected&quot;: &quot;min=-1.0, max=1.0, step=0.01, value=0.0. (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;clicking the base or plate highlights it (emissive color change) and logs its name to the console&quot;,
+      &quot;action&quot;: &quot;Simulate a raycast click on the base mesh center and check emissive change and console log.&quot;,
+      &quot;expected&quot;: &quot;Base mesh emissive color changes and &#x27;base&#x27; is logged.&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;window.log_stat() returning a JSON string with keys baseMin, baseMax, plateMin, plateMax&quot;,
+      &quot;action&quot;: &quot;Call window.log_stat() and JSON.parse the result.&quot;,
+      &quot;expected&quot;: &quot;Parsed object has all four keys as [x,y,z] arrays plus plateOffsetX. (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T07&quot;,
+      &quot;requirement&quot;: &quot;a \&quot;Reset\&quot; button restores the slider to 0.0 and clears any highlight&quot;,
+      &quot;action&quot;: &quot;Set offset to 0.5, click Reset, then read slider value and highlight state.&quot;,
+      &quot;expected&quot;: &quot;Slider value returns to 0.0 and no mesh is highlighted. (Tolerance: exact)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;,
+        &quot;T07&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;,
+        &quot;T07&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

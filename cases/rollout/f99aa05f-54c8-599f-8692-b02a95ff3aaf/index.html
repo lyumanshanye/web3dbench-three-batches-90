@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Shell-Extension Inspector for a File Dialog</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 20 / 30</p><h1>3D Shell-Extension Inspector for a File Dialog</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">91.2/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-462000f84960/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>I keep hitting that annoying crash when I open a file dialog, and the docs say it&#x27;s usually some shell extension or a custom theme messing things up. I&#x27;d love a little 3D playground that makes that troubleshooting list feel tangible: show each shell-extension entry as its own flat tile floating in a neat grid, with the entry name written on it (use the two Alienware ones from the docs, plus a couple of made-up ones like &quot;CustomThemeOverlay&quot; and &quot;CloudSyncBadge&quot;). I want to be able to click a tile to select it, click again to deselect, and select several at once, then hit a red &quot;Disable&quot; button that turns the selected tiles a dull grey and marks them disabled. There should also be a small counter showing how many are currently selected and how many are disabled. Let me orbit the camera around the grid with the mouse and zoom in and out, and make sure clicking actually hits the right tile even after I&#x27;ve rotated the view. A reset button that puts everything back to the start would be great too. Keep it all in the browser with Three.js, no external files needed.
+</pre>
+
+<p>来源：fubin substance · 类型：creation</p>
+<p class="muted">案例 ID：f99aa05f-54c8-599f-8692-b02a95ff3aaf</p>
+<details><summary>评分 91.2/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>4/4</td><td>All stated requirements delivered: four labelled flat tiles in a grid, toggle/multi-select, red Disable greying and marking disabled, selected/disabled counters, orbit and zoom with accurate post-rotation raycast, and a Reset that restores state.</td></tr><tr><td>交互体验</td><td>4/4</td><td>Selection toggles, multi-select, Disable, counters, Reset and reload all behave reliably; controls correctly enable/disable (Disable disabled at zero selection), hover/selection feedback is immediate, and orbit/zoom plus post-rotation picking are accurate.</td></tr><tr><td>三维表现</td><td>3/4</td><td>Key views are coherent with correct depth, thickness, lighting and occlusion, but labels on far/oblique tiles become small and faint at wide orbit angles, and disabled tiles&#x27; grey washes out label contrast.</td></tr><tr><td>实现稳定性</td><td>4/4</td><td>Desktop and mobile layouts are complete and usable, controls remain reachable at the bottom, keyboard focus is visible, repeated select/disable/reset and reload all worked without errors; only a harmless favicon 404 was logged.</td></tr><tr><td>视觉设计</td><td>4/4</td><td>Purposeful dark sci-fi registry aesthetic with consistent cyan trim, matching registry panel, legend and hint captions; selection (teal glow), disabled (grey + tag) and idle states are clearly differentiated and reinforce understanding.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-462000f84960&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T03&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;show each shell-extension entry as its own flat tile floating in a neat grid&quot;,
+      &quot;action&quot;: &quot;Load the scene and inspect the scene graph for four distinct tile meshes arranged in a grid.&quot;,
+      &quot;expected&quot;: &quot;Four tile meshes exist, each with a distinct label, laid out in a regular grid with no overlaps.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;click a tile to select it, click again to deselect, and select several at once&quot;,
+      &quot;action&quot;: &quot;Raycast-click two tiles, then click one of them again, and read the selection counter.&quot;,
+      &quot;expected&quot;: &quot;After two clicks the counter reads 2; after re-clicking one tile it reads 1. (Tolerance: exact integer)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;make sure clicking actually hits the right tile even after I&#x27;ve rotated the view&quot;,
+      &quot;action&quot;: &quot;Orbit the camera to a new angle, then click a known tile and check which tile is selected.&quot;,
+      &quot;expected&quot;: &quot;The tile under the cursor is the one selected, matching its label, after rotation.&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;hit a red \&quot;Disable\&quot; button that turns the selected tiles a dull grey and marks them disabled&quot;,
+      &quot;action&quot;: &quot;Select two tiles, press Disable, and inspect tile colors and the disabled counter.&quot;,
+      &quot;expected&quot;: &quot;The two selected tiles become grey, the disabled counter reads 2, and the selection counter resets to 0.&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;A reset button that puts everything back to the start would be great too.&quot;,
+      &quot;action&quot;: &quot;Disable some tiles, then press Reset and inspect tile colors and counters.&quot;,
+      &quot;expected&quot;: &quot;All tiles return to their original color, and both counters read 0. (Tolerance: exact integer)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

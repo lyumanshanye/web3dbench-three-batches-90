@@ -1,0 +1,175 @@
+{
+  "group": "author",
+  "number": 7,
+  "id": "editing-a361d1489776",
+  "title": "Clickable bin markers with camera focus for the 3D shelf demo",
+  "instruction": "I've got this little spinning shelf demo and I'd like to make it feel more interactive. Can you add three small 20-unit cube 'bin markers' in front of the shelf at x = -80, 0, and 80, all at y = 0 and z = 0, named BinLeft, BinCenter, and BinRight? They should start orange (0xff8800). When I click one, highlight just that marker in cyan (0x00ffff) and move the camera to a close-up: for BinCenter, camera at (0, 0, 180) looking at (0, 0, 0) (within 0.5 units); for BinLeft, camera at (-80, 0, 180) looking at (-80, 0, 0) (within 0.5 units); for BinRight, camera at (80, 0, 180) looking at (80, 0, 0) (within 0.5 units). Clicking empty space should clear the highlight and put the camera back at (0, 0, 360) looking at (0, 0, 0) (within 0.5 units). Please keep the shelf spinning at its existing rate and keep the existing blue/red/green color buttons working on the shelf only, not the markers (blue 0x007FFF, red 0xff0000, green 0x00D900). Also expose a `window.pick_at(ndcX, ndcY)` helper that runs the same raycast and selection, returning `{ name, point }` (or `{ name: null, point: null }` on a miss); the returned hit point should be on the marker's surface (within 12 units of its center).",
+  "type": "editing",
+  "source": "gaowenzhen/3D_Shelves",
+  "source_commit": "ed51088706f3be38346726381aeac55e8418b551",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "When I click one, highlight just that marker in cyan (0x00ffff)",
+      "action": "Call window.pick_at(0, 0) to pick the center marker and inspect the returned object and marker materials.",
+      "expected": "window.pick_at(0, 0) returns name 'BinCenter' and a point within 12 units of (0, 0, 0); BinCenter material color is 0x00ffff; BinLeft and BinRight remain 0xff8800.",
+      "observation": "picking",
+      "tolerance": "name exact; point ±12 units; colors exact",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "for BinCenter, camera at (0, 0, 180) looking at (0, 0, 0) (within 0.5 units)",
+      "action": "After picking BinCenter, inspect camera.position and the camera's forward direction.",
+      "expected": "camera.position is within 0.5 units of (0, 0, 180) and the camera's forward direction points at (0, 0, 0).",
+      "observation": "camera",
+      "tolerance": "±0.5 units; direction dot > 0.999",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Clicking empty space should clear the highlight and put the camera back at (0, 0, 360) looking at (0, 0, 0) (within 0.5 units)",
+      "action": "Call window.pick_at(0.9, 0.9) to simulate a miss, then inspect marker materials and camera state.",
+      "expected": "window.pick_at(0.9, 0.9) returns { name: null, point: null }; all three markers are 0xff8800; camera.position is within 0.5 units of (0, 0, 360) and looks at (0, 0, 0).",
+      "observation": "camera",
+      "tolerance": "null exact; colors exact; camera ±0.5 units",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "keep the shelf spinning at its existing rate",
+      "action": "Record shelf.rotation.z, wait 500 ms, and record it again.",
+      "expected": "shelf.rotation.z is strictly greater after 500 ms than before, consistent with the existing 0.01-per-frame spin.",
+      "observation": "animation",
+      "tolerance": "qualitative (strictly increasing)",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "keep the existing blue/red/green color buttons working on the shelf only, not the markers (blue 0x007FFF, red 0xff0000, green 0x00D900)",
+      "action": "Click the blue swatch and inspect the materials of the shelf meshes and the three bin markers.",
+      "expected": "after clicking the blue swatch, every mesh under the 'Shelves' group has material color 0x007FFF; the three bin markers remain 0xff8800.",
+      "observation": "ui_state",
+      "tolerance": "exact color match",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-a361d1489776",
+    "task_type": "editing",
+    "source_name": "gaowenzhen/3D_Shelves",
+    "source_commit": "ed51088706f3be38346726381aeac55e8418b551",
+    "status": "draft",
+    "reason": "The baseline is a runnable browser Three.js demo with a perspective camera, a named shelf group, and a render loop, so it supports a text-only editing task that adds raycast picking and camera focus while preserving existing geometry and controls.",
+    "source_evidence": [
+      {
+        "path": "index.html",
+        "quote": "camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 1000);",
+        "supports": "Baseline camera is a perspective camera with a fixed initial position; the task extends camera focus behavior."
+      },
+      {
+        "path": "index.html",
+        "quote": "object.rotation.z += 0.01;",
+        "supports": "Baseline render loop spins the shelf; the task must preserve this animation."
+      },
+      {
+        "path": "index.html",
+        "quote": "var object = scene.getObjectByName(\"Shelves\");",
+        "supports": "Baseline uses a named shelf group for material changes; the task adds picking while preserving the group."
+      },
+      {
+        "path": "index.html",
+        "quote": "object.position.y = -40;",
+        "supports": "Baseline shelf transform is fixed; the task adds markers without moving the shelf."
+      }
+    ],
+    "task": {
+      "title": "Clickable bin markers with camera focus for the 3D shelf demo",
+      "family": "cameras_picking",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "I've got this little spinning shelf demo and I'd like to make it feel more interactive. Can you add three small 20-unit cube 'bin markers' in front of the shelf at x = -80, 0, and 80, all at y = 0 and z = 0, named BinLeft, BinCenter, and BinRight? They should start orange (0xff8800). When I click one, highlight just that marker in cyan (0x00ffff) and move the camera to a close-up: for BinCenter, camera at (0, 0, 180) looking at (0, 0, 0) (within 0.5 units); for BinLeft, camera at (-80, 0, 180) looking at (-80, 0, 0) (within 0.5 units); for BinRight, camera at (80, 0, 180) looking at (80, 0, 0) (within 0.5 units). Clicking empty space should clear the highlight and put the camera back at (0, 0, 360) looking at (0, 0, 0) (within 0.5 units). Please keep the shelf spinning at its existing rate and keep the existing blue/red/green color buttons working on the shelf only, not the markers (blue 0x007FFF, red 0xff0000, green 0x00D900). Also expose a `window.pick_at(ndcX, ndcY)` helper that runs the same raycast and selection, returning `{ name, point }` (or `{ name: null, point: null }` on a miss); the returned hit point should be on the marker's surface (within 12 units of its center).",
+      "source_rationale": "The source is a browser Three.js shelf demo in the cameras_picking family: it has a camera, a named group, and a render loop but no picking. The task extends the existing camera and interaction surface with raycast selection and camera focus, while preserving the shelf, spin, and color swatches.",
+      "baseline_observations": [
+        "index.html creates a PerspectiveCamera(45, aspect, 1, 1000) at z=360 and a single OBJ group named 'Shelves' positioned at (0,-40,-60) and rotated -45° about X.",
+        "The render loop increments the shelf group's rotation.z by 0.01 each frame and re-renders continuously.",
+        "The .ReMaterial swatches call ReOBJMaterial on the 'Shelves' group, replacing every child mesh material with a single MeshPhongMaterial color.",
+        "There is no raycasting, pointer picking, or camera-focus code in the baseline."
+      ],
+      "candidate_inputs": [
+        "Frozen baseline files: index.html, three.min.js, OBJLoader.js, and Shelves1.obj.",
+        "No additional assets; the three bin markers are procedural BoxGeometry cubes."
+      ],
+      "preparation_requirements": [
+        "Serve the baseline directory over HTTP (e.g., python3 -m http.server) so OBJLoader can fetch Shelves1.obj.",
+        "Use a WebGL-capable browser and a 16:9 viewport for deterministic NDC picking checks.",
+        "Ensure the evaluator can call window.pick_at and dispatch synthetic mouse events."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "The baseline uses three.js r84; the candidate must keep the existing API compatibility.",
+        "The Shelves1.obj asset is not reproduced in the evidence; evaluation must use the frozen baseline."
+      ],
+      "evaluator_notes": "Load index.html over HTTP and wait for the shelf to appear. Call window.pick_at(0,0); expect name 'BinCenter' and a hit point within 12 units of (0,0,0). Verify BinCenter material color is 0x00ffff and the other markers remain 0xff8800. Verify camera.position is within 0.5 of (0,0,180) and camera looks at (0,0,0). Call window.pick_at(0.9,0.9); expect null name/point, all markers orange, and camera reset to (0,0,360) looking at (0,0,0). Click the blue swatch and verify all shelf meshes are 0x007FFF while markers stay 0xff8800. Record shelf.rotation.z, wait 500 ms, and verify it increased.",
+      "required_functions": [
+        {
+          "name": "pick_at",
+          "signature": "window.pick_at(ndcX, ndcY)",
+          "description": "Runs the same raycast and selection as a canvas click using normalized device coordinates, returning the picked marker name and hit point, or nulls on a miss.",
+          "returns": "{ name: string|null, point: {x:number,y:number,z:number}|null }"
+        }
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "When I click one, highlight just that marker in cyan (0x00ffff)",
+          "action": "Call window.pick_at(0, 0) to pick the center marker and inspect the returned object and marker materials.",
+          "expected": "window.pick_at(0, 0) returns name 'BinCenter' and a point within 12 units of (0, 0, 0); BinCenter material color is 0x00ffff; BinLeft and BinRight remain 0xff8800.",
+          "observation": "picking",
+          "tolerance": "name exact; point ±12 units; colors exact",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "for BinCenter, camera at (0, 0, 180) looking at (0, 0, 0) (within 0.5 units)",
+          "action": "After picking BinCenter, inspect camera.position and the camera's forward direction.",
+          "expected": "camera.position is within 0.5 units of (0, 0, 180) and the camera's forward direction points at (0, 0, 0).",
+          "observation": "camera",
+          "tolerance": "±0.5 units; direction dot > 0.999",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "Clicking empty space should clear the highlight and put the camera back at (0, 0, 360) looking at (0, 0, 0) (within 0.5 units)",
+          "action": "Call window.pick_at(0.9, 0.9) to simulate a miss, then inspect marker materials and camera state.",
+          "expected": "window.pick_at(0.9, 0.9) returns { name: null, point: null }; all three markers are 0xff8800; camera.position is within 0.5 units of (0, 0, 360) and looks at (0, 0, 0).",
+          "observation": "camera",
+          "tolerance": "null exact; colors exact; camera ±0.5 units",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "keep the shelf spinning at its existing rate",
+          "action": "Record shelf.rotation.z, wait 500 ms, and record it again.",
+          "expected": "shelf.rotation.z is strictly greater after 500 ms than before, consistent with the existing 0.01-per-frame spin.",
+          "observation": "animation",
+          "tolerance": "qualitative (strictly increasing)",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "keep the existing blue/red/green color buttons working on the shelf only, not the markers (blue 0x007FFF, red 0xff0000, green 0x00D900)",
+          "action": "Click the blue swatch and inspect the materials of the shelf meshes and the three bin markers.",
+          "expected": "after clicking the blue swatch, every mesh under the 'Shelves' group has material color 0x007FFF; the three bin markers remain 0xff8800.",
+          "observation": "ui_state",
+          "tolerance": "exact color match",
+          "critical": false
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

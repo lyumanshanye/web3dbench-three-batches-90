@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4c744" />
+    <meta name="description" content="Saltwind Kite Festival — a kinetic Three.js coastal kite race." />
+    <title>Saltwind Kite Festival</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/e6bd52f5-8f31-52af-bbd1-dc295e77f419/site/assets/index-BIHO2CS5.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/e6bd52f5-8f31-52af-bbd1-dc295e77f419/site/assets/index-zvuUSYkR.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D coastal kite festival scene"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-kicker">Pier 9 · Coastline</span>
+          <h1>Saltwind<br /><em>Kite Festival</em></h1>
+        </div>
+        <div class="wind-chip">
+          <span class="wind-arrow">→</span>
+          <div><strong id="wind-speed">28</strong><small>KM/H NE</small></div>
+          <span class="live-dot"></span>
+        </div>
+      </header>
+
+      <div class="left-rail">
+        <span>SAT 28 JUN</span>
+        <span>10:00 — 19:00</span>
+        <span>SOUTH BEACH</span>
+      </div>
+
+      <aside class="scorecard" aria-live="polite">
+        <div class="score-label">GULL RACE <span>01</span></div>
+        <div class="score-main">
+          <div><strong id="your-score">000</strong><small>YOU</small></div>
+          <span class="score-rule"></span>
+          <div><strong id="gull-score">000</strong><small>GULL</small></div>
+        </div>
+        <div class="race-meter"><i id="race-meter"></i></div>
+        <p id="race-status">Chase the gull through the gate!</p>
+      </aside>
+
+      <div class="reticle" id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <footer class="controls">
+        <div class="instruction">
+          <span class="eyebrow">YOUR KITE</span>
+          <p><b>Steer</b> with mouse / WASD / arrows</p>
+        </div>
+        <button class="dive-btn" id="dive-button" type="button">
+          <span class="dive-icon">↓</span>
+          <span><b>DIVE</b><small>SPACE</small></span>
+        </button>
+        <p class="wind-note">Ride the gust.<br />Catch the gull.</p>
+      </footer>
+
+      <div class="start-card" id="start-card">
+        <span class="start-number">09</span>
+        <div>
+          <span class="eyebrow">THE SKY IS OPEN</span>
+          <h2>Take the wind.</h2>
+          <p>Fly through the gull's wake, dive past the stalls, and stitch a bright line across South Beach.</p>
+          <button id="start-button" type="button">Launch your kite <span>↗</span></button>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status"></div>
+
+      <div class="loading" id="loading">
+        <div class="loader-kite"><i></i></div>
+        <span>PICKING UP THE WIND</span>
+      </div>
+    </div>
+  </body>
+</html>

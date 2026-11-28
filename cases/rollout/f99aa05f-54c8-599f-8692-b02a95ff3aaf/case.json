@@ -1,0 +1,167 @@
+{
+  "group": "rollout",
+  "number": 20,
+  "id": "f99aa05f-54c8-599f-8692-b02a95ff3aaf",
+  "title": "3D Shell-Extension Inspector for a File Dialog",
+  "instruction": "I keep hitting that annoying crash when I open a file dialog, and the docs say it's usually some shell extension or a custom theme messing things up. I'd love a little 3D playground that makes that troubleshooting list feel tangible: show each shell-extension entry as its own flat tile floating in a neat grid, with the entry name written on it (use the two Alienware ones from the docs, plus a couple of made-up ones like \"CustomThemeOverlay\" and \"CloudSyncBadge\"). I want to be able to click a tile to select it, click again to deselect, and select several at once, then hit a red \"Disable\" button that turns the selected tiles a dull grey and marks them disabled. There should also be a small counter showing how many are currently selected and how many are disabled. Let me orbit the camera around the grid with the mouse and zoom in and out, and make sure clicking actually hits the right tile even after I've rotated the view. A reset button that puts everything back to the start would be great too. Keep it all in the browser with Three.js, no external files needed.\n",
+  "type": "creation",
+  "source": "substance",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 91.2,
+    "browser_calls": 65,
+    "end_to_end_Q_vlm": 91.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-25-423Z.jpeg",
+          "evidence/page-2026-11-27T19-54-17-972Z.jpeg",
+          "evidence/page-2026-11-27T19-55-04-067Z.jpeg",
+          "evidence/page-2026-11-27T19-56-16-578Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered: four labelled flat tiles in a grid, toggle/multi-select, red Disable greying and marking disabled, selected/disabled counters, orbit and zoom with accurate post-rotation raycast, and a Reset that restores state.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-54-06-303Z.jpeg",
+          "evidence/page-2026-11-27T19-56-45-134Z.jpeg",
+          "evidence/page-2026-11-27T19-56-51-604Z.jpeg"
+        ],
+        "reason": "Selection toggles, multi-select, Disable, counters, Reset and reload all behave reliably; controls correctly enable/disable (Disable disabled at zero selection), hover/selection feedback is immediate, and orbit/zoom plus post-rotation picking are accurate.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-56-10-403Z.jpeg",
+          "evidence/page-2026-11-27T19-54-17-972Z.jpeg"
+        ],
+        "reason": "Key views are coherent with correct depth, thickness, lighting and occlusion, but labels on far/oblique tiles become small and faint at wide orbit angles, and disabled tiles' grey washes out label contrast.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-55-27-326Z.jpeg",
+          "evidence/page-2026-11-27T19-55-46-593Z.jpeg",
+          "evidence/page-2026-11-27T19-55-53-867Z.jpeg"
+        ],
+        "reason": "Desktop and mobile layouts are complete and usable, controls remain reachable at the bottom, keyboard focus is visible, repeated select/disable/reset and reload all worked without errors; only a harmless favicon 404 was logged.",
+        "score": 4
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-53-25-423Z.jpeg",
+          "evidence/page-2026-11-27T19-54-17-972Z.jpeg",
+          "evidence/page-2026-11-27T19-55-27-326Z.jpeg"
+        ],
+        "reason": "Purposeful dark sci-fi registry aesthetic with consistent cyan trim, matching registry panel, legend and hint captions; selection (teal glow), disabled (grey + tag) and idle states are clearly differentiated and reinforce understanding.",
+        "score": 4
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 20
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-462000f84960",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "show each shell-extension entry as its own flat tile floating in a neat grid",
+        "action": "Load the scene and inspect the scene graph for four distinct tile meshes arranged in a grid.",
+        "expected": "Four tile meshes exist, each with a distinct label, laid out in a regular grid with no overlaps.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "click a tile to select it, click again to deselect, and select several at once",
+        "action": "Raycast-click two tiles, then click one of them again, and read the selection counter.",
+        "expected": "After two clicks the counter reads 2; after re-clicking one tile it reads 1. (Tolerance: exact integer)",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T03",
+        "requirement": "make sure clicking actually hits the right tile even after I've rotated the view",
+        "action": "Orbit the camera to a new angle, then click a known tile and check which tile is selected.",
+        "expected": "The tile under the cursor is the one selected, matching its label, after rotation.",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T04",
+        "requirement": "hit a red \"Disable\" button that turns the selected tiles a dull grey and marks them disabled",
+        "action": "Select two tiles, press Disable, and inspect tile colors and the disabled counter.",
+        "expected": "The two selected tiles become grey, the disabled counter reads 2, and the selection counter resets to 0.",
+        "dimension": "interaction"
+      },
+      {
+        "id": "T05",
+        "requirement": "A reset button that puts everything back to the start would be great too.",
+        "action": "Disable some tiles, then press Reset and inspect tile colors and counters.",
+        "expected": "All tiles return to their original color, and both counters read 0. (Tolerance: exact integer)",
+        "dimension": "interaction"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-462000f84960/site/index.html",
+  "preview_note": "静态预览存在限制，可能需要构建或本地服务；源码已提供。",
+  "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/technical-support/technical-issues/stability-issues/crash-when-opening-or-saving-a-file",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-462000f84960/result.json",
+  "author_status": "draft"
+}

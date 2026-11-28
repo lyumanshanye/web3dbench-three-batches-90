@@ -1,0 +1,171 @@
+{
+  "group": "author",
+  "number": 15,
+  "id": "creation-b794d500ab5e",
+  "title": "Marker Quad Pose Bench",
+  "instruction": "I've been playing with an old A-Frame AR demo that finds a printed square marker in a webcam frame and parks a little box on it, and I'd like the same idea as a plain Three.js page I can poke at without a camera. Show a flat 'camera view' — a rectangle standing in for the video frame — with a square marker drawn on it as four draggable corner handles. When I drag a corner, the marker should stay a closed quad and a 3D box should sit on it: centred on the quad, turned to match the quad's tilt, and pushed further away as the quad gets smaller, the way the demo's distance guess works. Let me click the box itself to select it and show its position and rotation in a readout, and give me a button that resets the corners to a default square. Keep everything local, no webcam, no network.",
+  "type": "creation",
+  "source": "zalomea/aframe-ar-camera-component",
+  "source_commit": "7520ea79609abb5f82809ec7743745a25637bf9c",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "When I drag a corner, the marker should stay a closed quad and a 3D box should sit on it",
+      "action": "Drag one corner handle of the marker quad to a new spot on the camera-view rectangle, then inspect the scene and the readout.",
+      "expected": "The four handles still form one closed quad with no gaps or crossed edges, and the 3D box's reported position updates to follow the new quad instead of staying at its old spot.",
+      "observation": "transforms",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "centred on the quad, turned to match the quad's tilt",
+      "action": "Drag two adjacent corners so the quad's top edge tilts, then read the position and rotation readout for the box.",
+      "expected": "The box's reported position stays at the quad's centroid (it does not drift to a corner), and the reported rotation about the view axis changes to follow the quad's tilt.",
+      "observation": "transforms",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "pushed further away as the quad gets smaller",
+      "action": "Shrink the quad by dragging its corners inward toward the centroid, note the reported z position, then enlarge the quad past its starting size and note z again.",
+      "expected": "The magnitude of the reported z position increases as the quad shrinks and decreases as the quad grows, i.e. the box moves away from the camera for a smaller quad.",
+      "observation": "transforms",
+      "tolerance": "qualitative — monotonic relationship only, no fixed ratio required",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Let me click the box itself to select it and show its position and rotation in a readout",
+      "action": "Click directly on the rendered 3D box in the canvas, away from the corner handles and empty background.",
+      "expected": "The box enters a visible selected state and the readout displays its position and rotation values; clicking a handle or empty space does not select the box.",
+      "observation": "picking",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "give me a button that resets the corners to a default square",
+      "action": "Move several corner handles away from their starting spots, then press the reset button.",
+      "expected": "All four handles return to the default square arrangement and the box returns to the pose that the default square produces.",
+      "observation": "ui_state",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-b794d500ab5e",
+    "task_type": "creation",
+    "source_name": "zalomea/aframe-ar-camera-component",
+    "source_commit": "7520ea79609abb5f82809ec7743745a25637bf9c",
+    "status": "draft",
+    "reason": "The repository's core behaviour is a 2D-to-3D camera projection: four detected marker corners in a video frame are turned into a target entity's position and in-plane rotation. That supports a self-contained creation task in the cameras_picking family where the candidate rebuilds the same idea as a draggable on-screen marker quad driving a 3D box, with no webcam, no ArUco library, and no network. A casual, wish-based brief fits because the underlying idea is easy to state in everyday language while still exercising real projection, picking, and transform work.",
+    "source_evidence": [
+      {
+        "path": "src/index.js",
+        "quote": "var position = calcIntersection(generateLine(points[0],points[2]), generateLine(points[1],points[3]));",
+        "supports": "The marker centre is derived as the intersection of the two diagonals of the detected corner quad, which is the projection idea the task reuses."
+      },
+      {
+        "path": "src/index.js",
+        "quote": "z_final = window.ARcamera.size_real/line_final_size;",
+        "supports": "Distance is an inverse-size heuristic: a smaller marker edge in the frame means a larger distance, which the task asks the candidate to reproduce."
+      },
+      {
+        "path": "src/index.js",
+        "quote": "rot.z = z_rot;",
+        "supports": "Only in-plane (view-axis) rotation is written to the target entity, matching the 'turned to match the quad's tilt' requirement."
+      },
+      {
+        "path": "examples/component/index.html",
+        "quote": "<a-box id=\"box\" interpolation=\"duration:60\" position=\"0 0 -4\" rotation=\"0 0 0\" width=\"0.1\" height=\"0.2\" depth=\"0.1\" color=\"#FFC65D\"></a-box>",
+        "supports": "The demo's virtual object is a single small box entity that the AR component moves, which is the analogue of the box the candidate must place and make pickable."
+      }
+    ],
+    "task": {
+      "title": "Marker Quad Pose Bench",
+      "family": "cameras_picking",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "I've been playing with an old A-Frame AR demo that finds a printed square marker in a webcam frame and parks a little box on it, and I'd like the same idea as a plain Three.js page I can poke at without a camera. Show a flat 'camera view' — a rectangle standing in for the video frame — with a square marker drawn on it as four draggable corner handles. When I drag a corner, the marker should stay a closed quad and a 3D box should sit on it: centred on the quad, turned to match the quad's tilt, and pushed further away as the quad gets smaller, the way the demo's distance guess works. Let me click the box itself to select it and show its position and rotation in a readout, and give me a button that resets the corners to a default square. Keep everything local, no webcam, no network.",
+      "source_rationale": "The source component converts four 2D marker corners from a video frame into a 3D position and a Z rotation for a target entity, using a diagonal-intersection centre and an inverse-edge-size distance guess. The task keeps that projection/picking core but replaces the webcam and ArUco detector with a text-described draggable quad, so a text-only model can solve it from the brief alone while still doing genuine camera-space projection, transform updates, and pointer picking.",
+      "baseline_observations": [
+        "src/index.js registers an A-Frame component named `ar-camera` with schema fields `elid` and `cameraid`.",
+        "The tick loop throttles detection by accumulating `timeDelta` and returning until it reaches 60 ms, giving roughly 16 Hz updates.",
+        "The marker centre is computed as the intersection of the two diagonals of the detected corner quad.",
+        "Distance is a single-edge inverse-size heuristic, `z_final = size_real / line_final_size`, with `size_real` hard-coded to 95.",
+        "Only Z rotation is written to the target entity; the X and Y rotation code is commented out.",
+        "The demo scene moves a single `<a-box id=\"box\">` entity that uses an interpolation component with duration 60.",
+        "The repository has no test suite, no CI, and no reference outputs; verification in the original project is manual and requires a webcam plus printed markers."
+      ],
+      "candidate_inputs": [
+        "A clean local Three.js starter: one HTML page plus an ES module entry, with `three` available locally and no network access.",
+        "No fixtures, models, textures, or data files are required; the default marker square and the camera-view rectangle are authored by the candidate.",
+        "A desktop browser with pointer events; no webcam, `getUserMedia`, or device permissions are used."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "When I drag a corner, the marker should stay a closed quad and a 3D box should sit on it",
+          "action": "Drag one corner handle of the marker quad to a new spot on the camera-view rectangle, then inspect the scene and the readout.",
+          "expected": "The four handles still form one closed quad with no gaps or crossed edges, and the 3D box's reported position updates to follow the new quad instead of staying at its old spot.",
+          "observation": "transforms",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "centred on the quad, turned to match the quad's tilt",
+          "action": "Drag two adjacent corners so the quad's top edge tilts, then read the position and rotation readout for the box.",
+          "expected": "The box's reported position stays at the quad's centroid (it does not drift to a corner), and the reported rotation about the view axis changes to follow the quad's tilt.",
+          "observation": "transforms",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "pushed further away as the quad gets smaller",
+          "action": "Shrink the quad by dragging its corners inward toward the centroid, note the reported z position, then enlarge the quad past its starting size and note z again.",
+          "expected": "The magnitude of the reported z position increases as the quad shrinks and decreases as the quad grows, i.e. the box moves away from the camera for a smaller quad.",
+          "observation": "transforms",
+          "tolerance": "qualitative — monotonic relationship only, no fixed ratio required",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "Let me click the box itself to select it and show its position and rotation in a readout",
+          "action": "Click directly on the rendered 3D box in the canvas, away from the corner handles and empty background.",
+          "expected": "The box enters a visible selected state and the readout displays its position and rotation values; clicking a handle or empty space does not select the box.",
+          "observation": "picking",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "give me a button that resets the corners to a default square",
+          "action": "Move several corner handles away from their starting spots, then press the reset button.",
+          "expected": "All four handles return to the default square arrangement and the box returns to the pose that the default square produces.",
+          "observation": "ui_state",
+          "tolerance": "qualitative",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Drive the page with a headless browser at a fixed viewport. Locate the four corner handles by their rendered screen positions (or by any stable DOM/`userData` labels the candidate exposes) and dispatch pointer down/move/up sequences to drag them. Read the box pose from the on-page position/rotation readout text rather than from screenshots. T01: drag one handle and confirm the quad stays closed and the readout position changes. T02: tilt the quad and confirm the readout position stays near the quad centroid while the view-axis rotation value changes. T03: compare the magnitude of the reported z before and after shrinking the quad; only the direction of change is scored. T04: click the box mesh and confirm a visible selection state plus populated readout; confirm a click on empty canvas does not select it. T05: perturb the handles, press reset, and confirm the handles and box pose return to the default. All checks are qualitative; do not score visual styling, colour, or exact numeric values.",
+      "preparation_requirements": [
+        "Provide the clean Three.js starter (single HTML page plus ES module entry) with `three` installed locally and no network access at runtime.",
+        "Serve the page so ES modules load; no build step, webcam, or device permission is required.",
+        "Do not ship the source repository's A-Frame demo, ArUco libraries, or marker images; the candidate authors all geometry procedurally."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed for this draft.",
+        "The source repository contains no test suite, CI, or golden outputs, so no reference behaviour could be replayed or diffed.",
+        "The original demo requires a webcam and printed ArUco markers; this task deliberately substitutes a text-described draggable quad, so the candidate's projection is an authored analogue rather than a port of the detector."
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

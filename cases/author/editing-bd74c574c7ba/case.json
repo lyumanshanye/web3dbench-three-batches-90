@@ -1,0 +1,209 @@
+{
+  "group": "author",
+  "number": 3,
+  "id": "editing-bd74c574c7ba",
+  "title": "Gaze-Picked Hotspots for the 360 Panorama Viewer",
+  "instruction": "# Panorama Hotspot Gaze Picking\n\nThe project at this commit is a static Three.js (r73) 360° panorama viewer. `index.html` loads `js/main.js`, which builds an inverted `SphereGeometry(1000, 60, 60)` panorama, a curved caption overlay, arrow-key gallery navigation driven by `panos.json`, and an ENTER VR toggle. Extend the app in place. Keep the existing sphere, caption overlay, arrow-key navigation, and ENTER VR button working.\n\n**1. Hotspot data and placement.** Each entry in `panos.json` gains an optional `hotspots` array of `{ \"id\": string, \"yaw\": number, \"pitch\": number }`, where `yaw` and `pitch` are degrees. Place one marker mesh per hotspot at world position\n\n`p = 900 * ( -sin(yaw°)·cos(pitch°), sin(pitch°), -cos(yaw°)·cos(pitch°) )`\n\nusing `THREE.SphereGeometry(20, 12, 12)` and an unlit material. Markers must be children of one `THREE.Object3D` group added to the scene, must not inherit the panorama sphere's mirrored scale, and must be rebuilt whenever the current panorama changes (left/right arrow keys, including wrap-around).\n\n**2. Deterministic view control.** Expose `window.setView(yawDeg, pitchDeg)`. It sets the camera orientation with Euler order `'YXZ'`, `rotation.y = yawDeg * Math.PI / 180`, `rotation.x = pitchDeg * Math.PI / 180`, `rotation.z = 0`, and updates the camera's world matrix immediately. With `setView(0, 0)` the camera looks down -Z. The orientation set by `setView` must persist across animation frames until `setView` is called again; the per-frame VR controls update must not overwrite it.\n\n**3. Gaze picking.** Every frame, cast a ray from the camera through the screen center (NDC `(0, 0)`) using `THREE.Raycaster.setFromCamera` and intersect the hotspot group. The nearest hit is the focused hotspot; all others are unfocused. Focused markers render at scale `1.6`, unfocused at `1.0`. When nothing is hit, no marker is focused. Picking must follow the camera state set by `setView`, not the pointer position.\n\n**4. Activation.** Pressing `Enter` while a hotspot is focused records the activation: `window.__lastActivated` becomes that hotspot's `id`, and the id is appended to an ordered activation log. Pressing `Enter` with no focused hotspot does nothing.\n\n**5. State logging.** Expose `window.log_stat()` returning a JSON-serializable object with at least: `panoIndex` (current index into `panos.json`), `panoCount`, `hotspotCount` (markers currently in the scene), `focusedId` (string or `null`), `cameraYaw` and `cameraPitch` in degrees rounded to 2 decimals, `activations` (array of activated ids in order), and `hotspots` - an array of `{ id, x, y, z, scale }` giving each marker's world position and uniform scale.\n\n**6. Robustness.** Hotspot creation must not depend on panorama textures loading. If an image referenced by `panos.json` fails to load, the hotspot set for that panorama must still be created and pickable.\n\n**7. Preserve.** Do not change the sphere radius or tessellation, the caption overlay, the arrow-key wrap-around behavior, or the ENTER VR toggle.",
+  "type": "editing",
+  "source": "MozVR/panorama-viewer",
+  "source_commit": "81929a6d46b41e54dcbf7ad3a1c191bedb47fb0d",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "Place one marker mesh per hotspot at world position",
+      "action": "Load the app with the two-entry fixture panos.json and read each marker's world position from the live scene via log_stat().hotspots.",
+      "expected": "Three markers for entry 0 at approximately (0, 0, -900), (-900, 0, 0) and (0, 636.40, -636.40), matching 900 * (-sin(yaw)cos(pitch), sin(pitch), -cos(yaw)cos(pitch)).",
+      "observation": "geometry",
+      "tolerance": "±1.0 world unit per component",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "sets the camera orientation with Euler order",
+      "action": "Call setView(0, 0), then setView(90, 0), then setView(0, 45); after each call wait three rendered frames and read the camera's world direction vector.",
+      "expected": "Directions of (0, 0, -1), (-1, 0, 0) and (0, 0.7071, -0.7071) respectively, still holding after three frames so the VR controls update does not overwrite the view.",
+      "observation": "camera",
+      "tolerance": "±0.01 per component",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "cast a ray from the camera through the screen center",
+      "action": "With entry 0 loaded, call setView(0, 0) and read log_stat().focusedId; then setView(90, 0) and read again; then setView(45, 0) and read again.",
+      "expected": "focusedId is \"h1\", then \"h2\", then null, because yaw 45 points between the two markers and hits neither.",
+      "observation": "picking",
+      "tolerance": "exact id match; allow up to 2 rendered frames (~50 ms) for focus to update",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Focused markers render at scale",
+      "action": "Call setView(0, 0) so h1 is focused, then read the scale values of h1 and h2 from log_stat().hotspots.",
+      "expected": "h1 scale is 1.6 and h2 scale is 1.0.",
+      "observation": "transforms",
+      "tolerance": "±0.01",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "while a hotspot is focused records the activation",
+      "action": "Call setView(0, 0), dispatch a keydown with key Enter, read window.__lastActivated and log_stat().activations; then call setView(45, 0), dispatch Enter again, and re-read activations.",
+      "expected": "window.__lastActivated is \"h1\" and activations is [\"h1\"]; after the second Enter with nothing focused, activations is still [\"h1\"].",
+      "observation": "ui_state",
+      "tolerance": "exact",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "returning a JSON-serializable object with at least",
+      "action": "Dispatch a right-arrow keydown, wait 1.5 s, then call JSON.stringify(window.log_stat()) and parse it back.",
+      "expected": "Object with panoIndex 1, panoCount 2, hotspotCount 1, focusedId null or a string, numeric cameraYaw and cameraPitch with at most 2 decimals, an activations array, and a hotspots array of length 1.",
+      "observation": "serialization",
+      "tolerance": "exact key set; numeric values ±0.01",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "the hotspot set for that panorama must still be created and pickable",
+      "action": "Run a second session where entry 0's image path returns 404; wait 1.5 s after load, read log_stat().hotspotCount, then call setView(0, 0) and read log_stat().focusedId.",
+      "expected": "hotspotCount is 3 and focusedId is \"h1\" even though the panorama texture never loaded.",
+      "observation": "runtime",
+      "tolerance": "within 1.5 s of page load",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-bd74c574c7ba",
+    "task_type": "editing",
+    "source_name": "MozVR/panorama-viewer",
+    "source_commit": "81929a6d46b41e54dcbf7ad3a1c191bedb47fb0d",
+    "status": "draft",
+    "reason": "The frozen baseline is a runnable static browser app (index.html + js/main.js) with a real Three.js scene, a PerspectiveCamera, a 1000-unit panorama sphere, and a per-frame render loop, so an editing task in the cameras_picking family can be grounded in observed code: the app has no raycasting, no picking, and no deterministic camera control, and its panorama chain stalls when a texture fails to load. The authored change (gaze-based hotspot picking with deterministic view control and state logging) is text-only, procedural, and verifiable without images or vision.",
+    "source_evidence": [
+      {
+        "path": "js/main.js",
+        "quote": "var geometry = new THREE.SphereGeometry( 1000, 60, 60 );",
+        "supports": "Fixes the panorama sphere radius at 1000 world units, which anchors the hotspot placement formula p = 900 * direction."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 1, 10000 );",
+        "supports": "Confirms a single PerspectiveCamera at the scene origin with near 1 and far 10000, so a 900-unit hotspot is inside the frustum and raycastable."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "pano.material.map = THREE.ImageUtils.loadTexture(imgPano, THREE.UVMapping, fadeIn);",
+        "supports": "Shows the panorama chain advances only from the texture onLoad callback, which is why hotspot creation must be decoupled from texture loading."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "} else if (e.keyCode == '39') { // right arrow - next panorama",
+        "supports": "Documents the existing arrow-key gallery navigation and wrap-around that the hotspot rebuild must hook into and preserve."
+      }
+    ],
+    "task": {
+      "title": "Gaze-Picked Hotspots for the 360 Panorama Viewer",
+      "family": "cameras_picking",
+      "variation": "technical",
+      "requires_vision": false,
+      "candidate_instruction": "# Panorama Hotspot Gaze Picking\n\nThe project at this commit is a static Three.js (r73) 360° panorama viewer. `index.html` loads `js/main.js`, which builds an inverted `SphereGeometry(1000, 60, 60)` panorama, a curved caption overlay, arrow-key gallery navigation driven by `panos.json`, and an ENTER VR toggle. Extend the app in place. Keep the existing sphere, caption overlay, arrow-key navigation, and ENTER VR button working.\n\n**1. Hotspot data and placement.** Each entry in `panos.json` gains an optional `hotspots` array of `{ \"id\": string, \"yaw\": number, \"pitch\": number }`, where `yaw` and `pitch` are degrees. Place one marker mesh per hotspot at world position\n\n`p = 900 * ( -sin(yaw°)·cos(pitch°), sin(pitch°), -cos(yaw°)·cos(pitch°) )`\n\nusing `THREE.SphereGeometry(20, 12, 12)` and an unlit material. Markers must be children of one `THREE.Object3D` group added to the scene, must not inherit the panorama sphere's mirrored scale, and must be rebuilt whenever the current panorama changes (left/right arrow keys, including wrap-around).\n\n**2. Deterministic view control.** Expose `window.setView(yawDeg, pitchDeg)`. It sets the camera orientation with Euler order `'YXZ'`, `rotation.y = yawDeg * Math.PI / 180`, `rotation.x = pitchDeg * Math.PI / 180`, `rotation.z = 0`, and updates the camera's world matrix immediately. With `setView(0, 0)` the camera looks down -Z. The orientation set by `setView` must persist across animation frames until `setView` is called again; the per-frame VR controls update must not overwrite it.\n\n**3. Gaze picking.** Every frame, cast a ray from the camera through the screen center (NDC `(0, 0)`) using `THREE.Raycaster.setFromCamera` and intersect the hotspot group. The nearest hit is the focused hotspot; all others are unfocused. Focused markers render at scale `1.6`, unfocused at `1.0`. When nothing is hit, no marker is focused. Picking must follow the camera state set by `setView`, not the pointer position.\n\n**4. Activation.** Pressing `Enter` while a hotspot is focused records the activation: `window.__lastActivated` becomes that hotspot's `id`, and the id is appended to an ordered activation log. Pressing `Enter` with no focused hotspot does nothing.\n\n**5. State logging.** Expose `window.log_stat()` returning a JSON-serializable object with at least: `panoIndex` (current index into `panos.json`), `panoCount`, `hotspotCount` (markers currently in the scene), `focusedId` (string or `null`), `cameraYaw` and `cameraPitch` in degrees rounded to 2 decimals, `activations` (array of activated ids in order), and `hotspots` - an array of `{ id, x, y, z, scale }` giving each marker's world position and uniform scale.\n\n**6. Robustness.** Hotspot creation must not depend on panorama textures loading. If an image referenced by `panos.json` fails to load, the hotspot set for that panorama must still be created and pickable.\n\n**7. Preserve.** Do not change the sphere radius or tessellation, the caption overlay, the arrow-key wrap-around behavior, or the ENTER VR toggle.",
+      "source_rationale": "The baseline is a self-contained browser demo whose only 3D content is a camera inside a 1000-unit sphere rendered by a per-frame loop. It already owns the pieces a picking task needs (a PerspectiveCamera, a scene graph, a render loop, keyboard input) but has no raycasting, no hotspot concept, and no way to set the camera deterministically, so the authored change is a genuine extension of observed code rather than an invention.",
+      "baseline_observations": [
+        "index.html loads js/fetch.js, js/three.min.js, js/webvr-polyfill.js, js/tween.min.js, js/VRControls.js, js/VREffect.js, js/OrbitControls.js and js/main.js in that order; there is no build step and no package manifest.",
+        "js/main.js builds the panorama as THREE.SphereGeometry(1000, 60, 60) mirrored with makeScale(-1, 1, 1) and a PerspectiveCamera(75, aspect, 1, 10000) placed at z = 0.01.",
+        "loadPano() swaps textures inside THREE.ImageUtils.loadTexture onLoad callbacks, so the panorama chain never advances if an image fails to load.",
+        "animate() calls TWEEN.update(), renders (stereo or mono), then vrControls.update() every frame, so camera orientation is rewritten each frame by the VR controls.",
+        "onkey() handles keyCode 37 and 39 for previous/next panorama with wrap-around and keyCode 90 to zero the head sensor.",
+        "There is no raycasting, no picking, no hotspot concept, and no window-level state or debug API anywhere in the baseline."
+      ],
+      "candidate_inputs": [
+        "Frozen baseline: index.html, js/main.js, js/three.min.js (r73), js/tween.min.js, js/webvr-polyfill.js, js/VRControls.js, js/VREffect.js, js/OrbitControls.js, js/fetch.js, panos.json, and the images/ directory.",
+        "A replacement panos.json fixture with two entries: entry 0 has hotspots h1 (yaw 0, pitch 0), h2 (yaw 90, pitch 0), h3 (yaw 0, pitch 45); entry 1 has exactly one hotspot.",
+        "Small placeholder PNGs served at the fixture image and overlay paths, plus one deliberately missing image path used for the robustness check."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "Place one marker mesh per hotspot at world position",
+          "action": "Load the app with the two-entry fixture panos.json and read each marker's world position from the live scene via log_stat().hotspots.",
+          "expected": "Three markers for entry 0 at approximately (0, 0, -900), (-900, 0, 0) and (0, 636.40, -636.40), matching 900 * (-sin(yaw)cos(pitch), sin(pitch), -cos(yaw)cos(pitch)).",
+          "observation": "geometry",
+          "tolerance": "±1.0 world unit per component",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "sets the camera orientation with Euler order",
+          "action": "Call setView(0, 0), then setView(90, 0), then setView(0, 45); after each call wait three rendered frames and read the camera's world direction vector.",
+          "expected": "Directions of (0, 0, -1), (-1, 0, 0) and (0, 0.7071, -0.7071) respectively, still holding after three frames so the VR controls update does not overwrite the view.",
+          "observation": "camera",
+          "tolerance": "±0.01 per component",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "cast a ray from the camera through the screen center",
+          "action": "With entry 0 loaded, call setView(0, 0) and read log_stat().focusedId; then setView(90, 0) and read again; then setView(45, 0) and read again.",
+          "expected": "focusedId is \"h1\", then \"h2\", then null, because yaw 45 points between the two markers and hits neither.",
+          "observation": "picking",
+          "tolerance": "exact id match; allow up to 2 rendered frames (~50 ms) for focus to update",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "Focused markers render at scale",
+          "action": "Call setView(0, 0) so h1 is focused, then read the scale values of h1 and h2 from log_stat().hotspots.",
+          "expected": "h1 scale is 1.6 and h2 scale is 1.0.",
+          "observation": "transforms",
+          "tolerance": "±0.01",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "while a hotspot is focused records the activation",
+          "action": "Call setView(0, 0), dispatch a keydown with key Enter, read window.__lastActivated and log_stat().activations; then call setView(45, 0), dispatch Enter again, and re-read activations.",
+          "expected": "window.__lastActivated is \"h1\" and activations is [\"h1\"]; after the second Enter with nothing focused, activations is still [\"h1\"].",
+          "observation": "ui_state",
+          "tolerance": "exact",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "returning a JSON-serializable object with at least",
+          "action": "Dispatch a right-arrow keydown, wait 1.5 s, then call JSON.stringify(window.log_stat()) and parse it back.",
+          "expected": "Object with panoIndex 1, panoCount 2, hotspotCount 1, focusedId null or a string, numeric cameraYaw and cameraPitch with at most 2 decimals, an activations array, and a hotspots array of length 1.",
+          "observation": "serialization",
+          "tolerance": "exact key set; numeric values ±0.01",
+          "critical": false
+        },
+        {
+          "id": "T07",
+          "requirement_quote": "the hotspot set for that panorama must still be created and pickable",
+          "action": "Run a second session where entry 0's image path returns 404; wait 1.5 s after load, read log_stat().hotspotCount, then call setView(0, 0) and read log_stat().focusedId.",
+          "expected": "hotspotCount is 3 and focusedId is \"h1\" even though the panorama texture never loaded.",
+          "observation": "runtime",
+          "tolerance": "within 1.5 s of page load",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Serve the repository root over HTTP so fetch('panos.json') succeeds, and swap in the two-entry fixture described in candidate_inputs. All geometry values are read from the live scene through window.log_stat().hotspots, so no screenshot comparison is needed. The placement formula is derived from the camera convention: with Euler order YXZ and rotation.y = yaw, rotation.x = pitch, the camera forward vector is (-sin(yaw)cos(pitch), sin(pitch), -cos(yaw)cos(pitch)), so a marker at 900 times that vector is exactly on the gaze ray. Expected positions are (0, 0, -900), (-900, 0, 0) and (0, 636.40, -636.40) since 900*sin(45°) = 900*cos(45°) = 636.396. Marker angular radius is about 1.27° at 900 units, so yaw 45 is safely between h1 and h2. Sample log_stat() only after at least two rendered frames, and after 1.5 s following any arrow-key press, because the baseline cross-fade takes 300 ms plus 1000 ms. The T07 session must use a fixture whose entry-0 image path 404s; the baseline stalls in that case because loadPano() only advances from the texture onLoad callback, so a passing T07 proves the hotspot path was decoupled from texture loading. Do not score VR/headset rendering, the caption overlay curvature, or visual appearance.",
+      "preparation_requirements": [
+        "Serve the repository root over HTTP (for example python3 -m http.server) so fetch('panos.json') resolves.",
+        "Provide the two-entry fixture panos.json and small placeholder PNGs at the fixture image and overlay paths; keep the original panos.json available for reference.",
+        "Run in a headless browser with WebGL enabled and a viewport of at least 1024x768.",
+        "Allow about 1.5 s after page load and after each arrow-key press before sampling log_stat().",
+        "Run a second session for T07 in which entry 0's image path returns 404."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed; all expected values are derived analytically from the stated formulas.",
+        "The baseline uses Three.js r73 legacy geometry APIs (geometry.vertices, verticesNeedUpdate); a candidate that upgrades Three.js must adapt the existing bend() overlay code.",
+        "WebVR headset and mobile devicemotion behavior are out of scope for scoring; only the non-VR gaze path is checked.",
+        "The fixture panorama images are placeholders; texture content is never inspected and no visual comparison is performed."
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

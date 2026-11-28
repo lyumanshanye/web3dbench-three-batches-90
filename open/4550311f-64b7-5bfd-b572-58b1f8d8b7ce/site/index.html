@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e899b" />
+    <title>Copperwing Postal Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Unbounded:wght@400;600;800;900&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/4550311f-64b7-5bfd-b572-58b1f8d8b7ce/site/assets/index-CQQ9yc-K.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/4550311f-64b7-5bfd-b572-58b1f8d8b7ce/site/assets/index-CAAKHB29.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive canyon flight scene"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+
+      <header class="brand">
+        <div class="postmark" aria-hidden="true">
+          <span>CP</span>
+          <i>★</i>
+          <span>412</span>
+        </div>
+        <div>
+          <p class="eyebrow">Sky Route No. 7 · Golden Hour</p>
+          <h1>COPPERWING</h1>
+          <p class="subtitle">Royal Canyon Postal Service</p>
+        </div>
+      </header>
+
+      <aside class="route-panel">
+        <span class="panel-kicker">Flight plan</span>
+        <div class="route-row">
+          <span>RED MESA</span>
+          <span class="route-line"><i></i></span>
+          <span>SOLSTICE</span>
+        </div>
+        <div class="route-meta">
+          <span id="distance">12.8 km remaining</span>
+          <span id="delivery">1 special delivery</span>
+        </div>
+        <div class="progress"><i id="progress"></i></div>
+      </aside>
+
+      <div class="stamp" aria-hidden="true">
+        <span>AIRMAIL</span>
+        <b>★</b>
+        <span>PAR AVION</span>
+      </div>
+
+      <div class="control-hint">
+        <span class="key">A</span><span class="key">D</span>
+        <p><b>Steer the route</b><br />Lean through the canyons</p>
+        <span class="divider"></span>
+        <span class="key wide">W / S</span>
+        <p><b>Climb or dive</b><br />Follow the copper posts</p>
+      </div>
+
+      <div class="speedometer">
+        <div class="speed-ring"><span id="speed">42</span><small>KNOTS</small></div>
+        <div class="heading"><span>HEADING</span><b id="heading">024°</b></div>
+      </div>
+
+      <div id="intro" class="intro">
+        <div class="intro-card">
+          <span class="intro-kicker">A special airmail run</span>
+          <h2>THE LAST<br /><em>LIGHT</em> RUN</h2>
+          <p>Carry the evening post through the ochre canyons.<br />Follow the beacon route before sundown.</p>
+          <button id="begin">BEGIN FLIGHT <span>↗</span></button>
+          <small>A / D to steer · W / S to climb · or drag to guide</small>
+        </div>
+      </div>
+
+      <div id="arrival" class="arrival">
+        <span>Route complete</span>
+        <h2>POST DELIVERED!</h2>
+        <p>The last light is still in the sky.</p>
+        <button id="replay">FLY AGAIN</button>
+      </div>
+    </div>
+  </body>
+</html>

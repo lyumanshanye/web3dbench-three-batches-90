@@ -1,0 +1,208 @@
+{
+  "group": "author",
+  "number": 16,
+  "id": "editing-e60b7401795e",
+  "title": "Hardware-free vertex placement and triangle state logging for Okyp",
+  "instruction": "Okyp currently only places vertices from Leap Motion hand data. Add a deterministic, hardware-free vertex-placement path so the modeling workflow can be driven and inspected without a Leap device, while keeping the existing Leap flow working.\n\nThe scene uses a ground plane at y = 0 (the existing grid). The camera is a `THREE.PerspectiveCamera(60, ...)` initially at (0, 1000, 2000) looking at the origin. `proxVal` is 180 scene units.\n\n1. **Pointer picking.** Add a `click` listener on the renderer canvas. For each click, build the ray from the camera through the pointer's normalized device coordinates and intersect it with the plane y = 0. If the ray is parallel to the plane or the intersection lies behind the camera (t <= 0), ignore the click with no state change. A click at the exact center of the canvas on a fresh load must resolve to world (0, 0, 0).\n\n2. **Programmatic placement.** Expose `window.placeVertex(x, y, z)` that feeds the point (x, y, z) into the same vertex state machine used by clicks and returns the integer index of the vertex that was used (after welding). This lets the workflow be driven without pointer math.\n\n3. **Three-vertex state machine.** Vertices are consumed in groups of three (A, B, C). After the third vertex, build a triangle mesh from the three vertices using `THREE.Face3(0, 1, 2)`, call `computeFaceNormals()`, add it to the scene, and reset the pending counter to 0 so the next vertex starts a new triangle. Keep the existing Leap-driven `createPoint()` path intact.\n\n4. **Proximity welding.** Before adding a new vertex, compare it against every distinct vertex already in the scene (excluding the point being added). If any is strictly closer than `proxVal` (180 units), reuse the nearest such vertex instead of creating a new one; on an exact distance tie, reuse the lowest index. `placeVertex` returns the reused index.\n\n5. **State log.** Expose `window.log_stat()` returning `{ vertexCount, triangleCount, pendingCount, lastVertex, lastTriangle }`: `vertexCount` = number of distinct vertices, `triangleCount` = number of triangle meshes created, `pendingCount` = vertices placed since the last completed triangle (0-2), `lastVertex` = `[x, y, z]` of the most recently used vertex rounded to 3 decimals (or `null`), `lastTriangle` = the three vertex indices of the most recent triangle (or `null`).\n\n6. **Reset.** Expose `window.resetScene()` that removes all created vertices and triangles and resets counters, after which `log_stat()` returns `{ vertexCount: 0, triangleCount: 0, pendingCount: 0, lastVertex: null, lastTriangle: null }`.",
+  "type": "editing",
+  "source": "marcteys/okyp",
+  "source_commit": "21b1fcce0ce6e2f7b66fb34108c9c62fecf63246",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "A click at the exact center of the canvas on a fresh load must resolve to world (0, 0, 0).",
+      "action": "Load the page fresh, dispatch a single click at the canvas center (width/2, height/2), then read window.log_stat().",
+      "expected": "A vertex is placed at world (0, 0, 0): log_stat().vertexCount === 1, pendingCount === 1, and lastVertex is approximately [0, 0, 0].",
+      "observation": "picking",
+      "tolerance": "+/-1.0 world units on each coordinate",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "After the third vertex, build a triangle mesh from the three vertices using `THREE.Face3(0, 1, 2)`, call `computeFaceNormals()`, add it to the scene",
+      "action": "Call window.resetScene(), then window.placeVertex(0,0,0), window.placeVertex(300,0,0), window.placeVertex(0,0,300), then read window.log_stat().",
+      "expected": "triangleCount === 1, vertexCount === 3, pendingCount === 0, lastTriangle === [0, 1, 2].",
+      "observation": "geometry",
+      "tolerance": "exact integer and array equality",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "build a triangle mesh from the three vertices using `THREE.Face3(0, 1, 2)`",
+      "action": "After the three placements in T02, inspect the most recently added triangle mesh in the scene and read its geometry vertices and face indices.",
+      "expected": "The mesh has exactly 3 vertices at (0,0,0), (300,0,0), (0,0,300) and one face with indices (0,1,2).",
+      "observation": "geometry",
+      "tolerance": "+/-0.01 world units on vertex positions; exact face indices",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "If any is strictly closer than `proxVal` (180 units), reuse the nearest such vertex instead of creating a new one",
+      "action": "After T02, call window.placeVertex(0,0,0) and read the return value and window.log_stat().",
+      "expected": "Returns 0 (welds to existing vertex 0); vertexCount stays 3, pendingCount === 1, lastVertex is approximately [0,0,0].",
+      "observation": "geometry",
+      "tolerance": "exact return value; +/-0.01 on lastVertex",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "on an exact distance tie, reuse the lowest index",
+      "action": "Call window.resetScene(), then placeVertex(0,0,0), placeVertex(200,0,0), placeVertex(0,0,400), then placeVertex(100,0,0); read the last return value and log_stat().",
+      "expected": "The fourth call returns 0 (equidistant 100 from vertices 0 and 1; lowest index wins); vertexCount === 3, triangleCount === 1, pendingCount === 1.",
+      "observation": "geometry",
+      "tolerance": "exact return value and counts",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "after which `log_stat()` returns `{ vertexCount: 0, triangleCount: 0, pendingCount: 0, lastVertex: null, lastTriangle: null }`",
+      "action": "After creating at least one triangle, call window.resetScene() and then window.log_stat().",
+      "expected": "log_stat() returns exactly { vertexCount: 0, triangleCount: 0, pendingCount: 0, lastVertex: null, lastTriangle: null }.",
+      "observation": "serialization",
+      "tolerance": "exact deep equality",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-e60b7401795e",
+    "task_type": "editing",
+    "source_name": "marcteys/okyp",
+    "source_commit": "21b1fcce0ce6e2f7b66fb34108c9c62fecf63246",
+    "status": "draft",
+    "reason": "The frozen baseline is a runnable browser app (index.html + js/main.js) with a real Three.js scene, a three-vertex triangle state machine, and proximity welding, so a hardware-free vertex-placement and state-logging extension can be grounded in observed code.",
+    "source_evidence": [
+      {
+        "path": "js/main.js",
+        "quote": "var triangleMode = true; // <- Buy default we can only creates triangles (3 vertices mesh). Change to false for more complex shapes",
+        "supports": "Baseline already has a 3-vertex triangle mode driven by a countPoints % 3 state machine, which the new path must reuse."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "if (vect.distanceTo(pointArray[i]) < val && vect.distanceTo(pointArray[i]) < smallest) {",
+        "supports": "Existing proximity() welding uses strict < comparisons and nearest-distance selection, the basis for the specified welding rule."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "camera.position.z = SCENE_SIZE * 2;",
+        "supports": "Initial camera z is SCENE_SIZE*2 = 2000 (SCENE_SIZE = 1000); the adjacent line sets y = 1000, so the camera starts at (0, 1000, 2000) looking at the origin, the basis for the center-click picking check."
+      },
+      {
+        "path": "js/main.js",
+        "quote": "geom.faces.push(new THREE.Face3(0, 1, 2));",
+        "supports": "Baseline triangles are built as a THREE.Geometry with one THREE.Face3(0, 1, 2), matching the required triangle construction."
+      }
+    ],
+    "task": {
+      "title": "Hardware-free vertex placement and triangle state logging for Okyp",
+      "family": "parametric_geometry",
+      "variation": "specific",
+      "requires_vision": false,
+      "candidate_instruction": "Okyp currently only places vertices from Leap Motion hand data. Add a deterministic, hardware-free vertex-placement path so the modeling workflow can be driven and inspected without a Leap device, while keeping the existing Leap flow working.\n\nThe scene uses a ground plane at y = 0 (the existing grid). The camera is a `THREE.PerspectiveCamera(60, ...)` initially at (0, 1000, 2000) looking at the origin. `proxVal` is 180 scene units.\n\n1. **Pointer picking.** Add a `click` listener on the renderer canvas. For each click, build the ray from the camera through the pointer's normalized device coordinates and intersect it with the plane y = 0. If the ray is parallel to the plane or the intersection lies behind the camera (t <= 0), ignore the click with no state change. A click at the exact center of the canvas on a fresh load must resolve to world (0, 0, 0).\n\n2. **Programmatic placement.** Expose `window.placeVertex(x, y, z)` that feeds the point (x, y, z) into the same vertex state machine used by clicks and returns the integer index of the vertex that was used (after welding). This lets the workflow be driven without pointer math.\n\n3. **Three-vertex state machine.** Vertices are consumed in groups of three (A, B, C). After the third vertex, build a triangle mesh from the three vertices using `THREE.Face3(0, 1, 2)`, call `computeFaceNormals()`, add it to the scene, and reset the pending counter to 0 so the next vertex starts a new triangle. Keep the existing Leap-driven `createPoint()` path intact.\n\n4. **Proximity welding.** Before adding a new vertex, compare it against every distinct vertex already in the scene (excluding the point being added). If any is strictly closer than `proxVal` (180 units), reuse the nearest such vertex instead of creating a new one; on an exact distance tie, reuse the lowest index. `placeVertex` returns the reused index.\n\n5. **State log.** Expose `window.log_stat()` returning `{ vertexCount, triangleCount, pendingCount, lastVertex, lastTriangle }`: `vertexCount` = number of distinct vertices, `triangleCount` = number of triangle meshes created, `pendingCount` = vertices placed since the last completed triangle (0-2), `lastVertex` = `[x, y, z]` of the most recently used vertex rounded to 3 decimals (or `null`), `lastTriangle` = the three vertex indices of the most recent triangle (or `null`).\n\n6. **Reset.** Expose `window.resetScene()` that removes all created vertices and triangles and resets counters, after which `log_stat()` returns `{ vertexCount: 0, triangleCount: 0, pendingCount: 0, lastVertex: null, lastTriangle: null }`.",
+      "source_rationale": "The baseline (js/main.js) already implements a countPoints % 3 vertex state machine, a proximity() welding routine using strict < comparisons, and triangle construction via THREE.Face3(0,1,2). The task extends these observed mechanisms with a hardware-free input path and deterministic state logging, preserving the existing Leap flow and scene setup.",
+      "baseline_observations": [
+        "index.html loads js/main.js, which builds a Three.js scene with a PerspectiveCamera(60, ...) at (0, 1000, 2000) looking at the origin.",
+        "Vertex placement is driven only by Leap Motion frames: createPoint() reads the global activeFinger and cycles countPoints % 3 (A, B, C).",
+        "proximity(vect, val) returns the index of the nearest existing point strictly within proxVal (180), else false, using strict < comparisons.",
+        "createTriangle() builds a THREE.Geometry with three vertices and one THREE.Face3(0, 1, 2), calls computeFaceNormals(), and adds a Mesh with the blue MeshPhongMaterial.",
+        "There is no mouse/keyboard vertex-placement path, no state-logging function, and no reset function in the baseline."
+      ],
+      "candidate_inputs": [
+        "Frozen baseline of the okyp repo at commit 21b1fcce0ce6e2f7b66fb34108c9c62fecf63246: index.html, js/main.js, js/LeapCameraControls.js, js/OrbitControls.js, js/TrackballControls.js, js/Detector.js, and vendored lib/ (three.js build, leap.min.js).",
+        "A local static server serving the repo root; no Leap Motion hardware and no network access are required for the new path.",
+        "The evaluator drives the app via window.placeVertex, window.log_stat, window.resetScene, and a synthetic center click on the canvas."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "A click at the exact center of the canvas on a fresh load must resolve to world (0, 0, 0).",
+          "action": "Load the page fresh, dispatch a single click at the canvas center (width/2, height/2), then read window.log_stat().",
+          "expected": "A vertex is placed at world (0, 0, 0): log_stat().vertexCount === 1, pendingCount === 1, and lastVertex is approximately [0, 0, 0].",
+          "observation": "picking",
+          "tolerance": "+/-1.0 world units on each coordinate",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "After the third vertex, build a triangle mesh from the three vertices using `THREE.Face3(0, 1, 2)`, call `computeFaceNormals()`, add it to the scene",
+          "action": "Call window.resetScene(), then window.placeVertex(0,0,0), window.placeVertex(300,0,0), window.placeVertex(0,0,300), then read window.log_stat().",
+          "expected": "triangleCount === 1, vertexCount === 3, pendingCount === 0, lastTriangle === [0, 1, 2].",
+          "observation": "geometry",
+          "tolerance": "exact integer and array equality",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "build a triangle mesh from the three vertices using `THREE.Face3(0, 1, 2)`",
+          "action": "After the three placements in T02, inspect the most recently added triangle mesh in the scene and read its geometry vertices and face indices.",
+          "expected": "The mesh has exactly 3 vertices at (0,0,0), (300,0,0), (0,0,300) and one face with indices (0,1,2).",
+          "observation": "geometry",
+          "tolerance": "+/-0.01 world units on vertex positions; exact face indices",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "If any is strictly closer than `proxVal` (180 units), reuse the nearest such vertex instead of creating a new one",
+          "action": "After T02, call window.placeVertex(0,0,0) and read the return value and window.log_stat().",
+          "expected": "Returns 0 (welds to existing vertex 0); vertexCount stays 3, pendingCount === 1, lastVertex is approximately [0,0,0].",
+          "observation": "geometry",
+          "tolerance": "exact return value; +/-0.01 on lastVertex",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "on an exact distance tie, reuse the lowest index",
+          "action": "Call window.resetScene(), then placeVertex(0,0,0), placeVertex(200,0,0), placeVertex(0,0,400), then placeVertex(100,0,0); read the last return value and log_stat().",
+          "expected": "The fourth call returns 0 (equidistant 100 from vertices 0 and 1; lowest index wins); vertexCount === 3, triangleCount === 1, pendingCount === 1.",
+          "observation": "geometry",
+          "tolerance": "exact return value and counts",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "after which `log_stat()` returns `{ vertexCount: 0, triangleCount: 0, pendingCount: 0, lastVertex: null, lastTriangle: null }`",
+          "action": "After creating at least one triangle, call window.resetScene() and then window.log_stat().",
+          "expected": "log_stat() returns exactly { vertexCount: 0, triangleCount: 0, pendingCount: 0, lastVertex: null, lastTriangle: null }.",
+          "observation": "serialization",
+          "tolerance": "exact deep equality",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Serve the repo root over a local static server and open index.html in a headless-capable browser. Ensure the page initializes without a connected Leap device (guard Leap.loop or tolerate zero frames). For T01, dispatch a click at the canvas center and read window.log_stat(); the camera starts at (0,1000,2000) looking at the origin, so the center ray hits y=0 at (0,0,0). For T02-T05, drive placement through window.placeVertex and read return values plus window.log_stat(); verify the triangle mesh by inspecting the most recently added Mesh's geometry vertices and face indices. For T06, call window.resetScene() and deep-compare window.log_stat() to the empty-state object. All numeric expectations are derived from the stated welding rule (strict < 180, lowest-index tie-break) and the three-vertex cycle.",
+      "preparation_requirements": [
+        "Vendor lib/three.js/build/three.js at a revision exposing legacy THREE.Geometry/Face3, and lib/leap.min.js locally so index.html loads without network.",
+        "Remove or neutralize the Google Fonts, jQuery CDN, and Google Analytics script tags so the page runs fully offline.",
+        "Provide a headless-capable browser harness that can dispatch a click at the canvas center and read window.log_stat().",
+        "Ensure the app initializes and renders when no Leap Motion device is connected."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "The baseline's original flow requires Leap Motion hardware; the new path is specified to be hardware-free, but the Leap path itself is not exercised by the checks.",
+        "Exact pointer-picking results away from the canvas center depend on viewport aspect ratio and are not scored."
+      ],
+      "required_functions": [
+        {
+          "name": "placeVertex",
+          "signature": "window.placeVertex(x, y, z)",
+          "description": "Feeds world point (x,y,z) through the shared three-vertex state machine, applying proximity welding, and returns the integer index of the vertex used.",
+          "returns": "number"
+        },
+        {
+          "name": "log_stat",
+          "signature": "window.log_stat()",
+          "description": "Returns { vertexCount, triangleCount, pendingCount, lastVertex, lastTriangle } describing the current modeling state.",
+          "returns": "object"
+        },
+        {
+          "name": "resetScene",
+          "signature": "window.resetScene()",
+          "description": "Removes all created vertices and triangles and resets counters so log_stat() reports an empty state.",
+          "returns": "void"
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

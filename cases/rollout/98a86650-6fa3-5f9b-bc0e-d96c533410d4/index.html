@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Procedural 3D Paint-Layer Compositor with Blend Modes and Opacity</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 29 / 30</p><h1>Procedural 3D Paint-Layer Compositor with Blend Modes and Opacity</h1>
+<p><span class="badge">执行超时</span> <span class="badge">未评分</span></p>
+<p class="muted">尚无完整网页归档。</p><p><span class="unavailable">没有可用的作品网页</span></p>
+<h2>题目原文</h2><pre>Build a self-contained browser app (Three.js or equivalent, no network access) that simulates a Substance-style Paint effect: painting strokes onto a 3D mesh surface as stackable layers, each with a blend mode and an opacity control, and persisting the layer stack.
+
+Scene: a procedurally generated sphere of radius 1.0 centered at the origin, subdivided enough to look smooth (e.g., 64x64 segments), rendered with a neutral base material. Use a perspective camera at (0, 0, 3.5) looking at the origin. No external assets are provided; generate all geometry procedurally.
+
+Requirements:
+1. Painting: clicking on the sphere must raycast from the camera through the pointer, and if it hits the mesh, record a stroke point at the world-space hit position. A stroke is a sequence of points; render each stroke as a small colored disc (radius 0.05 world units) oriented to the surface normal at the hit point. Strokes belong to the currently selected layer.
+2. Layer stack: maintain an ordered list of paint layers, each with a name, a color (hex), a blend mode in {normal, multiply, add}, and an opacity in [0,1] defaulting to 1.0. Layers composite bottom-to-top; a layer&#x27;s effective contribution is its color scaled by its opacity, combined with the layers below per its blend mode. Provide UI to add a layer, select the active layer, change its blend mode and opacity, and delete a layer. Layer indices are 0-based: the first (bottom) layer is index 0 and the last (top) layer is index layerCount - 1.
+3. Determinism: expose window.log_stat() returning a JSON-serializable object with the layer count, the active layer index (0-based), and for each layer its name, blend mode, opacity, stroke count, and the world-space positions of its stroke points (as arrays of [x, y, z]). Expose window.goto_page(n) to select layer index n (clamped to the valid 0-based range [0, layerCount - 1]).
+4. Persistence: serialize the full layer stack (layers, their properties, and stroke point positions) to localStorage under key &#x27;paint-layers&#x27; on every change, and restore it on load. A &#x27;Reset&#x27; button clears storage and restores a single default layer named &#x27;Layer 1&#x27; with color #ff0000, blend mode normal, opacity 1.0, and zero strokes.
+5. Camera: allow orbit rotation of the camera around the origin with the mouse drag; painting must still raycast correctly after rotation.
+
+All numeric values above are exact; use them as specified.
+</pre>
+
+<p>来源：fubin substance · 类型：creation</p>
+<p class="muted">案例 ID：98a86650-6fa3-5f9b-bc0e-d96c533410d4</p>
+<details><summary>评分 未评分 · 展开五维评分和验收规则</summary>
+<p>运行：未评测 · 三维：未评测 · 必做：未评测</p>
+<p>本题没有有效的作品质量评分。未评分不等于 0 分。</p>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-5112d0b3ff1f&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T04&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;clicking on the sphere must raycast from the camera through the pointer, and if it hits the mesh, record a stroke point at the world-space hit position&quot;,
+      &quot;action&quot;: &quot;Simulate a pointer click at the screen center (where the sphere is) and read window.log_stat().&quot;,
+      &quot;expected&quot;: &quot;The active layer&#x27;s stroke count increases by 1 and the recorded stroke point position lies on the sphere surface (|p| approx 1.0). (Tolerance: radius within 0.02 of 1.0)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;an opacity in [0,1] defaulting to 1.0&quot;,
+      &quot;action&quot;: &quot;Add a new layer and read its opacity from window.log_stat().&quot;,
+      &quot;expected&quot;: &quot;The new layer&#x27;s opacity equals 1.0 by default. (Tolerance: exact 1.0)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;a blend mode in {normal, multiply, add}&quot;,
+      &quot;action&quot;: &quot;Set the active layer&#x27;s blend mode to &#x27;multiply&#x27; and read window.log_stat().&quot;,
+      &quot;expected&quot;: &quot;The reported blend mode for that layer is &#x27;multiply&#x27;. (Tolerance: exact string match)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;serialize the full layer stack (layers, their properties, and stroke point positions) to localStorage under key &#x27;paint-layers&#x27;&quot;,
+      &quot;action&quot;: &quot;Paint a stroke, then reload the page and read window.log_stat().&quot;,
+      &quot;expected&quot;: &quot;The layer count, blend modes, opacities, stroke counts, and stroke point positions match the pre-reload state. (Tolerance: exact match on counts, properties, and positions)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;A &#x27;Reset&#x27; button clears storage and restores a single default layer named &#x27;Layer 1&#x27; with color #ff0000, blend mode normal, opacity 1.0, and zero strokes.&quot;,
+      &quot;action&quot;: &quot;Click Reset and read window.log_stat().&quot;,
+      &quot;expected&quot;: &quot;Exactly one layer named &#x27;Layer 1&#x27;, blend mode &#x27;normal&#x27;, opacity 1.0, zero strokes. (Tolerance: exact match)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T06&quot;,
+      &quot;requirement&quot;: &quot;Expose window.goto_page(n) to select layer index n (clamped to the valid 0-based range [0, layerCount - 1]).&quot;,
+      &quot;action&quot;: &quot;Call window.goto_page(99) with 2 layers present and read the active layer index.&quot;,
+      &quot;expected&quot;: &quot;The active layer index is clamped to the last valid 0-based index (1). (Tolerance: exact integer)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T07&quot;,
+      &quot;requirement&quot;: &quot;allow orbit rotation of the camera around the origin with the mouse drag; painting must still raycast correctly after rotation&quot;,
+      &quot;action&quot;: &quot;Drag to rotate the camera, then click the sphere center and read window.log_stat().&quot;,
+      &quot;expected&quot;: &quot;A new stroke point is recorded whose position lies on the sphere surface after rotation. (Tolerance: radius within 0.02 of 1.0)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;,
+        &quot;T07&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;,
+        &quot;T06&quot;,
+        &quot;T07&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reuse the globe and add a surface pin</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 10 / 30</p><h1>Reuse the globe and add a surface pin</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">70/100</span></p>
+<p class="muted">静态预览存在限制，可能需要构建或本地服务；源码已提供。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-github100-rollouts/editing-3f70545fcbdf/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>Hey, the layer buttons on the little Three.js globe are driving me nuts: every click seems to stack another canvas and spin loop, so the page gets heavier and the globe spins like crazy. Can you make the layer switch reuse the globe that’s already there instead of building a new one? The layer switch must reuse the same globe and Earth mesh instance, keep exactly one canvas, and not start another requestAnimationFrame loop; the texture should just swap on the existing Earth sphere, comparing texture URLs after normalizing them to absolute URLs. The old controls (drag to spin, wheel/arrow zoom) should keep working: wheel/arrow zoom still changes camera distance within [350, 1000], drag changes rotation by more than 0.01 rad, and auto-spin resumes after release.
+
+While you’re in there, I’d love a small pin sitting right on the surface on the Earth&#x27;s local +X side at the equator, attached to the Earth so it turns with the globe. Parent it to the Earth mesh and place it at local (200, 0, 0), within 1 unit on each axis; a little sphere is fine, just make it clearly visible and name it `surfacePin`. After about 1 second of auto-rotation, its world position should change by more than 0.1 units while its local position stays (200,0,0) within 0.01. Please also expose a tiny `window.globeState()` helper that returns `{ canvasCount, layer, pinWorld }` — how many canvases are alive, which layer is selected, and the pin’s world position — so I can check it from the console. It should report canvasCount === 1, layer exactly the selected layer name, and pinWorld as a 3-number array within 0.5 units of the pin&#x27;s live world position. For a concrete check, selecting the &#x27;Cloud Fraction&#x27; layer should leave canvasCount at 1 and make layer exactly &#x27;Cloud Fraction&#x27;.
+</pre>
+
+<p>来源：github umangbhalodiya/ThreeJs-3d-Globe · 类型：editing</p>
+<p class="muted">案例 ID：476eb832-c856-5bf2-94a3-334ef97ba9d2</p>
+<details><summary>评分 70/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>3/4</td><td>The central requested flows are delivered: layer changes reuse the same globe and Earth mesh, retain one canvas and RAF loop, swap the normalized texture, and keep drag/auto-spin functional. The pin and globeState contract also pass. Camera zoom&#x27;s distance contract could not be verified, and the required pin is nearly indistinguishable visually, leaving a substantial visual/control gap.</td></tr><tr><td>交互体验</td><td>2/4</td><td>Layer selection and repeated switching provide clear texture and highlight feedback, and drag plus resumed spin work. However, keyboard focus never reached a layer icon; zoom produced no observable, verifiable feedback; and the faint pin does not clearly communicate the requested surface-attachment feature through normal viewing.</td></tr><tr><td>三维表现</td><td>3/4</td><td>The Earth sphere, depth rim, mapped surface, and pin placement are geometrically coherent. Across multiple views the pin&#x27;s world position rotates around the radius-200 equator while its local transform remains fixed. The major visual gap is that the tiny orange pin is hard to see against the changing global textures.</td></tr><tr><td>实现稳定性</td><td>3/4</td><td>Repeated desktop and mobile layer switches, drag, and reloads remained usable with exactly one canvas. Network requests returned 200 and no application errors appeared. Local issues remain: mobile clips and overlays the globe, icons lack keyboard focus, and the RAF observed here advanced at roughly 10-21 callbacks per second with draw-step clustering, creating selectable, action-dependent visual steps despite a single chain.</td></tr><tr><td>视觉设计</td><td>3/4</td><td>The visualization has a coherent presentation: high-contrast scientific textures, a luminous atmospheric rim, and a compact icon rail. Layer states are visually distinct, but the almost invisible pin weakens the requested detail and mobile framing is clipped.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;editing-3f70545fcbdf&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;The layer switch must reuse the same globe and Earth mesh instance, keep exactly one canvas, and not start another requestAnimationFrame loop; the texture should just swap on the existing Earth sphere, comparing texture URLs after normalizing them to absolute URLs.&quot;,
+      &quot;action&quot;: &quot;Instrument requestAnimationFrame to count scheduled callbacks, record the live DAT.Globe and Earth mesh identities plus canvas count and Earth texture URL, click the &#x27;Cloud Fraction&#x27; layer icon, wait 500 ms, then re-check all values.&quot;,
+      &quot;expected&quot;: &quot;The same DAT.Globe and Earth mesh instances remain, canvas count stays 1, no additional requestAnimationFrame loop is started, and the Earth material&#x27;s texture URL, normalized to absolute form, equals the Cloud Fraction textureImg normalized to absolute form. (Tolerance: exact instance identity; canvas count exactly 1; exactly one recurring RAF chain; normalized texture URLs must match exactly)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;a small pin sitting right on the surface on the Earth&#x27;s local +X side at the equator&quot;,
+      &quot;action&quot;: &quot;Traverse the live scene for an object named surfacePin; read its parent and local position.&quot;,
+      &quot;expected&quot;: &quot;surfacePin is a child of the Earth mesh and its local position is (200, 0, 0) within 1 unit on each axis, i.e. on the local +X equator at radius 200. (Tolerance: ±1.0 unit on each axis)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;attached to the Earth so it turns with the globe&quot;,
+      &quot;action&quot;: &quot;Read surfacePin&#x27;s world position, let the globe auto-rotate for about 1 second, then read it again.&quot;,
+      &quot;expected&quot;: &quot;The pin&#x27;s world position changes by more than 0.1 units as the Earth rotates while its local position stays (200,0,0) within 0.01; it is parented to the Earth mesh, not the scene root. (Tolerance: world position changes by more than 0.1 units; local position unchanged within 0.01)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;returns `{ canvasCount, layer, pinWorld }`&quot;,
+      &quot;action&quot;: &quot;Call window.globeState() after selecting the &#x27;Cloud Fraction&#x27; layer.&quot;,
+      &quot;expected&quot;: &quot;Returns an object with canvasCount === 1, layer === &#x27;Cloud Fraction&#x27;, and pinWorld as a 3-number array within 0.5 units of the pin&#x27;s live world position. (Tolerance: exact layer string; canvasCount exactly 1; pinWorld components within 0.5 units of the scene value)&quot;,
+      &quot;dimension&quot;: &quot;stability&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;The old controls (drag to spin, wheel/arrow zoom) should keep working&quot;,
+      &quot;action&quot;: &quot;Simulate a wheel zoom, an arrow-key zoom, and a drag on the globe, then release; inspect camera distance and rotation.&quot;,
+      &quot;expected&quot;: &quot;Wheel/arrow zoom still changes camera distance within [350, 1000]; drag still changes rotation by more than 0.01 rad and auto-spin resumes after release. (Tolerance: distance stays within [350, 1000]; rotation changes by more than 0.01 rad)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ],
+  &quot;required_functions&quot;: [
+    {
+      &quot;name&quot;: &quot;globeState&quot;,
+      &quot;signature&quot;: &quot;window.globeState(): { canvasCount: number, layer: string, pinWorld: [number, number, number] }&quot;,
+      &quot;description&quot;: &quot;Returns the number of live renderer canvases, the selected layer name, and the surfacePin world position.&quot;,
+      &quot;returns&quot;: &quot;{ canvasCount: number, layer: string, pinWorld: [number, number, number] }&quot;
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

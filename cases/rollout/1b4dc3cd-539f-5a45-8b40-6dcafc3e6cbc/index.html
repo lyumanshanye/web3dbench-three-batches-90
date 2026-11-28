@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spiral-Free Tubular Retopology with Guide Curves</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 16 / 30</p><h1>Spiral-Free Tubular Retopology with Guide Curves</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">76.2/100</span></p>
+<p class="muted">静态预览加载检查通过；功能评分另列。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-8eb514309b9a/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>I&#x27;ve been fighting ZRemesher spirals on a character&#x27;s arm and want a little browser toy that shows the problem and the fix. Build a Three.js scene with a tubular limb (a bent cylinder, like an arm) that has visible edge loops running around it. Somewhere along the tube, show a spiral defect: instead of clean rings, the loop winds around and drifts along the tube axis, and I want to be able to see that clearly (highlight the spiral edges in a different color from the normal rings).
+
+Then let me fix it the way the docs describe: I click on the tube to drop points that form a closed guide curve around the limb, and there&#x27;s a Curve Strength slider from 0 to 100. When I push it to 100, the spiral should be replaced by a clean edge loop right where my guide curve sits, and the spiral highlight should disappear. Below 100 it should stay spiral-y. I&#x27;d also like a small readout telling me whether the current topology is clean or has a spiral, and a reset button to go back to the broken state.
+
+Keep it all procedural, no external models, and make sure I can orbit around the arm to check the loops from different angles.
+</pre>
+
+<p>来源：fubin zbrush · 类型：creation</p>
+<p class="muted">案例 ID：1b4dc3cd-539f-5a45-8b40-6dcafc3e6cbc</p>
+<details><summary>评分 76.2/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：FAIL</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>3/4</td><td>The requested toy, spiral defect, highlight, guide curve, strength slider, readout, reset, and orbit flow are present, and the repair works when a closed guide is achieved. The specific omission is reliable point placement and strict adherence to the seven-point closure contract.</td></tr><tr><td>交互体验</td><td>2/4</td><td>Individual controls react meaningfully and a single repair sequence works, but the required placement sequence and repeat/recovery flow are unreliable: repeated clicks often add no points after about four, and the closure count can overshoot.</td></tr><tr><td>三维表现</td><td>4/4</td><td>The bent arm reads clearly as a tubular limb, with convincing surface depth, occlusion, lighting, and edge-loop flow. Orbit views remain coherent, 60% preserves the spiral, and 100% creates a clean circumferential ring at the guide location.</td></tr><tr><td>实现稳定性</td><td>2/4</td><td>The page loads and its main desktop state remains usable, but repeat guide placement frequently stops advancing without a visible error, and the narrow layout substantially obstructs the task view. No blocking resource failure occurred.</td></tr><tr><td>视觉设计</td><td>3/4</td><td>The technical lab treatment, typography, legend, status colors, and 3D material form a coherent whole. The primary weakness is mobile composition, where the overlay hides much of the subject and its spiral zone.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-8eb514309b9a&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;,
+    &quot;T03&quot;,
+    &quot;T04&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;Build a Three.js scene with a tubular limb (a bent cylinder, like an arm) that has visible edge loops running around it.&quot;,
+      &quot;action&quot;: &quot;Load the page and inspect the scene graph for a tubular mesh with ring edge loops.&quot;,
+      &quot;expected&quot;: &quot;A tube-like mesh exists with multiple ring loops distributed along its length.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;highlight the spiral edges in a different color from the normal rings&quot;,
+      &quot;action&quot;: &quot;Inspect the initial (broken) state for a highlighted spiral segment distinct from normal ring loops.&quot;,
+      &quot;expected&quot;: &quot;A subset of edges is rendered in a distinct highlight color and winds around and along the tube axis.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;I click on the tube to drop points that form a closed guide curve around the limb&quot;,
+      &quot;action&quot;: &quot;Click several points on the tube surface to place guide points and close the curve.&quot;,
+      &quot;expected&quot;: &quot;A closed guide curve is created on the tube surface from the clicked points.&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;When I push it to 100, the spiral should be replaced by a clean edge loop right where my guide curve sits, and the spiral highlight should disappear.&quot;,
+      &quot;action&quot;: &quot;Set Curve Strength to 100 with a closed guide curve present and re-inspect topology.&quot;,
+      &quot;expected&quot;: &quot;The spiral highlight is gone and a clean ring edge loop appears at the guide location.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;a small readout telling me whether the current topology is clean or has a spiral, and a reset button to go back to the broken state&quot;,
+      &quot;action&quot;: &quot;Read the status readout before and after repair, then press reset.&quot;,
+      &quot;expected&quot;: &quot;Readout reports spiral in the broken state and clean after repair; reset restores the spiral state.&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

@@ -1,0 +1,163 @@
+{
+  "group": "rollout",
+  "number": 19,
+  "id": "a5b4c12f-a82c-56c6-82db-74547d42e686",
+  "title": "Rebuild a DeepCAD rectangular extrusion from a local CAD JSON record",
+  "instruction": "I've got this little CAD record from a dataset and I'd love to actually see the part it describes in the browser. The file is at ./fixtures/00359897.json and it's a JSON dump of a sketch plus an extrude. Can you build a small Three.js page that reads that file and turns it into a real 3D solid I can spin around with the mouse?\n\nFrom what I can tell, the sketch is basically a rectangle (roughly 0.0381 by 0.0351 in the sketch plane) and the extrude pushes it out by about 0.0254. I want the actual numbers to come from the JSON, not be hardcoded, so if the file changed the shape would follow. The extrude goes along the sketch-plane normal, so the 0.0381 by 0.03508785 footprint lies in the sketch plane and the 0.0254 depth runs along that normal. Please make the solid a proper closed box, not just a flat plane, and give it a simple material and a light so it's clearly visible. Frame the camera so the whole part fits nicely on load, and let me orbit/zoom with the mouse.\n\nOne extra thing: the record also has a second sketch that's just an empty plane sitting off to the side with its own little transform. Show that as a thin translucent plane so I can see where it is relative to the solid, but don't let it become part of the solid.\n\nFinally, I'd like a tiny bit of feedback in the page: show the computed bounding box size of the solid somewhere on screen, and add a button that resets the camera back to the starting view. Keep it all offline, no external assets.\n",
+  "type": "creation",
+  "source": "deepcad",
+  "cohort": "fubin",
+  "status": "网页生成完成",
+  "grade": {
+    "Q_human": null,
+    "Q_vlm": 86.2,
+    "browser_calls": 38,
+    "end_to_end_Q_vlm": 86.2,
+    "full_task_pass": true,
+    "infra_status": "NORMAL",
+    "must_status": "PASS",
+    "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+    "quality": {
+      "instruction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-02-058Z.jpeg",
+          "evidence/page-2026-11-27T19-28-27-481Z.jpeg"
+        ],
+        "reason": "All stated requirements delivered coherently: fixture-driven rectangular solid, translucent empty sketch plane, bounding-box readout, reset button, camera framing, orbit/zoom, offline local resources.",
+        "score": 4
+      },
+      "interaction": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-07-739Z.jpeg",
+          "evidence/page-2026-11-27T19-29-05-337Z.jpeg",
+          "evidence/page-2026-11-27T19-28-55-616Z.jpeg"
+        ],
+        "reason": "Orbit, zoom, and reset work and remain reliable across repeats, reload and mobile; every advertised control responds with meaningful scene change and recovery is exact.",
+        "score": 4
+      },
+      "spatial": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-02-058Z.jpeg",
+          "evidence/page-2026-11-27T19-28-19-794Z.jpeg"
+        ],
+        "reason": "Shapes, position of the offset plane, lighting, depth and occlusion are coherent in all tested views; minor local defects are a faint face shading seam and an unverified axis mapping for the 0.0254 extrude direction.",
+        "score": 3
+      },
+      "stability": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-30-474Z.jpeg",
+          "evidence/page-2026-11-27T19-28-45-782Z.jpeg",
+          "evidence/page-2026-11-27T19-29-10-110Z.jpeg"
+        ],
+        "reason": "Reliable desktop and reloaded-mobile flows, no resource failures besides favicon 404; local non-blocking issue is the initial post-resize mobile framing overflow and legend/HUD overlap.",
+        "score": 3
+      },
+      "visual": {
+        "evidence": [
+          "evidence/page-2026-11-27T19-28-02-058Z.jpeg",
+          "evidence/element-2026-11-27T19-28-35-952Z.jpeg"
+        ],
+        "reason": "Desktop composition, typography, color and 3D form a coherent expression; local issue is the legend overlapping the HUD card on mobile.",
+        "score": 3
+      }
+    },
+    "quality_status": "PENDING",
+    "runtime_and_3d_valid": true,
+    "runtime_status": "PASS",
+    "scene_status": "PASS",
+    "verified_images": 12
+  },
+  "specific_rubric": {
+    "version": "3.0",
+    "task": "creation-4b1d85bf6258",
+    "task_type": "constrained",
+    "must_assertions": [
+      "T01",
+      "T02"
+    ],
+    "criteria": [
+      {
+        "id": "T01",
+        "requirement": "The extrude goes along the sketch-plane normal, so the 0.0381 by 0.03508785 footprint lies in the sketch plane and the 0.0254 depth runs along that normal.",
+        "action": "Load the page, then inspect the solid's geometry dimensions and confirm they match the profile extents and extrude distance parsed from the fixture, with depth measured along the sketch-plane normal.",
+        "expected": "Solid footprint is 0.0381 by 0.03508785 in the sketch plane and 0.0254 along the sketch-plane normal (extrude direction), derived from the fixture values. (Tolerance: ±0.0005 model units)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T02",
+        "requirement": "Please make the solid a proper closed box, not just a flat plane",
+        "action": "Inspect the solid mesh for a closed, non-degenerate volume (e.g., via bounding box volume and face count).",
+        "expected": "A single closed box mesh with non-zero volume and no open/flat-only geometry.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T03",
+        "requirement": "Show that as a thin translucent plane so I can see where it is relative to the solid",
+        "action": "Inspect the scene graph for a separate translucent plane object positioned at the second sketch's transform origin.",
+        "expected": "A distinct translucent plane object exists, is not merged into the solid, and is positioned near (0.01905, -0.0254, 0.01754392). (Tolerance: ±0.001 model units)",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T04",
+        "requirement": "Frame the camera so the whole part fits nicely on load",
+        "action": "On initial load, check that the solid's bounding box projects fully within the viewport.",
+        "expected": "The entire solid is visible within the camera frustum on load.",
+        "dimension": "spatial"
+      },
+      {
+        "id": "T05",
+        "requirement": "add a button that resets the camera back to the starting view",
+        "action": "Orbit/zoom the camera, then click the reset button and compare camera position to the initial view.",
+        "expected": "Camera returns to its initial position and orientation after clicking reset. (Tolerance: ±0.001 model units)",
+        "dimension": "spatial"
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S01",
+        "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+        "criteria": [
+          "G01",
+          "G02",
+          "T01",
+          "T02"
+        ]
+      },
+      {
+        "id": "S02",
+        "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+        "criteria": [
+          "G03",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S03",
+        "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+        "criteria": [
+          "G04",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "id": "S04",
+        "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+        "criteria": [
+          "G05"
+        ]
+      }
+    ]
+  },
+  "common_rubric": null,
+  "preview_url": "https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-4b1d85bf6258/site/index.html",
+  "preview_note": "静态预览加载检查通过；功能评分另列。",
+  "source_url": "https://github.com/rundiwu/DeepCAD",
+  "author_origin": "Web3DBench-fubin-seed100-20261127/dev/run/generation/samples/creation-4b1d85bf6258/result.json",
+  "author_status": "draft"
+}

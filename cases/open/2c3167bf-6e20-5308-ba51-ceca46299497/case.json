@@ -1,0 +1,19 @@
+{
+  "group": "open",
+  "number": 3,
+  "id": "2c3167bf-6e20-5308-ba51-ceca46299497",
+  "title": "Clockwork Menagerie Expo",
+  "instruction": "Create a Three.js showcase for a traveling exposition of impossible clockwork beasts. Visitors meet a chrome rhino, a ticking moth, and a wind-up kraken presented on vivid pedestals under hard spotlight. Hovering a creature should trigger a short mechanical animation and reveal its maker's biography in a punchy editorial panel. Aim for a bright, graphic, almost comic-book museum identity with crisp edges and confident typography.\n",
+  "type": "creation",
+  "source": "独立开放题生成器，无源仓库约束",
+  "status": "已回收归档 · worker completed",
+  "worker_status": "completed",
+  "grade": null,
+  "specific_rubric": null,
+  "archive_sha256": "43f27ed34668f09e22b3c240bc7418bd77338873fd95f0e69cef9e3e156883bf",
+  "preview_url": "open/2c3167bf-6e20-5308-ba51-ceca46299497/site/index.html",
+  "preview_bytes": 729325,
+  "preview_note": "归档静态构建预览；仅调整托管资源路径，未修改作品逻辑。尚未逐项验收。",
+  "instruction_zh": "为一场不可能的钟表机械兽巡回展览创建一个Three.js展示页。访客会遇见铬合金犀牛、滴答作响的飞蛾和上发条的海怪，它们陈列在鲜艳基座上，处于硬光聚光下。悬停一只生物会触发一段短促的机械动画，并在醒目的编辑式面板中展示其制造者的传记。目标是一种明亮、图形化、近乎漫画书的博物馆气质，边缘锐利、字体自信。\n",
+  "thumbnail": "thumbnails/2c3167bf-6e20-5308-ba51-ceca46299497.jpg"
+}

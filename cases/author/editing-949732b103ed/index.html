@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deterministic fixed-timestep animation timeline and orbiting markers for Hellscape</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">① 新管线造题草稿 · 19 / 30</p><h1>Deterministic fixed-timestep animation timeline and orbiting markers for Hellscape</h1>
+<p><span class="badge">造题草稿 · 未接该次草稿的 rollout</span> <span class="badge">未评分</span></p>
+<p class="muted">这批是 400 请求试跑中的草稿，不存在对应的已生成网页。</p><p><span class="unavailable">没有可用的作品网页</span></p>
+<h2>题目原文</h2><pre>Extend the existing Hellscape three.js game (served from the repository root; `index.html` boots `js/main.js`, which constructs `js/SceneManager.js`) with a deterministic, fixed-timestep animation timeline and a scripted ring of orbiting markers. Keep the current gameplay, controls, and scene subjects working; only add the behavior described below.
+
+1. Fixed-timestep clock. In `SceneManager`, stop passing the raw `clock.getElapsedTime()` value to scene subjects and instead pass an accumulated animation time `animTime`. Use a fixed step `STEP = 1/60` seconds: each frame read the real delta with `clock.getDelta()`, add it to an accumulator, and while the accumulator is ≥ `STEP`, subtract `STEP`, add `STEP` to `animTime`, and increment a `frameCount` counter. Run at most 5 fixed steps per rendered frame (drop any excess). Every scene subject&#x27;s `update()` must receive `animTime`. Existing subject behavior must be unchanged otherwise.
+
+2. Orbit markers. Add a new scene subject in `js/sceneSubjects/OrbitMarkers.js` and load it from `index.html` with a `&lt;script&gt;` tag placed after the other scene-subject scripts and before `js/SceneManager.js`. It creates 8 `THREE.Mesh` objects using `THREE.SphereGeometry(0.4, 16, 12)`, names them `orbitMarker_0` through `orbitMarker_7`, and adds them to the scene. For marker index `i` (0–7) at animation time `t` (seconds):
+   - `angle = 2π·t/8 + i·π/4`
+   - `x = 12·cos(angle)`, `z = 12·sin(angle)`
+   - `y = 6 + 1.5·sin(2π·t/4 + i·π/4)`
+
+3. Debug state hook. Expose `window.log_stat()` returning a JSON string with keys `animTime` (number), `frameCount` (integer), `markers` (array of 8 objects `{id, x, y, z}` in index order), `camera` (`{x, y, z}`), and `orbit` (boolean). Round every numeric coordinate to 3 decimals.
+
+4. Time jump hook. Expose `window.set_anim_time(t)` that sets `animTime = t`, sets `frameCount = Math.round(t / STEP)`, immediately recomputes every marker transform and the camera for the new time, and returns nothing.
+
+5. Camera orbit. Pressing the `o` key toggles an orbit camera, off by default. When on, each update sets the camera position to `(18·cos(2π·animTime/12), 10, 18·sin(2π·animTime/12))` and calls `camera.lookAt(0, 0, 0)`. When toggled off, restore the camera&#x27;s startup position and quaternion (capture them when the camera is built). `log_stat().orbit` must reflect the current state.
+
+Do not add network requests, external assets, or new libraries; use the vendored three.js r94 already in `js/libs/`.</pre>
+
+<p>来源： ZentiNext/GameProject · 类型：editing</p>
+<p class="muted">案例 ID：editing-949732b103ed</p>
+<details><summary>评分 未评分 · 展开五维评分和验收规则</summary>
+<p>运行：未评测 · 三维：未评测 · 必做：未评测</p>
+<p>本题没有有效的作品质量评分。未评分不等于 0 分。</p>
+<details><summary>Specific rubric / 具体检查项</summary><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;sets `animTime = t`, sets `frameCount = Math.round(t / STEP)`&quot;,
+    &quot;action&quot;: &quot;Call window.set_anim_time(1.0), then parse the JSON returned by window.log_stat().&quot;,
+    &quot;expected&quot;: &quot;animTime equals 1.0 and frameCount equals 60.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;exact (0)&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;while the accumulator is ≥ `STEP`, subtract `STEP`, add `STEP` to `animTime`, and increment a `frameCount` counter&quot;,
+    &quot;action&quot;: &quot;Load the page, let it render for at least 0.5 s, then parse window.log_stat().&quot;,
+    &quot;expected&quot;: &quot;animTime &gt; 0 and |frameCount − animTime·60| ≤ 1, i.e. time advances only in whole 1/60 s steps.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;frameCount within ±1 of animTime*60&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;names them `orbitMarker_0` through `orbitMarker_7`&quot;,
+    &quot;action&quot;: &quot;Call window.set_anim_time(0) and inspect the markers array in window.log_stat().&quot;,
+    &quot;expected&quot;: &quot;Exactly 8 markers with ids orbitMarker_0 through orbitMarker_7 in index order.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;count exact; radius ±0.001 if geometry is inspected&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;`x = 12·cos(angle)`, `z = 12·sin(angle)`&quot;,
+    &quot;action&quot;: &quot;Call window.set_anim_time(0) and read the markers array from window.log_stat().&quot;,
+    &quot;expected&quot;: &quot;marker 0 at (12, 6, 0), marker 2 at (0, 7.5, 12), marker 6 at (0, 4.5, -12).&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 per coordinate&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;`y = 6 + 1.5·sin(2π·t/4 + i·π/4)`&quot;,
+    &quot;action&quot;: &quot;Call window.set_anim_time(2) and read the markers array from window.log_stat().&quot;,
+    &quot;expected&quot;: &quot;marker 0 at (0, 6, 12) and marker 6 at (12, 7.5, 0).&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 per coordinate&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;sets the camera position to `(18·cos(2π·animTime/12), 10, 18·sin(2π·animTime/12))`&quot;,
+    &quot;action&quot;: &quot;Dispatch a keydown for &#x27;o&#x27;, call window.set_anim_time(3), then read camera and orbit from window.log_stat().&quot;,
+    &quot;expected&quot;: &quot;orbit is true and camera is at (0, 10, 18).&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 per coordinate&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;restore the camera&#x27;s startup position and quaternion (capture them when the camera is built)&quot;,
+    &quot;action&quot;: &quot;Record camera from log_stat() before toggling, press &#x27;o&#x27; twice, then read camera again.&quot;,
+    &quot;expected&quot;: &quot;After the second toggle, orbit is false and the camera position matches the recorded startup position.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.001 per coordinate&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

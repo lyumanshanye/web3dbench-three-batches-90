@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Split-to-Instances Grid: Group Faces by Integer ID and Instance Them</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#172033;font:15px/1.65 system-ui,-apple-system,sans-serif}header,footer{max-width:1400px;margin:auto;padding:36px 28px}h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0}h2{font-size:22px}h3{font-size:19px;line-height:1.4;margin:14px 0}a{color:#1f56b4;text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#617089}.lead{font-size:18px;color:#52617a}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.flow>div{background:#e9edf5;border-left:3px solid #4765a0;padding:18px;border-radius:8px}.flow p{font-size:13px;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}button,input{font:inherit;border:1px solid #d0d7e3;border-radius:8px;padding:10px 16px;background:white}button{cursor:pointer}.active{background:#183a76;color:white;border-color:#183a76}input{flex:1;min-width:180px}.grid{max-width:1400px;margin:auto;padding:0 28px 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{background:white;border:1px solid #e0e5ec;border-radius:12px;padding:22px;display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}.excerpt{font-size:13px;color:#52617a;flex:1;overflow-wrap:anywhere}.state{font-size:12px;background:#edf1f6;border-radius:6px;padding:6px 9px}.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}.score{font-size:20px;font-weight:700;color:#263d63}.button{display:inline-block;padding:9px 14px;background:#eaf0ff;border-radius:7px;font-weight:650;font-size:13px}.unavailable,.muted{font-size:13px;color:#6c7788}.case{max-width:1080px;margin:0 auto 50px;padding:32px;background:white;border-radius:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;background:#f4f6fa;padding:20px;border-radius:8px;max-height:640px;overflow:auto}details{margin:16px 0;padding:14px;border:1px solid #dce2ec;border-radius:8px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dce2ec;padding:10px;text-align:left;vertical-align:top}.badge{display:inline-block;background:#edf2fa;padding:5px 12px;border-radius:6px;margin-right:8px}footer{font-size:13px;color:#617089}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.grid,.flow{grid-template-columns:1fr}header,footer{padding:24px 16px}.grid{padding:0 16px}.case{padding:20px;border-radius:0}nav input{width:100%}}.thumbnail{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid #e0e5ec}</style></head><body><header><a href="/web3dbench-three-batches-90/">← 返回 90 题总览</a></header><main class="case"><p class="eyebrow">② 两路 200 题实验 · 23 / 30</p><h1>Split-to-Instances Grid: Group Faces by Integer ID and Instance Them</h1>
+<p><span class="badge">网页生成完成</span> <span class="badge">91.2/100</span></p>
+<p class="muted">静态预览加载检查通过；功能评分另列。</p><p><a class="button" href="https://lyumanshanye.github.io/web3dbench-fubin100-rollouts/creation-7922e4c0d6d6/site/index.html" target="_blank" rel="noopener">打开实际作品 ↗</a></p>
+<h2>题目原文</h2><pre>I&#x27;ve been reading about Blender&#x27;s &quot;Split to Instances&quot; node and I&#x27;d love a little Three.js playground that does the same thing, but with a plain grid instead of a Voronoi texture so I can actually see what&#x27;s going on.
+
+Here&#x27;s the idea: build a flat grid of square faces in the XY plane (Z = 0), say 20 by 20 cells, each cell 1 unit wide, centered on the origin. Give every face an integer group ID from a small inline table I can edit (a JSON array of 400 numbers, row-major, values 0 to 5). Then, just like the node, all faces with the same ID should be pulled together into one group and shown as a single instance of that group&#x27;s merged geometry — so I should end up with one instance per distinct ID that actually appears.
+
+Each instance should be lifted off the plane by a Z offset that depends only on its group ID (something like id * 0.5), so the groups visibly separate into layers. I&#x27;d also like a simple domain switch: when it&#x27;s set to &quot;face&quot; I get the grouping above, and when I set it to &quot;point&quot; the grid&#x27;s vertices get grouped by the same ID table read at their cell instead, and the faces themselves disappear from the output.
+
+Please let me click an instance to select it and show its group ID and how many faces it contains, and add a reset button that puts everything back to the initial state. A small on-screen readout of the instance count would be great too. Keep it all deterministic so the same table always gives the same result.
+</pre>
+
+<p>来源：fubin blender · 类型：creation</p>
+<p class="muted">案例 ID：c7fd57a5-97b3-5e0f-9d51-b4200b8f6a77</p>
+<details><summary>评分 91.2/100 · 展开五维评分和验收规则</summary>
+<p>运行：PASS · 三维：PASS · 必做：PASS</p>
+<table><tr><th>维度</th><th>得分</th><th>理由（原文）</th></tr><tr><td>指令完成度</td><td>4/4</td><td>All stated requirements delivered: 20x20 XY grid, editable 400-value JSON table, one merged instance per distinct ID, id*0.5 lift, Face/Point domain switch with faces hidden in Point, click selection with ID and face count, instance count readout, deterministic reset.</td></tr><tr><td>交互体验</td><td>4/4</td><td>Selection, domain toggle, apply, invalid-input error with state preserved, reset, repeat/reload and keyboard activation all work reliably with clear feedback on desktop and mobile.</td></tr><tr><td>三维表现</td><td>3/4</td><td>Merged geometry, membership and Z offsets are correct, but the 0.5-unit layers are mostly coplanar and visually subtle at the default camera, so spatial separation reads weakly; no major errors appear on orbit.</td></tr><tr><td>实现稳定性</td><td>4/4</td><td>Loaded repeatedly without console errors or failed resources; desktop and mobile layouts usable, lower controls reachable, repeated domain/reset/apply flows stable.</td></tr><tr><td>视觉设计</td><td>4/4</td><td>Coherent dark technical aesthetic with pastel groups, legible type, clear hierarchy and responsive panel arrangement; selected-state tinting and info panel improve understanding.</td></tr></table>
+<details><summary>Specific rubric / 具体检查项</summary><pre>{
+  &quot;version&quot;: &quot;3.0&quot;,
+  &quot;task&quot;: &quot;creation-7922e4c0d6d6&quot;,
+  &quot;task_type&quot;: &quot;constrained&quot;,
+  &quot;must_assertions&quot;: [
+    &quot;T01&quot;,
+    &quot;T02&quot;
+  ],
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;T01&quot;,
+      &quot;requirement&quot;: &quot;all faces with the same ID should be pulled together into one group and shown as a single instance of that group&#x27;s merged geometry&quot;,
+      &quot;action&quot;: &quot;Load the page with the default ID table and count the rendered instance objects and their face membership.&quot;,
+      &quot;expected&quot;: &quot;Exactly one instance per distinct ID present in the table, and each instance&#x27;s merged geometry contains exactly the faces whose ID matches that group. (Tolerance: exact count match; face membership exact)&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T02&quot;,
+      &quot;requirement&quot;: &quot;Each instance should be lifted off the plane by a Z offset that depends only on its group ID (something like id * 0.5)&quot;,
+      &quot;action&quot;: &quot;Inspect each instance&#x27;s world Z position after load.&quot;,
+      &quot;expected&quot;: &quot;Instance for group id g sits at Z = g * 0.5 (within tolerance) and all faces within it share that Z.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T03&quot;,
+      &quot;requirement&quot;: &quot;when I set it to \&quot;point\&quot; the grid&#x27;s vertices get grouped by the same ID table read at their cell instead, and the faces themselves disappear from the output&quot;,
+      &quot;action&quot;: &quot;Switch the domain control to \&quot;point\&quot; and inspect the scene.&quot;,
+      &quot;expected&quot;: &quot;No face meshes remain; vertices are grouped by the ID of their owning cell and rendered as point/vertex instances.&quot;,
+      &quot;dimension&quot;: &quot;spatial&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T04&quot;,
+      &quot;requirement&quot;: &quot;let me click an instance to select it and show its group ID and how many faces it contains&quot;,
+      &quot;action&quot;: &quot;Click a visible instance and read the selection readout.&quot;,
+      &quot;expected&quot;: &quot;Readout shows the clicked instance&#x27;s group ID and its face count matching the ID table. (Tolerance: exact ID and count)&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    },
+    {
+      &quot;id&quot;: &quot;T05&quot;,
+      &quot;requirement&quot;: &quot;add a reset button that puts everything back to the initial state&quot;,
+      &quot;action&quot;: &quot;Change domain and selection, then press reset.&quot;,
+      &quot;expected&quot;: &quot;Scene returns to the initial face-domain grouping with default ID table, no selection, and the instance count readout restored.&quot;,
+      &quot;dimension&quot;: &quot;interaction&quot;
+    }
+  ],
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;S01&quot;,
+      &quot;instruction&quot;: &quot;Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G01&quot;,
+        &quot;G02&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S02&quot;,
+      &quot;instruction&quot;: &quot;Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G03&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S03&quot;,
+      &quot;instruction&quot;: &quot;Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G04&quot;,
+        &quot;T01&quot;,
+        &quot;T02&quot;,
+        &quot;T03&quot;,
+        &quot;T04&quot;,
+        &quot;T05&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;S04&quot;,
+      &quot;instruction&quot;: &quot;Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.&quot;,
+      &quot;criteria&quot;: [
+        &quot;G05&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary>Common rubric / 通用规则</summary><pre>{
+  &quot;note&quot;: &quot;No archived common-rubric copy attached to this case; no substitute has been invented.&quot;
+}</pre></details>
+</details><p><a href="case.json">下载本例公开记录 JSON</a></p></main></body></html>

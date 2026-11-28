@@ -1,0 +1,223 @@
+{
+  "group": "author",
+  "number": 13,
+  "id": "editing-cd923aa76516",
+  "title": "Deterministic auto-spin clock for the ASCII cube demo",
+  "instruction": "The page `ascii_renderer.html` currently spins its cube only in response to mouse drag, using a frame-rate-dependent lerp (`cube.rotation.x += ( targetXRotation - cube.rotation.x ) * 0.05;`). Add a deterministic, time-driven auto-spin mode so the animation can be reproduced and inspected without a mouse, while keeping the existing drag interaction, scene geometry, and ASCII rendering intact.\n\n1. **Deterministic clock.** Replace the wall-clock/frame-delta animation with an explicit simulation clock. Expose `window.setAnimationTime(t)` where `t` is a number of seconds (t ≥ 0); it must set the simulation to exactly `t` so every transform is a pure function of `t` — independent of wall-clock time, frame count, or call order. Expose `window.getAnimationTime()` returning the current time in seconds. The normal render loop should advance this clock by real elapsed time while the page runs.\n\n2. **Auto-spin law.** With auto-spin enabled (default on at load), the cube's yaw is `cube.rotation.y = (2π / 8) * t` radians (one full turn every 8.0 s), its pitch is `cube.rotation.x = 0.35 * sin(2π t / 4)` radians (period 4.0 s, amplitude 0.35 rad), and its height is `cube.position.y = 150 + 40 * sin(2π t / 4)` scene units (base 150, amplitude 40).\n\n3. **Plane coupling.** The ground plane must keep its existing coupling to the cube: `plane.rotation.z = cube.rotation.y` after every update.\n\n4. **Drag override.** Preserve the existing mousedown/mousemove/mouseup drag-to-spin. Dragging adds a yaw/pitch offset on top of the auto-spin law; calling `window.setAnimationTime(t)` resets those offsets to zero so the law above holds exactly.\n\n5. **Preserved geometry.** Do not change the cube's 200×200×200 dimensions, the plane's 400×400 size, or the camera's (0, 150, 500) position. The ASCII renderer must remain the active renderer.\n\n6. **State logging.** Expose `window.log_stat()` returning a JSON string with keys `t`, `yaw`, `pitch`, `height`, `planeRoll`, `autoSpin`, read from the live scene at call time (`yaw` = cube.rotation.y, `pitch` = cube.rotation.x, `height` = cube.position.y, `planeRoll` = plane.rotation.z, `autoSpin` = boolean).\n\n7. **Boundaries and tolerances.** If `t` is negative or not a finite number, `setAnimationTime` must clamp to 0 and leave the scene at t = 0. Angle comparisons use an absolute tolerance of 1e-3 rad; position comparisons use 0.5 scene units.",
+  "type": "editing",
+  "source": "zz85/ThreeLabs",
+  "source_commit": "3c68fef5ef16f61aafd32c90475fc38797efcbe4",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "the cube's yaw is `cube.rotation.y = (2π / 8) * t` radians (one full turn every 8.0 s)",
+      "action": "Call window.setAnimationTime(2.0), then read window.cube.rotation.y from the live scene.",
+      "expected": "cube.rotation.y ≈ π/2 ≈ 1.5708 rad, matching (2π/8) × 2.",
+      "observation": "animation",
+      "tolerance": "abs 1e-3 rad",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "its height is `cube.position.y = 150 + 40 * sin(2π t / 4)` scene units (base 150, amplitude 40)",
+      "action": "Call window.setAnimationTime(1.0), then read window.cube.position.y and window.cube.rotation.x.",
+      "expected": "cube.position.y ≈ 190 (150 + 40·sin(π/2)); cube.rotation.x ≈ 0.35 rad.",
+      "observation": "transforms",
+      "tolerance": "abs 1e-3 rad for pitch, 0.5 units for height",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "`plane.rotation.z = cube.rotation.y` after every update",
+      "action": "Call window.setAnimationTime(3.0), then compare window.plane.rotation.z with window.cube.rotation.y.",
+      "expected": "plane.rotation.z equals cube.rotation.y ≈ 3π/4 ≈ 2.3562 rad.",
+      "observation": "transforms",
+      "tolerance": "abs 1e-3 rad",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "so every transform is a pure function of `t` — independent of wall-clock time, frame count, or call order",
+      "action": "Call setAnimationTime(5.0) then setAnimationTime(1.0); compare transforms against a fresh page where setAnimationTime(1.0) is called first.",
+      "expected": "Both runs yield identical cube.rotation.y (≈0.7854), cube.rotation.x (≈0.35), and cube.position.y (≈190).",
+      "observation": "animation",
+      "tolerance": "abs 1e-3 rad / 0.5 units",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "If `t` is negative or not a finite number, `setAnimationTime` must clamp to 0 and leave the scene at t = 0.",
+      "action": "Call setAnimationTime(1.0) and read window.getAnimationTime(); then call setAnimationTime(-3) and read the transforms.",
+      "expected": "getAnimationTime() returns 1.0; after setAnimationTime(-3) the clock is 0 with cube.rotation.y = 0 and cube.position.y = 150.",
+      "observation": "runtime",
+      "tolerance": "exact (0)",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "Expose `window.log_stat()` returning a JSON string with keys `t`, `yaw`, `pitch`, `height`, `planeRoll`, `autoSpin`",
+      "action": "Call setAnimationTime(2.0), then window.log_stat(), and JSON.parse the returned string.",
+      "expected": "Object has t=2.0, yaw≈1.5708, pitch≈0, height≈150, planeRoll≈1.5708, autoSpin=true.",
+      "observation": "serialization",
+      "tolerance": "abs 1e-3 rad / 0.5 units",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "Do not change the cube's 200×200×200 dimensions, the plane's 400×400 size, or the camera's (0, 150, 500) position.",
+      "action": "Inspect window.cube.geometry.parameters, window.plane.geometry.parameters, and window.camera.position.",
+      "expected": "Cube width/height/depth = 200; plane width/height = 400; camera position (0, 150, 500).",
+      "observation": "geometry",
+      "tolerance": "exact",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-cd923aa76516",
+    "task_type": "editing",
+    "source_name": "zz85/ThreeLabs",
+    "source_commit": "3c68fef5ef16f61aafd32c90475fc38797efcbe4",
+    "status": "draft",
+    "reason": "The frozen baseline contains a runnable browser demo (ascii_renderer.html) that builds a real Three.js scene (cube, ground plane, perspective camera) and animates it with a frame-rate-dependent lerp. This supports a substantive editing task in the animation_data family: replace the non-deterministic lerp with an explicit simulation clock and a closed-form auto-spin law, while preserving geometry, camera, drag interaction, and the ASCII renderer. All scored behavior is observable on the live scene graph and via a JSON logger, so no vision is required.",
+    "source_evidence": [
+      {
+        "path": "ascii_renderer.html",
+        "quote": "cube.rotation.x += ( targetXRotation - cube.rotation.x ) * 0.05;",
+        "supports": "Baseline animation is a frame-rate-dependent lerp toward a mouse-driven target, not a deterministic time function."
+      },
+      {
+        "path": "ascii_renderer.html",
+        "quote": "plane.rotation.z  = cube.rotation.y += ( targetYRotation - cube.rotation.y ) * 0.05;",
+        "supports": "The ground plane's roll is coupled to the cube's yaw each frame; this coupling must be preserved."
+      },
+      {
+        "path": "ascii_renderer.html",
+        "quote": "cube = new THREE.Mesh( new THREE.CubeGeometry( 200, 200, 200, 1, 1, 1, materials ), new THREE.MeshFaceMaterial() );",
+        "supports": "Establishes the cube's 200x200x200 dimensions that the task must not change."
+      },
+      {
+        "path": "Director.js",
+        "quote": "THREE.Director.prototype.goto = function(t) {",
+        "supports": "The repo already exposes time-seek semantics for its animation scheduler, motivating an explicit setAnimationTime clock."
+      }
+    ],
+    "task": {
+      "title": "Deterministic auto-spin clock for the ASCII cube demo",
+      "family": "animation_data",
+      "variation": "specific",
+      "requires_vision": false,
+      "candidate_instruction": "The page `ascii_renderer.html` currently spins its cube only in response to mouse drag, using a frame-rate-dependent lerp (`cube.rotation.x += ( targetXRotation - cube.rotation.x ) * 0.05;`). Add a deterministic, time-driven auto-spin mode so the animation can be reproduced and inspected without a mouse, while keeping the existing drag interaction, scene geometry, and ASCII rendering intact.\n\n1. **Deterministic clock.** Replace the wall-clock/frame-delta animation with an explicit simulation clock. Expose `window.setAnimationTime(t)` where `t` is a number of seconds (t ≥ 0); it must set the simulation to exactly `t` so every transform is a pure function of `t` — independent of wall-clock time, frame count, or call order. Expose `window.getAnimationTime()` returning the current time in seconds. The normal render loop should advance this clock by real elapsed time while the page runs.\n\n2. **Auto-spin law.** With auto-spin enabled (default on at load), the cube's yaw is `cube.rotation.y = (2π / 8) * t` radians (one full turn every 8.0 s), its pitch is `cube.rotation.x = 0.35 * sin(2π t / 4)` radians (period 4.0 s, amplitude 0.35 rad), and its height is `cube.position.y = 150 + 40 * sin(2π t / 4)` scene units (base 150, amplitude 40).\n\n3. **Plane coupling.** The ground plane must keep its existing coupling to the cube: `plane.rotation.z = cube.rotation.y` after every update.\n\n4. **Drag override.** Preserve the existing mousedown/mousemove/mouseup drag-to-spin. Dragging adds a yaw/pitch offset on top of the auto-spin law; calling `window.setAnimationTime(t)` resets those offsets to zero so the law above holds exactly.\n\n5. **Preserved geometry.** Do not change the cube's 200×200×200 dimensions, the plane's 400×400 size, or the camera's (0, 150, 500) position. The ASCII renderer must remain the active renderer.\n\n6. **State logging.** Expose `window.log_stat()` returning a JSON string with keys `t`, `yaw`, `pitch`, `height`, `planeRoll`, `autoSpin`, read from the live scene at call time (`yaw` = cube.rotation.y, `pitch` = cube.rotation.x, `height` = cube.position.y, `planeRoll` = plane.rotation.z, `autoSpin` = boolean).\n\n7. **Boundaries and tolerances.** If `t` is negative or not a finite number, `setAnimationTime` must clamp to 0 and leave the scene at t = 0. Angle comparisons use an absolute tolerance of 1e-3 rad; position comparisons use 0.5 scene units.",
+      "source_rationale": "The baseline demo animates a real Three.js scene with a frame-rate-dependent lerp and couples plane roll to cube yaw. Converting that into an explicit simulation clock plus a closed-form auto-spin law is a genuine animation_data editing task: it exercises transforms, deterministic timing, and state logging while preserving the existing geometry, camera, drag controls, and ASCII renderer.",
+      "baseline_observations": [
+        "ascii_renderer.html builds a 200×200×200 cube at y=150 and a 400×400 ground plane rotated -90° about X.",
+        "Camera is PerspectiveCamera(70, aspect, 1, 1000) positioned at (0, 150, 500).",
+        "The render loop applies a frame-rate-dependent lerp: cube.rotation.x += (targetXRotation - cube.rotation.x) * 0.05.",
+        "plane.rotation.z is assigned from cube.rotation.y each frame, coupling plane roll to cube yaw.",
+        "Renderer is THREE.ASCIIRenderer with setSize(window.innerWidth, window.innerHeight); there is no deterministic clock or time-seek API."
+      ],
+      "candidate_inputs": [
+        "Frozen baseline of ascii_renderer.html and AsciiRenderer.js at commit 3c68fef.",
+        "A locally vendored Three.js build (r5x-era) providing CanvasRenderer, CubeGeometry, MeshFaceMaterial, and PlaneGeometry.",
+        "No network access; all scripts are loaded from local files."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "the cube's yaw is `cube.rotation.y = (2π / 8) * t` radians (one full turn every 8.0 s)",
+          "action": "Call window.setAnimationTime(2.0), then read window.cube.rotation.y from the live scene.",
+          "expected": "cube.rotation.y ≈ π/2 ≈ 1.5708 rad, matching (2π/8) × 2.",
+          "observation": "animation",
+          "tolerance": "abs 1e-3 rad",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "its height is `cube.position.y = 150 + 40 * sin(2π t / 4)` scene units (base 150, amplitude 40)",
+          "action": "Call window.setAnimationTime(1.0), then read window.cube.position.y and window.cube.rotation.x.",
+          "expected": "cube.position.y ≈ 190 (150 + 40·sin(π/2)); cube.rotation.x ≈ 0.35 rad.",
+          "observation": "transforms",
+          "tolerance": "abs 1e-3 rad for pitch, 0.5 units for height",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "`plane.rotation.z = cube.rotation.y` after every update",
+          "action": "Call window.setAnimationTime(3.0), then compare window.plane.rotation.z with window.cube.rotation.y.",
+          "expected": "plane.rotation.z equals cube.rotation.y ≈ 3π/4 ≈ 2.3562 rad.",
+          "observation": "transforms",
+          "tolerance": "abs 1e-3 rad",
+          "critical": false
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "so every transform is a pure function of `t` — independent of wall-clock time, frame count, or call order",
+          "action": "Call setAnimationTime(5.0) then setAnimationTime(1.0); compare transforms against a fresh page where setAnimationTime(1.0) is called first.",
+          "expected": "Both runs yield identical cube.rotation.y (≈0.7854), cube.rotation.x (≈0.35), and cube.position.y (≈190).",
+          "observation": "animation",
+          "tolerance": "abs 1e-3 rad / 0.5 units",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "If `t` is negative or not a finite number, `setAnimationTime` must clamp to 0 and leave the scene at t = 0.",
+          "action": "Call setAnimationTime(1.0) and read window.getAnimationTime(); then call setAnimationTime(-3) and read the transforms.",
+          "expected": "getAnimationTime() returns 1.0; after setAnimationTime(-3) the clock is 0 with cube.rotation.y = 0 and cube.position.y = 150.",
+          "observation": "runtime",
+          "tolerance": "exact (0)",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "Expose `window.log_stat()` returning a JSON string with keys `t`, `yaw`, `pitch`, `height`, `planeRoll`, `autoSpin`",
+          "action": "Call setAnimationTime(2.0), then window.log_stat(), and JSON.parse the returned string.",
+          "expected": "Object has t=2.0, yaw≈1.5708, pitch≈0, height≈150, planeRoll≈1.5708, autoSpin=true.",
+          "observation": "serialization",
+          "tolerance": "abs 1e-3 rad / 0.5 units",
+          "critical": false
+        },
+        {
+          "id": "T07",
+          "requirement_quote": "Do not change the cube's 200×200×200 dimensions, the plane's 400×400 size, or the camera's (0, 150, 500) position.",
+          "action": "Inspect window.cube.geometry.parameters, window.plane.geometry.parameters, and window.camera.position.",
+          "expected": "Cube width/height/depth = 200; plane width/height = 400; camera position (0, 150, 500).",
+          "observation": "geometry",
+          "tolerance": "exact",
+          "critical": false
+        }
+      ],
+      "required_functions": [
+        {
+          "name": "setAnimationTime",
+          "signature": "window.setAnimationTime(t: number): void",
+          "description": "Set the deterministic simulation clock to t seconds (t >= 0), applying the auto-spin law; negative or non-finite t clamps to 0 and resets drag offsets."
+        },
+        {
+          "name": "getAnimationTime",
+          "signature": "window.getAnimationTime(): number",
+          "description": "Return the current simulation time in seconds."
+        },
+        {
+          "name": "log_stat",
+          "signature": "window.log_stat(): string",
+          "description": "Return a JSON string with keys t, yaw, pitch, height, planeRoll, autoSpin read from the live scene.",
+          "returns": "JSON string"
+        }
+      ],
+      "evaluator_notes": "Load ascii_renderer.html in a headless browser with a locally vendored Three.js build. Drive the scene only through window.setAnimationTime and read window.cube, window.plane, window.camera, and window.log_stat. Verify T01/T02/T03/T04/T06 numerically against the closed-form law with the stated tolerances; verify T05 clamping and getAnimationTime; verify T07 that geometry parameters and camera position are unchanged. Do not score the ASCII text output or visual appearance. Confirm the page does not throw when the ASCII renderer wraps the backing canvas.",
+      "preparation_requirements": [
+        "Vendor a local Three.js build that includes THREE.CanvasRenderer and the legacy constructors used by the demo (CubeGeometry, MeshFaceMaterial, PlaneGeometry); rewrite the two remote <script src> tags to local paths.",
+        "Provide a headless-capable browser harness that can load ascii_renderer.html, call window.setAnimationTime, and read window.cube / window.plane / window.camera.",
+        "Confirm the ASCII renderer path does not throw in the harness; if CanvasRenderer is unavailable, supply a minimal 2D-canvas shim that preserves the renderer.domElement contract."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "The baseline depends on a legacy Three.js build and CanvasRenderer; behavior under a modern Three.js version is unverified.",
+        "ASCII text output is not scored; only scene-graph transforms and logged state are checked."
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

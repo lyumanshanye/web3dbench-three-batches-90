@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efdf" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f2461c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f4efdf'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+    <title>Impossible Clockwork — A Traveling Exposition</title>
+    <meta name="description" content="The Impossible Clockwork Menagerie: a traveling exposition of mechanical beasts." />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/2c3167bf-6e20-5308-ba51-ceca46299497/site/assets/index-CRuLMj4t.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/2c3167bf-6e20-5308-ba51-ceca46299497/site/assets/index-poJMWeJv.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Interactive 3D gallery of clockwork beasts"></canvas>
+      <div id="grain" aria-hidden="true"></div>
+
+      <div class="masthead-wrap">
+        <header class="masthead">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">✦</span>
+            <span class="brand-text">Impossible<br />Clockwork</span>
+          </div>
+          <p class="masthead-note">A traveling exposition<br />of mechanical beasts</p>
+          <div class="masthead-meta">
+            <span class="mono">Exhibit № 09</span>
+            <span class="mono"><i class="dot dot-live"></i>Now touring</span>
+          </div>
+        </header>
+      </div>
+
+      <div class="hero-wrap">
+        <main class="hero">
+          <p class="eyebrow"><span class="rule"></span>Est. 1847 · Gears, feathers &amp; brass</p>
+          <h1>The beasts<br />that <em>shouldn’t</em><br />exist.</h1>
+          <p class="deck">Three machines. Three impossible anatomies.<br />Hover a specimen to wake its mechanism.</p>
+          <div class="hint" aria-hidden="true">
+            <span class="hint-arrows">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="mono">Motion sensor armed</span>
+          </div>
+        </main>
+      </div>
+
+      <section id="panel" class="panel" aria-live="polite" data-creature="">
+        <div class="panel-tab mono">Maker dossier</div>
+        <div class="panel-head">
+          <div>
+            <p id="panel-index" class="panel-index mono">01 / 03</p>
+            <h2 id="panel-name">The Chrome Rhino</h2>
+          </div>
+          <button id="panel-close" class="panel-close" aria-label="Close dossier">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+        </div>
+        <p id="panel-tag" class="panel-tag">“Armour that remembers the forest.”</p>
+        <div class="maker">
+          <div id="maker-portrait" class="maker-portrait" aria-hidden="true">
+            <span class="mono">Maker</span>
+          </div>
+          <div class="maker-body">
+            <p id="maker-name" class="maker-name">Dr. Ottoline Vane</p>
+            <p id="maker-role" class="maker-role mono">Chrome-tamer · Antwerp</p>
+          </div>
+        </div>
+        <p id="maker-bio" class="maker-bio"></p>
+        <dl class="specs">
+          <div><dt class="mono">Built</dt><dd id="spec-built">1849</dd></div>
+          <div><dt class="mono">Weight</dt><dd id="spec-weight">1,140 kg</dd></div>
+          <div><dt class="mono">Mechanism</dt><dd id="spec-gears">3,701 gears</dd></div>
+        </dl>
+        <div class="marquee" aria-hidden="true"><span>Impossible · Clockwork · Menagerie · </span><span>Impossible · Clockwork · Menagerie · </span></div>
+      </section>
+
+      <nav class="tickets" aria-label="Specimen selector">
+        <button class="spec" data-id="rhino">
+          <span class="spec-num mono">01</span>
+          <span class="spec-name">Chrome Rhino</span>
+          <span class="spec-dot"></span>
+        </button>
+        <button class="spec" data-id="moth">
+          <span class="spec-num mono">02</span>
+          <span class="spec-name">Ticking Moth</span>
+          <span class="spec-dot"></span>
+        </button>
+        <button class="spec" data-id="kraken">
+          <span class="spec-num mono">03</span>
+          <span class="spec-name">Wind-up Kraken</span>
+          <span class="spec-dot"></span>
+        </button>
+      </nav>
+
+      <footer class="footer">
+        <span class="mono">© The Impossible Clockwork Co.</span>
+        <span class="footer-center mono">Next stop: <b>Lisbon</b> — Belém Pavilion, 04.12</span>
+        <span class="mono">Admission: one curiosity</span>
+      </footer>
+
+      <div id="tooltip" class="tooltip" aria-hidden="true">
+        <span class="tooltip-name"></span>
+        <span class="tooltip-hint mono">Hover to wind up</span>
+      </div>
+    </div>
+  </body>
+</html>

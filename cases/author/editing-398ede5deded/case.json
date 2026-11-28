@@ -1,0 +1,199 @@
+{
+  "group": "author",
+  "number": 27,
+  "id": "editing-398ede5deded",
+  "title": "Deterministic inline-path animation clock for svg-to-3d-mesh",
+  "instruction": "You are editing the existing `<svg-to-3d-mesh>` Stencil component (`src/components/svg-to-3d-mesh/svg-to-3d-mesh.tsx`). Preserve all existing props, the shader material, and the default RAF-driven animation. Add a deterministic, network-free animation mode and a state logger as specified below. All angles are radians, all times are milliseconds unless stated, and the Y axis is up.\n\n1. Inline path input. Add a prop `paths: string[]` (default `[]`). When `paths` is non-empty, build each mesh directly from the raw SVG path `d` string using `svgMesh3d(path, { scale: 10, simplify: 0.01, randomization: 1500 })` (skip `fetch` and `getSvgPaths`), and build the first mesh synchronously on load. Cycle round-robin over `paths`; when `paths` is empty, keep the existing `svgs` URL behavior. No network request may occur when `paths` is non-empty.\n\n2. Manual clock. Add a prop `manualClock: boolean` (default `false`). When `true`, the RAF loop must not advance the animation; only `window.stepAnimation(dtMs)` advances it by `dtMs` milliseconds. When `false`, behavior is unchanged.\n\n3. Deterministic timeline. Let a=explodeInDuration, b=scaleUpDuration, c=scaleDownDuration, d=explodeOutDuration, and T=a+b+c+d (seconds). Maintain `elapsedMs` starting at 0. Phase p = ((elapsedMs/1000) mod T)/T. Segment boundaries: s1=a/T, s2=(a+b)/T, s3=(a+b+c)/T. Set the material uniforms by piecewise-linear interpolation:\n   - opacity and animate: 0 at p=0, rise linearly to 1 at p=s1, hold 1 through p=s3, fall linearly to 0 at p=1.\n   - scale: 0 for p in [0,s1], rise linearly 0→1 over [s1,s2], fall linearly 1→0 over [s2,s3], 0 for p in [s3,1].\n\n4. Rotation. Add a prop `rotationSpeed: number` (default `0.6`, radians per second). In manual clock mode each step adds `rotationSpeed * (dtMs/1000)` to the current mesh's `rotation.y`.\n\n5. Cycle advance. When `elapsedMs` reaches or exceeds T*1000, subtract T*1000 (repeat if needed), advance the displayed path index by 1 modulo the number of paths, rebuild the mesh from the new path, and reset the new mesh's `rotation.y` to 0.\n\n6. State logger. Expose `window.log_stat()` returning a JSON object with: `pathIndex` (0-based index of the currently displayed path), `elapsedMs`, `phase` (p), `uniforms` = { `opacity`, `scale`, `animate` }, `rotationY`, `vertexCount`, `triangleCount`.\n\n7. Demo. Update `src/index.html` to set `paths = [\"M0,0 L10,0 L5,10 Z\", \"M0,0 L10,0 L10,10 L0,10 Z\"]` and `manualClock = true` so the page loads without network access.",
+  "type": "editing",
+  "source": "anhnicky66/svg-to-3d-mesh",
+  "source_commit": "2f7a4a8b0793f9f988c18786a41609e56b7f28ce",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "When `paths` is non-empty, build each mesh directly from the raw SVG path `d` string",
+      "action": "Load the page with the two inline paths and manualClock=true, then read log_stat().",
+      "expected": "A mesh is built with vertexCount>0 and triangleCount>0, and no network fetch occurs.",
+      "observation": "geometry",
+      "tolerance": "vertexCount and triangleCount each > 0",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "When `true`, the RAF loop must not advance the animation; only `window.stepAnimation(dtMs)` advances it by `dtMs` milliseconds.",
+      "action": "With manualClock=true, wait 500 ms real time without stepping and read log_stat(); then call stepAnimation(1000) and read again.",
+      "expected": "elapsedMs is 0 before stepping and 1000 after the single step.",
+      "observation": "animation",
+      "tolerance": "elapsedMs exactly 0 then exactly 1000 (±1 ms)",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "opacity and animate: 0 at p=0, rise linearly to 1 at p=s1, hold 1 through p=s3, fall linearly to 0 at p=1",
+      "action": "Step to elapsedMs=750 (p=0.1875) and read uniforms.",
+      "expected": "opacity≈0.5 and animate≈0.5.",
+      "observation": "animation",
+      "tolerance": "±0.01",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "scale: 0 for p in [0,s1], rise linearly 0→1 over [s1,s2], fall linearly 1→0 over [s2,s3], 0 for p in [s3,1]",
+      "action": "Step to elapsedMs=2000 (p=0.5) and read scale; then step to elapsedMs=3000 (p=0.75) and read scale.",
+      "expected": "scale≈0.5 at p=0.5 and scale≈0.3333 at p=0.75.",
+      "observation": "animation",
+      "tolerance": "±0.01",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "each step adds `rotationSpeed * (dtMs/1000)` to the current mesh's `rotation.y`",
+      "action": "With rotationSpeed=0.6, perform a single stepAnimation(1000) within one cycle and read rotationY.",
+      "expected": "rotationY≈0.6 radians.",
+      "observation": "transforms",
+      "tolerance": "±0.001 rad",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "When `elapsedMs` reaches or exceeds T*1000, subtract T*1000 (repeat if needed), advance the displayed path index by 1 modulo the number of paths",
+      "action": "Step a total of 4500 ms (T=4000 ms) and read log_stat().",
+      "expected": "pathIndex=1, elapsedMs=500, phase=0.125.",
+      "observation": "animation",
+      "tolerance": "pathIndex exact; elapsedMs ±1; phase ±0.001",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "editing-398ede5deded",
+    "task_type": "editing",
+    "source_name": "anhnicky66/svg-to-3d-mesh",
+    "source_commit": "2f7a4a8b0793f9f988c18786a41609e56b7f28ce",
+    "status": "draft",
+    "reason": "The repository ships a runnable browser demo (src/index.html) and a single Stencil component whose animation choreography, rotation, and round-robin cycling are all in one file, so a deterministic, network-free animation-clock extension is a substantive, text-verifiable editing task.",
+    "source_evidence": [
+      {
+        "path": "src/components/svg-to-3d-mesh/svg-to-3d-mesh.tsx",
+        "quote": "@Prop() explodeInDuration: number = 1.5;",
+        "supports": "Confirms the duration props that define the animation timeline the task reuses."
+      },
+      {
+        "path": "src/components/svg-to-3d-mesh/svg-to-3d-mesh.tsx",
+        "quote": "const current = this.svgs[this.pointer++ % this.svgs.length];",
+        "supports": "Confirms the round-robin pointer cycling the task extends to inline paths."
+      },
+      {
+        "path": "src/components/svg-to-3d-mesh/svg-to-3d-mesh.tsx",
+        "quote": "this.mesh.rotation.y += rotation;",
+        "supports": "Confirms the Y-axis rotation the task makes deterministic via rotationSpeed."
+      },
+      {
+        "path": "src/components/svg-to-3d-mesh/svg-to-3d-mesh.tsx",
+        "quote": "const svgPath = getSvgPaths(svg);",
+        "supports": "Confirms path extraction from fetched SVG markup, which the inline-path mode bypasses."
+      }
+    ],
+    "task": {
+      "title": "Deterministic inline-path animation clock for svg-to-3d-mesh",
+      "family": "animation_data",
+      "variation": "specific",
+      "requires_vision": false,
+      "candidate_instruction": "You are editing the existing `<svg-to-3d-mesh>` Stencil component (`src/components/svg-to-3d-mesh/svg-to-3d-mesh.tsx`). Preserve all existing props, the shader material, and the default RAF-driven animation. Add a deterministic, network-free animation mode and a state logger as specified below. All angles are radians, all times are milliseconds unless stated, and the Y axis is up.\n\n1. Inline path input. Add a prop `paths: string[]` (default `[]`). When `paths` is non-empty, build each mesh directly from the raw SVG path `d` string using `svgMesh3d(path, { scale: 10, simplify: 0.01, randomization: 1500 })` (skip `fetch` and `getSvgPaths`), and build the first mesh synchronously on load. Cycle round-robin over `paths`; when `paths` is empty, keep the existing `svgs` URL behavior. No network request may occur when `paths` is non-empty.\n\n2. Manual clock. Add a prop `manualClock: boolean` (default `false`). When `true`, the RAF loop must not advance the animation; only `window.stepAnimation(dtMs)` advances it by `dtMs` milliseconds. When `false`, behavior is unchanged.\n\n3. Deterministic timeline. Let a=explodeInDuration, b=scaleUpDuration, c=scaleDownDuration, d=explodeOutDuration, and T=a+b+c+d (seconds). Maintain `elapsedMs` starting at 0. Phase p = ((elapsedMs/1000) mod T)/T. Segment boundaries: s1=a/T, s2=(a+b)/T, s3=(a+b+c)/T. Set the material uniforms by piecewise-linear interpolation:\n   - opacity and animate: 0 at p=0, rise linearly to 1 at p=s1, hold 1 through p=s3, fall linearly to 0 at p=1.\n   - scale: 0 for p in [0,s1], rise linearly 0→1 over [s1,s2], fall linearly 1→0 over [s2,s3], 0 for p in [s3,1].\n\n4. Rotation. Add a prop `rotationSpeed: number` (default `0.6`, radians per second). In manual clock mode each step adds `rotationSpeed * (dtMs/1000)` to the current mesh's `rotation.y`.\n\n5. Cycle advance. When `elapsedMs` reaches or exceeds T*1000, subtract T*1000 (repeat if needed), advance the displayed path index by 1 modulo the number of paths, rebuild the mesh from the new path, and reset the new mesh's `rotation.y` to 0.\n\n6. State logger. Expose `window.log_stat()` returning a JSON object with: `pathIndex` (0-based index of the currently displayed path), `elapsedMs`, `phase` (p), `uniforms` = { `opacity`, `scale`, `animate` }, `rotationY`, `vertexCount`, `triangleCount`.\n\n7. Demo. Update `src/index.html` to set `paths = [\"M0,0 L10,0 L5,10 Z\", \"M0,0 L10,0 L10,10 L0,10 Z\"]` and `manualClock = true` so the page loads without network access.",
+      "source_rationale": "The baseline component already owns the full animation choreography (tweenr tweens on opacity/scale/animate uniforms), a Y-axis rotation, and round-robin SVG cycling, but it is entirely fetch-driven and RAF-timestamp-driven, so it is neither network-free nor deterministic. This editing task extends the existing prop surface and animation flow with an inline-path input, a manual clock, an explicit piecewise-linear timeline, and a state logger, all grounded in the observed implementation while preserving default behavior.",
+      "baseline_observations": [
+        "The component fetches each SVG URL via `fetch(current)` and extracts path data with `getSvgPaths(svg)`; there is no prop to supply path data inline.",
+        "Round-robin cycling uses `this.svgs[this.pointer++ % this.svgs.length]`, so the displayed index advances on each mesh build.",
+        "Rotation is applied as `this.mesh.rotation.y += rotation` where rotation derives from the RAF timestamp, so it is not deterministic.",
+        "Animation is driven by tweenr tweens on the shader uniforms opacity, scale, animate; there is no manual clock or state logger."
+      ],
+      "candidate_inputs": [
+        "Frozen baseline of the svg-to-3d-mesh Stencil component at commit 2f7a4a8b0793f9f988c18786a41609e56b7f28ce.",
+        "Inline path fixtures: `M0,0 L10,0 L5,10 Z` and `M0,0 L10,0 L10,10 L0,10 Z`.",
+        "Default durations: explodeInDuration=1.5, scaleUpDuration=1, scaleDownDuration=0.75, explodeOutDuration=0.75, giving T=4.0 s."
+      ],
+      "preparation_requirements": [
+        "Provide a runnable Stencil dev build (`npm start`) or a prebuilt bundle so the demo page loads in a browser.",
+        "Ensure the evaluator can access the custom element and the window functions after load.",
+        "No runtime network access; the inline paths fixture must be used."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "svgMesh3d may use internal randomization, so exact vertex/triangle counts are not asserted.",
+        "Shader visual output is not inspected; only uniform values, transforms, and logged state are checked."
+      ],
+      "evaluator_notes": "Load the demo page with `paths` set to the two fixtures and `manualClock = true`. Use `window.stepAnimation(dtMs)` to advance the clock and `window.log_stat()` to read state. With defaults T=4.0 s, s1=0.375, s2=0.625, s3=0.8125. Verify: (T01) a mesh exists with vertexCount>0 and triangleCount>0 and no fetch occurred; (T02) elapsedMs stays 0 without stepping and becomes 1000 after one 1000 ms step; (T03) at elapsedMs=750 (p=0.1875) opacity≈animate≈0.5; (T04) at elapsedMs=2000 (p=0.5) scale≈0.5 and at elapsedMs=3000 (p=0.75) scale≈0.3333; (T05) with rotationSpeed=0.6 a single 1000 ms step yields rotationY≈0.6; (T06) stepping 4500 ms total yields pathIndex=1, elapsedMs=500, phase=0.125. Compare floats with the stated tolerances.",
+      "required_functions": [
+        {
+          "name": "stepAnimation",
+          "signature": "window.stepAnimation(dtMs: number): void",
+          "description": "Advance the manual-clock animation by dtMs milliseconds; only active when manualClock is true."
+        },
+        {
+          "name": "log_stat",
+          "signature": "window.log_stat(): object",
+          "description": "Return the current animation state as JSON.",
+          "returns": "{ pathIndex, elapsedMs, phase, uniforms: { opacity, scale, animate }, rotationY, vertexCount, triangleCount }"
+        }
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "When `paths` is non-empty, build each mesh directly from the raw SVG path `d` string",
+          "action": "Load the page with the two inline paths and manualClock=true, then read log_stat().",
+          "expected": "A mesh is built with vertexCount>0 and triangleCount>0, and no network fetch occurs.",
+          "observation": "geometry",
+          "tolerance": "vertexCount and triangleCount each > 0",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "When `true`, the RAF loop must not advance the animation; only `window.stepAnimation(dtMs)` advances it by `dtMs` milliseconds.",
+          "action": "With manualClock=true, wait 500 ms real time without stepping and read log_stat(); then call stepAnimation(1000) and read again.",
+          "expected": "elapsedMs is 0 before stepping and 1000 after the single step.",
+          "observation": "animation",
+          "tolerance": "elapsedMs exactly 0 then exactly 1000 (±1 ms)",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "opacity and animate: 0 at p=0, rise linearly to 1 at p=s1, hold 1 through p=s3, fall linearly to 0 at p=1",
+          "action": "Step to elapsedMs=750 (p=0.1875) and read uniforms.",
+          "expected": "opacity≈0.5 and animate≈0.5.",
+          "observation": "animation",
+          "tolerance": "±0.01",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "scale: 0 for p in [0,s1], rise linearly 0→1 over [s1,s2], fall linearly 1→0 over [s2,s3], 0 for p in [s3,1]",
+          "action": "Step to elapsedMs=2000 (p=0.5) and read scale; then step to elapsedMs=3000 (p=0.75) and read scale.",
+          "expected": "scale≈0.5 at p=0.5 and scale≈0.3333 at p=0.75.",
+          "observation": "animation",
+          "tolerance": "±0.01",
+          "critical": false
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "each step adds `rotationSpeed * (dtMs/1000)` to the current mesh's `rotation.y`",
+          "action": "With rotationSpeed=0.6, perform a single stepAnimation(1000) within one cycle and read rotationY.",
+          "expected": "rotationY≈0.6 radians.",
+          "observation": "transforms",
+          "tolerance": "±0.001 rad",
+          "critical": false
+        },
+        {
+          "id": "T06",
+          "requirement_quote": "When `elapsedMs` reaches or exceeds T*1000, subtract T*1000 (repeat if needed), advance the displayed path index by 1 modulo the number of paths",
+          "action": "Step a total of 4500 ms (T=4000 ms) and read log_stat().",
+          "expected": "pathIndex=1, elapsedMs=500, phase=0.125.",
+          "observation": "animation",
+          "tolerance": "pathIndex exact; elapsedMs ±1; phase ±0.001",
+          "critical": false
+        }
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}

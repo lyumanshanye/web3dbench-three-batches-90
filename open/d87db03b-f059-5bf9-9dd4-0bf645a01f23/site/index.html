@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7c95f" />
+    <title>Tack Tutor · Learn to sail</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/open/d87db03b-f059-5bf9-9dd4-0bf645a01f23/site/assets/index-B0QezhHZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/open/d87db03b-f059-5bf9-9dd4-0bf645a01f23/site/assets/index-I87g1vSo.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="A small sailboat sailing on a sunny, illustrated sea."></canvas>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M7 27h26L28 34H12L7 27Z" fill="#254c66"/><path d="M20 4v23M21 6l11 19H21" fill="#fdf4dd" stroke="#254c66" stroke-width="2" stroke-linejoin="round"/><path d="M19 8 8 25h11" fill="#ef6a57" stroke="#254c66" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Tack Tutor</span>
+        </div>
+        <div class="lesson-pill"><span class="live-dot"></span>Lesson 1 · Find the wind</div>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Mute coach sounds" aria-pressed="false">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg>
+          <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+        </button>
+      </header>
+
+      <div class="sun-decor" aria-hidden="true"></div>
+      <div class="cloud cloud-a" aria-hidden="true"></div>
+      <div class="cloud cloud-b" aria-hidden="true"></div>
+
+      <aside class="coach-card" aria-live="polite">
+        <div class="coach-avatar" aria-hidden="true">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="35" fill="#f7c95f" stroke="#254c66" stroke-width="3"/>
+            <path d="M20 33c0-12 9-20 20-20s20 8 20 20c-5-4-9-4-13-1-4-5-10-6-15-2-4-4-8-3-12 3Z" fill="#254c66"/>
+            <circle cx="31" cy="40" r="3" fill="#254c66"/><circle cx="49" cy="40" r="3" fill="#254c66"/>
+            <path d="M32 51c5 5 11 5 16 0" fill="none" stroke="#254c66" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 63c5 8 13 11 18 11s13-3 18-11" fill="#ef6a57" stroke="#254c66" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="coach-copy">
+          <div class="coach-name">Skipper Pip <span id="coachMood">· ready!</span></div>
+          <p id="coachText">Ahoy! Use the <strong>arrows</strong> to steer. Press <strong>Space</strong> to swing the boom across.</p>
+        </div>
+      </aside>
+
+      <aside class="wind-card" aria-label="Wind direction">
+        <span class="wind-label">WIND</span>
+        <div class="wind-arrow" id="windArrow" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M8 35c10-11 28-16 43-11M41 12l12 12-15 8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="wind-speed"><strong>12</strong><span>kn</span></div>
+        <div class="compass" aria-hidden="true"><span>N</span><span>E</span><span>S</span><span>W</span></div>
+      </aside>
+
+      <div class="mission-card">
+        <div class="mission-top"><span class="eyebrow">SAILING CHALLENGE</span><span id="progressLabel">0 / 3</span></div>
+        <div class="mission-title" id="missionTitle">Catch the breeze</div>
+        <div class="mission-desc" id="missionDesc">Swing the boom across once to start moving.</div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <div class="mission-stars" id="missionStars" aria-hidden="true">
+          <span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+
+      <div class="speed-card" aria-label="Boat speed">
+        <svg class="speed-ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring-bg" cx="50" cy="50" r="41"/>
+          <circle id="speedArc" class="ring-fill" cx="50" cy="50" r="41"/>
+        </svg>
+        <div class="speed-value"><strong id="speedValue">0.0</strong><span>knots</span></div>
+      </div>
+
+      <div class="tack-badge" id="tackBadge" aria-hidden="true">
+        <span class="tack-icon">↔</span>
+        <span><strong>TACK!</strong><small>boom is swinging</small></span>
+      </div>
+
+      <div class="controls" aria-label="Boat controls">
+        <button class="control-btn" id="portBtn" type="button" aria-label="Steer left">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18.5 7 10 16l8.5 9M10.5 16H27"/></svg>
+          <span>LEFT</span>
+        </button>
+        <button class="control-btn tack-btn" id="tackBtn" type="button" aria-label="Tack; swing the boom across">
+          <span class="tack-btn-icon">↔</span>
+          <span>TACK</span>
+          <kbd>space</kbd>
+        </button>
+        <button class="control-btn" id="starboardBtn" type="button" aria-label="Steer right">
+          <span>RIGHT</span>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m13.5 7 8.5 9-8.5 9M21.5 16H5"/></svg>
+        </button>
+      </div>
+
+      <p class="tip-line"><span aria-hidden="true">☀</span> A tack is just a turn through the wind — keep your eye on the sail!</p>
+
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </body>
+</html>

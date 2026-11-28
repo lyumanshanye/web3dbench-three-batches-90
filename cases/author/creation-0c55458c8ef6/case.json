@@ -1,0 +1,167 @@
+{
+  "group": "author",
+  "number": 21,
+  "id": "creation-0c55458c8ef6",
+  "title": "Gesture Camera Relay Playground",
+  "instruction": "I want a little Three.js playground that pretends to be my webcam gesture demo without needing a camera. Put a fixed camera in a simple room with a floor and three differently colored boxes. Each box should listen to a couple of gesture IDs. I'll supply a local gesture-log.json with timed entries (hand, gesture id, and a normalized hand position). When I press play, the log should replay: the matching box should react (lift or change color) and a small camera-attached overlay plane should show a marker at the hand position, like the AR overlay in fern-ar. Let me click any box to select it and see which gesture IDs it listens to, and let me scrub the log timeline. No webcam, no network, no external models—just procedural geometry and the bundled JSON.",
+  "type": "creation",
+  "source": "rylanpeng/fern-ar-js",
+  "source_commit": "a8c92a1fc2905d1c7578f45767f4d8307ea73efd",
+  "status": "造题草稿 · 未接该次草稿的 rollout",
+  "grade": null,
+  "specific_rubric": [
+    {
+      "id": "T01",
+      "requirement_quote": "three differently colored boxes",
+      "action": "Load the page and inspect the scene graph.",
+      "expected": "Exactly one floor mesh and three box meshes with distinct colors are present.",
+      "observation": "geometry",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "the matching box should react (lift or change color)",
+      "action": "Press play, advance the log to an entry whose gesture ID is assigned to a box, and inspect that box.",
+      "expected": "The matching box visibly lifts or changes color; non-matching boxes do not.",
+      "observation": "transforms",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "a small camera-attached overlay plane should show a marker at the hand position",
+      "action": "Inspect the camera hierarchy and move the log to a different hand position.",
+      "expected": "The overlay plane is a child of the camera and its marker moves to the logged hand position.",
+      "observation": "camera",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Let me click any box to select it and see which gesture IDs it listens to",
+      "action": "Click each box in the rendered canvas and read the selection panel.",
+      "expected": "The clicked box becomes selected and the panel lists the gesture IDs that box listens to.",
+      "observation": "picking",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "let me scrub the log timeline",
+      "action": "Drag the timeline scrubber to an earlier and later log time.",
+      "expected": "The replay state, box reactions, and overlay marker update to match the scrubbed time.",
+      "observation": "animation",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ],
+  "author_task": {
+    "schema_version": "1.0",
+    "sample_id": "creation-0c55458c8ef6",
+    "task_type": "creation",
+    "source_name": "rylanpeng/fern-ar-js",
+    "source_commit": "a8c92a1fc2905d1c7578f45767f4d8307ea73efd",
+    "status": "draft",
+    "reason": "Source evidence supports a deterministic, text-only camera-attached gesture replay task; no runtime validation was performed.",
+    "source_evidence": [
+      {
+        "path": "src/aframe.js",
+        "quote": "camera.appendChild(this.AVideoElement);",
+        "supports": "Shows the source parents an overlay plane to the camera, grounding the camera-attached overlay requirement."
+      },
+      {
+        "path": "src/aframe.js",
+        "quote": "this.APlaneElement.setAttribute(\"position\", this.planePosition);",
+        "supports": "Shows the source positions the overlay plane explicitly, grounding the marker plane behavior."
+      },
+      {
+        "path": "src/aframe.js",
+        "quote": "entity.emit(`fernar-gesture-event-${+gesture}`, {",
+        "supports": "Shows the source emits per-gesture events on entities, grounding the gesture-to-box reaction."
+      },
+      {
+        "path": "src/aframe.js",
+        "quote": "this.gestureEntityMap.set(+gesture, new Set([entity]));",
+        "supports": "Shows the source maps gesture IDs to entity sets, grounding the per-box gesture ID list."
+      }
+    ],
+    "task": {
+      "title": "Gesture Camera Relay Playground",
+      "family": "cameras_picking",
+      "variation": "casual",
+      "requires_vision": false,
+      "candidate_instruction": "I want a little Three.js playground that pretends to be my webcam gesture demo without needing a camera. Put a fixed camera in a simple room with a floor and three differently colored boxes. Each box should listen to a couple of gesture IDs. I'll supply a local gesture-log.json with timed entries (hand, gesture id, and a normalized hand position). When I press play, the log should replay: the matching box should react (lift or change color) and a small camera-attached overlay plane should show a marker at the hand position, like the AR overlay in fern-ar. Let me click any box to select it and see which gesture IDs it listens to, and let me scrub the log timeline. No webcam, no network, no external models—just procedural geometry and the bundled JSON.",
+      "source_rationale": "The repository's A-Frame component attaches overlay planes to the camera and routes gesture IDs to registered entities. This creation task keeps that camera-attached overlay and gesture-to-entity mapping but replaces the webcam/MediaPipe pipeline with a bundled deterministic gesture log, making the 3D behavior text-testable.",
+      "baseline_observations": [
+        "The source registers gesture targets in a `Map<gestureId, Set<entity>>` and emits `fernar-gesture-event-<id>` on matching entities.",
+        "The source parents overlay planes to the A-Frame camera and positions them with a configurable `planePosition`.",
+        "The source's gesture events carry a centroid position and hand label, which this task replaces with a deterministic local log."
+      ],
+      "candidate_inputs": [
+        "A clean Three.js starter page with a full-window canvas and a locally available three module; no network access.",
+        "A bundled `gesture-log.json` fixture: an array of entries `{ \"t\": number, \"hand\": \"Left\"|\"Right\", \"gesture\": integer, \"x\": number, \"y\": number, \"z\": number }`, where `t` is seconds and `x/y/z` are normalized hand coordinates in [0,1].",
+        "No webcam, images, models, or remote assets."
+      ],
+      "acceptance_checks": [
+        {
+          "id": "T01",
+          "requirement_quote": "three differently colored boxes",
+          "action": "Load the page and inspect the scene graph.",
+          "expected": "Exactly one floor mesh and three box meshes with distinct colors are present.",
+          "observation": "geometry",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T02",
+          "requirement_quote": "the matching box should react (lift or change color)",
+          "action": "Press play, advance the log to an entry whose gesture ID is assigned to a box, and inspect that box.",
+          "expected": "The matching box visibly lifts or changes color; non-matching boxes do not.",
+          "observation": "transforms",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T03",
+          "requirement_quote": "a small camera-attached overlay plane should show a marker at the hand position",
+          "action": "Inspect the camera hierarchy and move the log to a different hand position.",
+          "expected": "The overlay plane is a child of the camera and its marker moves to the logged hand position.",
+          "observation": "camera",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T04",
+          "requirement_quote": "Let me click any box to select it and see which gesture IDs it listens to",
+          "action": "Click each box in the rendered canvas and read the selection panel.",
+          "expected": "The clicked box becomes selected and the panel lists the gesture IDs that box listens to.",
+          "observation": "picking",
+          "tolerance": "qualitative",
+          "critical": true
+        },
+        {
+          "id": "T05",
+          "requirement_quote": "let me scrub the log timeline",
+          "action": "Drag the timeline scrubber to an earlier and later log time.",
+          "expected": "The replay state, box reactions, and overlay marker update to match the scrubbed time.",
+          "observation": "animation",
+          "tolerance": "qualitative",
+          "critical": false
+        }
+      ],
+      "evaluator_notes": "Open the page in a browser with the local starter. Inspect the scene graph for one floor and three box meshes. Press play and step to a log entry; verify the box whose gesture ID matches reacts while others do not. Inspect the camera hierarchy to confirm the overlay plane is a child of the camera and that its marker position follows the logged hand coordinates. Click each box and verify the selection panel lists that box's gesture IDs. Drag the scrubber and verify the replay state and marker update. No numeric thresholds are hidden; all scored behavior is stated in the prompt.",
+      "preparation_requirements": [
+        "Provide the clean starter with Three.js available locally and a static dev server.",
+        "Bundle `gesture-log.json` with at least 6 entries covering at least 3 gesture IDs and both hands.",
+        "Do not require webcam permissions, network fetches, or external model files."
+      ],
+      "limitations": [
+        "Runtime, reference, and evaluator validation have not been performed.",
+        "The task is authored from source evidence only; no browser execution was run.",
+        "The gesture log is a synthetic fixture, not a real MediaPipe capture."
+      ]
+    }
+  },
+  "preview_note": "这批是 400 请求试跑中的草稿，不存在对应的已生成网页。"
+}
