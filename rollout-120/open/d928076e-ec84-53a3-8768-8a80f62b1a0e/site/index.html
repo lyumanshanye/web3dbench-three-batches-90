@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9ebec" />
+    <meta name="description" content="MERIDIAN M-01 — a precision vertical-drop challenge. Steer the puck. Thread the gates. Chase the clean line." />
+    <title>MERIDIAN M-01 — Precision Vertical Drop</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d0f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f4f6f7' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ff3d14'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/d928076e-ec84-53a3-8768-8a80f62b1a0e/site/assets/index-BrFepURX.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/d928076e-ec84-53a3-8768-8a80f62b1a0e/site/assets/index--Pa6SmNn.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <a class="brand" href="#top" aria-label="Meridian home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M20 2.5v8M20 29.5v8M2.5 20h8M29.5 20h8" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="20" cy="20" r="4.6" fill="var(--accent)"/>
+          </svg>
+          <span class="brand-name">MERIDIAN</span>
+          <span class="brand-sub">Precision instruments</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#challenge" class="active"><span>01</span>Challenge</a>
+          <a href="#specs"><span>02</span>Specification</a>
+          <a href="#engineering"><span>03</span>Engineering</a>
+        </nav>
+        <div class="mast-meta">
+          <span class="status-dot"></span>
+          <span class="mono">DROP&nbsp;SYSTEM&nbsp;·&nbsp;ONLINE</span>
+          <a class="btn-ghost" href="#challenge">ENTER&nbsp;DROP&nbsp;<span aria-hidden="true">↘</span></a>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-label="Introduction">
+          <div class="hero-rail">
+            <p class="eyebrow"><span class="rule"></span>Series M · Arcade instrument</p>
+            <h1>Gravity,<br /><em>on the record.</em></h1>
+            <p class="lede">A vertical-drop challenge machined for players who chase the clean line. One puck. Narrowing gates. No margin for drift.</p>
+            <div class="hero-stats">
+              <div><span class="k">Object</span><strong>M-01 PUCK</strong></div>
+              <div><span class="k">Discipline</span><strong>DESCENT</strong></div>
+              <div><span class="k">Mode</span><strong>ENDLESS</strong></div>
+            </div>
+            <a class="cta" href="#challenge">
+              <span>Begin the drop</span>
+              <span class="cta-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="column-wrap" id="challenge">
+            <div class="column-frame">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+
+              <div class="rail rail-l" aria-hidden="true">
+                <div class="rail-label">DESCENT<br />AXIS</div>
+                <div class="ticks" id="ticks-l"></div>
+                <div class="rail-num mono">Ø 640</div>
+              </div>
+              <div class="rail rail-r" aria-hidden="true">
+                <div class="rail-label">M-01<br />ASSEMBLY</div>
+                <div class="ticks" id="ticks-r"></div>
+                <div class="rail-num mono">3.62 KG</div>
+              </div>
+
+              <div class="stage" id="stage">
+                <canvas id="scene" aria-label="Three-dimensional precision drop game"></canvas>
+                <div class="stage-fade" aria-hidden="true"></div>
+
+                <div class="hud">
+                  <div class="hud-top">
+                    <div class="hud-id">
+                      <span class="rec-dot"></span><span class="mono">LIVE</span>
+                      <span class="hud-sep"></span>
+                      <span class="mono dim">CAM 01 / AXIS</span>
+                    </div>
+                    <div class="hud-score">
+                      <span class="label">SCORE</span>
+                      <span class="value" id="score">00000</span>
+                    </div>
+                  </div>
+
+                  <div class="hud-left">
+                    <div class="readout"><span class="label">DEPTH</span><span class="num" id="depth">0000</span><span class="unit">M</span></div>
+                    <div class="readout"><span class="label">VELOCITY</span><span class="num" id="vel">0.0</span><span class="unit">M/S</span></div>
+                  </div>
+                  <div class="hud-right">
+                    <div class="readout right"><span class="label">STREAK</span><span class="num" id="streak">00</span></div>
+                    <div class="readout right"><span class="label">BEST</span><span class="num" id="best">00000</span></div>
+                  </div>
+
+                  <div class="gauge" aria-hidden="true">
+                    <div class="gauge-track"><div class="gauge-fill" id="gauge-fill"></div></div>
+                    <div class="gauge-labels mono"><span>L</span><span>TRIM</span><span>R</span></div>
+                  </div>
+
+                  <div class="gate-meter" aria-hidden="true">
+                    <span class="mono">NEXT GATE</span>
+                    <div class="gm-bar"><i id="gm-fill"></i></div>
+                    <span class="mono accent" id="gm-gap">420</span>
+                  </div>
+
+                  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+                  <div class="overlay" id="overlay">
+                    <div class="overlay-inner">
+                      <p class="overlay-kicker mono" id="ov-kicker">M-01 · CALIBRATION</p>
+                      <h2 id="ov-title">Thread the line.</h2>
+                      <p id="ov-copy">Steer the puck through each gate. Skim the rim for a near-miss multiplier. Gates narrow with depth.</p>
+                      <div class="overlay-actions">
+                        <button class="btn-solid" id="start-btn" type="button">Start descent <span aria-hidden="true">↓</span></button>
+                      </div>
+                      <div class="controls" aria-label="Controls">
+                        <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd></span>
+                        <span class="dim">or drag / tilt</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pause-note mono" id="pause-note">PAUSED · PRESS P TO RESUME</div>
+                </div>
+              </div>
+
+              <div class="column-caption">
+                <span class="mono">FIG. 01 — ASCENT TOWER, SECTION</span>
+                <span class="mono accent">● REC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <div class="side-note">
+              <span class="side-index mono">A/01</span>
+              <p>Machined from a single billet of 7075-T6 aluminium. Balanced to 0.02&nbsp;mm. Built to fall straight.</p>
+            </div>
+            <div class="side-note">
+              <span class="side-index mono">A/02</span>
+              <p>Gate aperture tapers from 420&nbsp;mm to 96&nbsp;mm. Corner contact ends the run.</p>
+            </div>
+            <dl class="mini-specs">
+              <div><dt>Puck Ø</dt><dd>42 mm</dd></div>
+              <div><dt>Mass</dt><dd>3.62 kg</dd></div>
+              <div><dt>Surface</dt><dd>Satin</dd></div>
+              <div><dt>Axis</dt><dd>Y/0°</dd></div>
+            </dl>
+            <p class="side-scroll mono">SCROLL TO INSPECT ↓</p>
+          </div>
+        </section>
+
+        <section class="ticker" aria-hidden="true">
+          <div class="ticker-track">
+            <span>ENDLESS DESCENT</span><i></i><span>NEAR-MISS MULTIPLIER</span><i></i><span>APERTURE 420 → 96</span><i></i><span>7075-T6 BILLET</span><i></i><span>ONE CLEAN LINE</span><i></i>
+            <span>ENDLESS DESCENT</span><i></i><span>NEAR-MISS MULTIPLIER</span><i></i><span>APERTURE 420 → 96</span><i></i><span>7075-T6 BILLET</span><i></i><span>ONE CLEAN LINE</span><i></i>
+          </div>
+        </section>
+
+        <section class="specs" id="specs">
+          <div class="section-head">
+            <p class="eyebrow"><span class="rule"></span>02 / Specification</p>
+            <h2>Every variable,<br />accounted for.</h2>
+            <p class="section-copy">The M-01 is tuned for a single outcome: a clean descent. No forgiveness in the assembly. Just torque, tolerance, and the line you choose.</p>
+          </div>
+          <div class="spec-grid">
+            <article class="spec-card">
+              <span class="spec-no mono">01</span>
+              <h3>Gate array</h3>
+              <p>Successive aperture rings, computer-tapered by depth. Each pass is verified at the rim.</p>
+              <dl>
+                <div><dt>Aperture</dt><dd>420–96 mm</dd></div>
+                <div><dt>Spacing</dt><dd>8.5 m</dd></div>
+                <div><dt>Material</dt><dd>Anodized 6061</dd></div>
+              </dl>
+            </article>
+            <article class="spec-card dark">
+              <span class="spec-no mono accent">02</span>
+              <h3>M-01 puck</h3>
+              <p>Mirror-polished alloy disc with a tungsten core. Weighted low for axis stability.</p>
+              <dl>
+                <div><dt>Diameter</dt><dd>42 mm</dd></div>
+                <div><dt>Mass</dt><dd>3.62 kg</dd></div>
+                <div><dt>Balance</dt><dd>± 0.02 mm</dd></div>
+              </dl>
+            </article>
+            <article class="spec-card">
+              <span class="spec-no mono">03</span>
+              <h3>Descent physics</h3>
+              <p>Constant acceleration with lateral damping. Momentum carries — the puck does not stop.</p>
+              <dl>
+                <div><dt>Gravity</dt><dd>9.81 m/s²</dd></div>
+                <div><dt>Trim rate</dt><dd>4.4 m/s</dd></div>
+                <div><dt>Damping</dt><dd>0.86 /s</dd></div>
+              </dl>
+            </article>
+            <article class="spec-card">
+              <span class="spec-no mono">04</span>
+              <h3>Impact telemetry</h3>
+              <p>Near-miss proximity is logged per gate and multiplied into the run score in real time.</p>
+              <dl>
+                <div><dt>Clean pass</dt><dd>×1.0</dd></div>
+                <div><dt>Rim skim</dt><dd>×2.5</dd></div>
+                <div><dt>Max combo</dt><dd>×9.0</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="engineering" id="engineering">
+          <div class="eng-visual">
+            <div class="eng-ring" aria-hidden="true"></div>
+            <div class="eng-ring r2" aria-hidden="true"></div>
+            <svg class="eng-diagram" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="152" fill="none" stroke="currentColor" stroke-opacity=".22"/>
+              <circle cx="200" cy="200" r="120" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-dasharray="2 6"/>
+              <circle cx="200" cy="200" r="86" fill="none" stroke="currentColor" stroke-opacity=".6"/>
+              <path d="M200 20v56M200 324v56M20 200h56M324 200h56" stroke="currentColor" stroke-opacity=".5"/>
+              <path d="M124 274l152-152" stroke="var(--accent)" stroke-width="1.5"/>
+              <circle cx="200" cy="200" r="10" fill="var(--accent)"/>
+              <circle cx="276" cy="124" r="4" fill="currentColor"/>
+              <circle cx="124" cy="276" r="4" fill="currentColor"/>
+            </svg>
+            <span class="axis-label mono">AXIS 0°</span>
+            <span class="axis-label two mono">Ø 42.00</span>
+          </div>
+          <div class="eng-copy">
+            <p class="eyebrow"><span class="rule"></span>03 / Engineering note</p>
+            <h2>Precision is a<br />discipline, not<br />a feature.</h2>
+            <p>The M-01 drop rig was built to find the exact edge of control. Gates tighten by a fixed tolerance each pass; the puck answers to linear input and nothing else.</p>
+            <p>Near-misses register on the rim sensor array and flash the aperture in signal red. There is no reward for the safe centre. The line is the point.</p>
+            <div class="eng-quote">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <blockquote>Fall fast. Fall straight. Fall clean.</blockquote>
+              <cite class="mono">— M-01 FLIGHT MANUAL, P.04</cite>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta-band">
+          <div>
+            <p class="eyebrow"><span class="rule"></span>Run the assembly</p>
+            <h2>Ready to take<br />the drop?</h2>
+          </div>
+          <a class="btn-solid large" href="#challenge">Drop again <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <footer class="footer">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M20 2.5v8M20 29.5v8M2.5 20h8M29.5 20h8" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="20" cy="20" r="4.6" fill="var(--accent)"/>
+            </svg>
+            <span class="brand-name">MERIDIAN</span>
+          </div>
+          <p class="mono">M-01 · PRECISION VERTICAL DROP · © 2026 MERIDIAN INSTRUMENTS</p>
+          <p class="mono dim">BUILT WITH THREE.JS</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

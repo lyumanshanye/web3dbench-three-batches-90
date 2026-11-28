@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0a" />
+    <meta name="description" content="The Brass Hours — a living miniature civilization on a chessboard at dusk." />
+    <title>The Brass Hours — A Living Chessboard</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/bdf92e80-c780-5bb4-96b1-5b6203819377/site/assets/index-OSjBG1cH.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/bdf92e80-c780-5bb4-96b1-5b6203819377/site/assets/index-B_ACUgcF.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="world" aria-label="Interactive three-dimensional chessboard civilization"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+
+      <header class="masthead">
+        <div class="wordmark"><span class="mark">✦</span><span>The Brass Hours</span></div>
+        <div class="issue">A living miniature · No. 09</div>
+        <div class="swatches" aria-hidden="true"><i></i><i></i><i></i></div>
+      </header>
+
+      <main class="intro">
+        <p class="kicker"><span></span> The kingdom at dusk</p>
+        <h1>Every square<br /><em>keeps a secret.</em></h1>
+        <p class="lede">Nine small districts wake when night falls. Choose a figure, and follow the brass-lit streets as they remember the way.</p>
+      </main>
+
+      <aside class="district-panel" id="panel" aria-live="polite">
+        <div class="panel-rule"><span></span><b id="districtIndex">I</b></div>
+        <p class="panel-eyebrow">Selected figure</p>
+        <h2 id="districtName">The Lantern Queen</h2>
+        <p class="panel-copy" id="districtCopy">Keeper of the western hour. Her crown catches the last light, and the market road opens beneath her.</p>
+        <div class="district-meta">
+          <div><span>District</span><b id="metaDistrict">Market Cross</b></div>
+          <div><span>Hour</span><b id="metaHour">VI · Dusk</b></div>
+          <div><span>Standing</span><b id="metaStanding">Sovereign</b></div>
+        </div>
+        <button id="moveButton" type="button"><span>Move the figure</span><i>→</i></button>
+        <p class="hint"><kbd>1</kbd>–<kbd>4</kbd> choose · <kbd>M</kbd> move · drag to look</p>
+      </aside>
+
+      <nav class="piece-dock" aria-label="Choose a figure">
+        <div class="dock-line"></div>
+        <button class="piece-button active" data-piece="0" type="button"><span class="glyph queen">♛</span><span class="piece-name">Queen</span><span class="piece-place">Market Cross</span></button>
+        <button class="piece-button" data-piece="1" type="button"><span class="glyph king">♚</span><span class="piece-name">King</span><span class="piece-place">The Keep</span></button>
+        <button class="piece-button" data-piece="2" type="button"><span class="glyph bishop">♝</span><span class="piece-name">Bishop</span><span class="piece-place">Bell Cloister</span></button>
+        <button class="piece-button" data-piece="3" type="button"><span class="glyph knight">♞</span><span class="piece-name">Knight</span><span class="piece-place">West Stables</span></button>
+      </nav>
+
+      <div class="turn-indicator"><span></span> The court is listening</div>
+      <div class="credit">III · MMXXVI</div>
+      <div class="loader" id="loader"><div class="loader-mark">✦</div><p>Setting the board</p></div>
+    </div>
+  </body>
+</html>

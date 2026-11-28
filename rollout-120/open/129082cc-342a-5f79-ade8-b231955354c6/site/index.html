@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9e3d6" />
+    <meta name="description" content="COCHLEA is a sound collective translating rhythm into the architecture of the inner ear." />
+    <title>COCHLEA® — Sound, felt inside</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/129082cc-342a-5f79-ade8-b231955354c6/site/assets/index-DveOrVkM.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/129082cc-342a-5f79-ade8-b231955354c6/site/assets/index-CRutFS24.css">
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <a href="#top" class="brand" aria-label="Cochlea home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5c7 0 12.5 4.7 12.5 11 0 7.2-6.4 13.9-13.8 13.9-6 0-10.9-3.9-10.9-9.2 0-4.8 3.9-8.5 8.5-8.5 4 0 7.1 2.8 7.1 6.2 0 3.1-2.5 5.5-5.4 5.5-2.3 0-4.1-1.6-4.1-3.6 0-1.8 1.4-3.2 3.2-3.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>COCHLEA<sup>®</sup></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#events">Events</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#signal">Signal</a>
+      </nav>
+      <div class="top-actions">
+        <span class="live-dot"><i></i>Live from the canal</span>
+        <a class="ticket-btn" href="#events">Get inside <span>↗</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span>01</span> Sound, felt inside</p>
+          <h1>HEAR<br><em>WITH YOUR</em><br>WHOLE BODY.</h1>
+          <p class="intro">A music collective turning pressure waves into architecture. Every kick travels 2.5 centimetres of coiled nerve. We just turn up the voltage.</p>
+          <a class="explore-link" href="#signal">Enter the signal <span>↓</span></a>
+        </div>
+
+        <div class="stage-shell" id="signal">
+          <div class="stage-meta stage-meta--top">
+            <span>ORGAN OF CORTI / LIVE SIMULATION</span>
+            <span id="clock">00:00:00 UTC</span>
+          </div>
+          <div id="webgl" class="webgl" aria-label="Interactive three dimensional visualization of a cochlea pulsing with sound"></div>
+          <div class="stage-meta stage-meta--bottom">
+            <span>FREQ <b id="freq-readout">62 HZ</b></span>
+            <span>GAIN <b id="gain-readout">-08 DB</b></span>
+            <span class="drag-hint">DRAG TO ORBIT ↔</span>
+          </div>
+          <div class="pulse-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <div class="player" aria-label="Rhythm loop player">
+            <div class="player-id">
+              <span class="eyebrow">NOW RESONATING</span>
+              <strong id="track-title">BASILAR / 001</strong>
+              <span class="track-sub" id="track-sub">LOW END, HIGH PRESSURE</span>
+            </div>
+            <button class="play-button" id="play" aria-label="Play loop" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="player-beat">
+              <div class="beat-bars" id="beat-bars" aria-hidden="true"></div>
+              <span id="bpm-readout">126 BPM</span>
+            </div>
+          </div>
+
+          <div class="loop-picker" aria-label="Select a rhythm loop">
+            <span class="eyebrow">LOOP DECK</span>
+            <button class="loop-tab is-active" data-loop="0" aria-pressed="true"><i>01</i><span>Basilar</span><small>126</small></button>
+            <button class="loop-tab" data-loop="1" aria-pressed="false"><i>02</i><span>Hair Trigger</span><small>138</small></button>
+            <button class="loop-tab" data-loop="2" aria-pressed="false"><i>03</i><span>Ossicle</span><small>112</small></button>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="side-note">
+            <span class="eyebrow">ANATOMY / 01</span>
+            <p>The cochlea does not hear sound.<br>It <strong>decodes pressure.</strong></p>
+          </div>
+          <div class="side-counter"><span id="hair-count">16,400</span><small>HAIR CELLS<br>FIRING NOW</small></div>
+        </aside>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>DECODE THE PRESSURE</span><i>✳</i><span>SAT 14 DEC / BERLIN</span><i>✳</i><span>NOISE IS INFORMATION</span><i>✳</i><span>FEEL IT FIRST</span><i>✳</i>
+          <span>DECODE THE PRESSURE</span><i>✳</i><span>SAT 14 DEC / BERLIN</span><i>✳</i><span>NOISE IS INFORMATION</span><i>✳</i><span>FEEL IT FIRST</span><i>✳</i>
+        </div>
+      </div>
+
+      <section class="lower-grid">
+        <section class="events panel" id="events">
+          <header class="panel-head">
+            <p class="kicker"><span>02</span> Upcoming resonance</p>
+            <h2>NEXT<br>TRANSMISSIONS</h2>
+            <span class="panel-index">3 DATES / WINTER 26</span>
+          </header>
+          <ol class="event-list">
+            <li class="event">
+              <time datetime="2026-12-14"><b>14</b><span>DEC / SAT</span></time>
+              <div class="event-name"><strong>COCHLEA: NEW NERVE</strong><span>Live AV / Basilar + Ossicle</span></div>
+              <div class="event-venue">KRAFTWERK<br>BERLIN, DE</div>
+              <a class="event-cta" href="mailto:signal@cochlea.fm?subject=COCHLEA%3A%20NEW%20NERVE%20%E2%80%94%2014%20DEC">Get tickets <span>↗</span></a>
+            </li>
+            <li class="event">
+              <time datetime="2027-01-23"><b>23</b><span>JAN / SAT</span></time>
+              <div class="event-name"><strong>LOW FREQUENCY BLOOM</strong><span>Club night / Hair Trigger b2b guests</span></div>
+              <div class="event-venue">LA MACHINE<br>PARIS, FR</div>
+              <a class="event-cta" href="mailto:signal@cochlea.fm?subject=LOW%20FREQUENCY%20BLOOM%20%E2%80%94%2023%20JAN">Get tickets <span>↗</span></a>
+            </li>
+            <li class="event">
+              <time datetime="2027-02-06"><b>06</b><span>FEB / SAT</span></time>
+              <div class="event-name"><strong>THE INNER EAR RAVE</strong><span>All-night transmission / Room 2</span></div>
+              <div class="event-venue">FOLD<br>LONDON, UK</div>
+              <a class="event-cta" href="mailto:signal@cochlea.fm?subject=THE%20INNER%20EAR%20RAVE%20%E2%80%94%2006%20FEB">Get tickets <span>↗</span></a>
+            </li>
+          </ol>
+          <a class="all-dates" href="#events">All transmissions <span>→</span></a>
+        </section>
+
+        <section class="manifesto panel" id="manifesto">
+          <header class="panel-head">
+            <p class="kicker"><span>03</span> Our frequency</p>
+            <h2>SOUND IS<br><em>TACTILE.</em></h2>
+          </header>
+          <div class="manifesto-body">
+            <p>We build rooms where bass is a physical fact. Where the threshold between hearing and touching dissolves. No passive listening. No background noise.</p>
+            <blockquote>“The ear is a club. Every hair cell is on the dancefloor.”</blockquote>
+          </div>
+          <div class="principles">
+            <article><span>01</span><h3>Pressure over polish</h3><p>Raw signal first. Perfect only when the body says so.</p></article>
+            <article><span>02</span><h3>Collective vibration</h3><p>One room, one nervous system, no spectators.</p></article>
+            <article><span>03</span><h3>Inside-out sound</h3><p>Design from the inner ear outward, never the other way.</p></article>
+          </div>
+          <div class="manifesto-footer"><span>COCHLEA MANIFESTO / EST. 2024</span><a href="#top">Read it loud ↗</a></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">COCHLEA<sup>®</sup></div>
+      <p>Pressure waves, shared.<br>Berlin / Everywhere.</p>
+      <a href="mailto:signal@cochlea.fm">signal@cochlea.fm</a>
+      <div class="footer-links"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://ra.co/" target="_blank" rel="noopener">Resident Advisor ↗</a><a href="#top">Back to top ↑</a></div>
+      <span class="copyright">© 2026 COCHLEA COLLECTIVE</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

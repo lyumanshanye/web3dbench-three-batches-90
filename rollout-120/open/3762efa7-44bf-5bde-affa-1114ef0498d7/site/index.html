@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#ff2fb3" />
+    <title>KNOT RUSH — Marine Knot Arcade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/3762efa7-44bf-5bde-affa-1114ef0498d7/site/assets/index-CklFKs0F.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/3762efa7-44bf-5bde-affa-1114ef0498d7/site/assets/index-nvhdJvmd.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="vignette"></div>
+      <div id="flash"></div>
+
+      <header id="hud" class="hidden">
+        <div class="hud-left">
+          <div class="logo-badge">KNOT<span>RUSH</span></div>
+          <div class="level-chip">
+            <span class="level-label">ROUND</span>
+            <span id="round">1</span>
+            <span class="level-sep">/</span>
+            <span id="round-total">3</span>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div id="timer-wrap">
+            <svg viewBox="0 0 120 120" class="timer-ring">
+              <circle class="timer-track" cx="60" cy="60" r="52"></circle>
+              <circle id="timer-fill" class="timer-fill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div id="timer-text">30</div>
+          </div>
+          <div id="knot-name">BOWLINE</div>
+        </div>
+        <div class="hud-right">
+          <div class="score-box">
+            <span class="score-label">SCORE</span>
+            <span id="score">0</span>
+          </div>
+          <div id="combo" class="combo hidden">x2 COMBO</div>
+        </div>
+      </header>
+
+      <aside id="guide-panel" class="hidden">
+        <div class="guide-head">TYING STEPS</div>
+        <ol id="step-list"></ol>
+        <div id="progress-wrap"><div id="progress-bar"></div></div>
+      </aside>
+
+      <div id="callout" class="hidden">
+        <div id="callout-kicker">NEXT KNOT</div>
+        <div id="callout-title">CLEAT HITCH</div>
+      </div>
+
+      <div id="start-screen" class="overlay">
+        <div class="start-inner">
+          <div class="title-stack">
+            <div class="title-line line-a">KNOT</div>
+            <div class="title-line line-b">RUSH</div>
+            <div class="title-rope"></div>
+          </div>
+          <p class="tagline">Tie marine knots before the clock runs dry.</p>
+          <div class="how">
+            <div class="how-item"><span class="how-num">1</span> Grab the glowing rope ends</div>
+            <div class="how-item"><span class="how-num">2</span> Drag through each glowing guide ring</div>
+            <div class="how-item"><span class="how-num">3</span> Snap the knot before time's up</div>
+          </div>
+          <button id="start-btn" class="btn-primary">START TYING</button>
+          <div class="hint">Drag with mouse or touch</div>
+        </div>
+      </div>
+
+      <div id="result-screen" class="overlay hidden">
+        <div class="result-inner">
+          <div id="result-kicker">ROUND CLEAR</div>
+          <div id="result-title">BOWLINE</div>
+          <div class="result-stats">
+            <div><span>SCORE</span><strong id="res-score">0</strong></div>
+            <div><span>TIME LEFT</span><strong id="res-time">0s</strong></div>
+            <div><span>BEST COMBO</span><strong id="res-combo">x1</strong></div>
+          </div>
+          <button id="next-btn" class="btn-primary">NEXT KNOT</button>
+        </div>
+      </div>
+
+      <div id="gameover-screen" class="overlay hidden">
+        <div class="result-inner">
+          <div id="go-kicker">TIME'S UP</div>
+          <div class="go-title">KNOT AGAIN!</div>
+          <div class="result-stats">
+            <div><span>FINAL SCORE</span><strong id="go-score">0</strong></div>
+            <div><span>KNOTS TIED</span><strong id="go-knots">0</strong></div>
+            <div><span>BEST COMBO</span><strong id="go-combo">x1</strong></div>
+          </div>
+          <button id="retry-btn" class="btn-primary">TRY AGAIN</button>
+        </div>
+      </div>
+
+      <div id="toast"></div>
+    </div>
+  </body>
+</html>

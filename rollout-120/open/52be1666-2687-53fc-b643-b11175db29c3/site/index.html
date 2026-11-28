@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b11" />
+    <meta
+      name="description"
+      content="Pulse Urban Flow Lab — real-time pedestrian flow simulation for Downtown Transit Plaza."
+    />
+    <title>Pulse / Downtown Transit Plaza</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d13'/%3E%3Cpath d='M17 42V31h6v11zm12 0V17h6v25zm12 0V24h6v18z' fill='%2362f4df'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/52be1666-2687-53fc-b643-b11175db29c3/site/assets/index-C-qb-lyJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/52be1666-2687-53fc-b643-b11175db29c3/site/assets/index-DI41IKJ6.css">
+  </head>
+  <body>
+    <div class="app-shell" id="app">
+      <canvas id="scene-canvas" aria-label="Interactive 3D visualization of pedestrian flow"></canvas>
+      <div class="screen-vignette" aria-hidden="true"></div>
+      <div class="scanline" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pulse Urban Flow Lab">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="brand-copy">
+            <strong>PULSE</strong>
+            <small>URBAN FLOW LAB</small>
+          </span>
+        </a>
+        <div class="topbar-divider" aria-hidden="true"></div>
+        <div class="project-name">
+          <span class="eyebrow">LIVE SIMULATION</span>
+          <strong>Downtown Transit Plaza</strong>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span>All sensors online</span>
+        </div>
+        <div class="topbar-time">
+          <span id="live-clock">08:14:32</span>
+          <small>LOCAL</small>
+        </div>
+        <button class="icon-button" id="info-button" aria-label="About this simulation" title="About this simulation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.4M12 7.4h.01"/></svg>
+        </button>
+      </header>
+
+      <nav class="tool-rail" aria-label="Visualization layers">
+        <button class="rail-button is-active" data-layer="all" aria-label="All layers" title="All layers">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.7 8.1 8.3-4.6 8.3 4.6-8.3 4.7-8.3-4.7Z"/><path d="m3.7 12.3 8.3 4.7 8.3-4.7M3.7 16.3l8.3 4.6 8.3-4.6"/></svg>
+        </button>
+        <button class="rail-button" data-layer="people" aria-label="Pedestrian layer" title="Pedestrian layer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="2.7"/><path d="M12 9v7.2M8.1 12.1l3.9-1.6 3.9 1.6M12 16.2l-3 4M12 16.2l3 4"/></svg>
+        </button>
+        <button class="rail-button" data-layer="heat" aria-label="Density layer" title="Density layer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4c3.4 0 6.4-2.5 6.4-6.1 0-4.9-5-8.7-6.4-10.7-1.4 2-6.4 5.8-6.4 10.7 0 3.6 3 6.1 6.4 6.1Z"/><path d="M9.1 14.7c.1 1.5 1.2 2.5 2.8 2.6"/></svg>
+        </button>
+        <button class="rail-button" data-layer="infrastructure" aria-label="Infrastructure layer" title="Infrastructure layer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9.8L12 4l8 5.8V20M8 20v-6h8v6M2.5 20.2h19"/></svg>
+        </button>
+        <span class="rail-rule"></span>
+        <button class="rail-button" id="reset-view" aria-label="Reset camera" title="Reset camera">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.4a8 8 0 1 1-2.5-5.8"/><path d="M20 4.7v5.2h-5.2"/></svg>
+        </button>
+        <button class="rail-button" id="sound-toggle" aria-label="Toggle interface sound" title="Toggle interface sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5v5h3.3l4.1 3V6.5l-4.1 3H4.5Z"/><path class="sound-wave" d="M15.1 9.1a4.2 4.2 0 0 1 0 5.8M17.7 6.7a7.5 7.5 0 0 1 0 10.6"/></svg>
+        </button>
+      </nav>
+
+      <main class="scene-meta" aria-label="Scene information">
+        <div class="scene-index"><span>SIM</span> 03—WEST</div>
+        <h1>Pedestrian<br />Flow Study</h1>
+        <p>Live occupancy, movement and density<br />across the transit concourse.</p>
+        <div class="scene-coords">
+          <span>40.7128° N</span>
+          <span>74.0060° W</span>
+          <span>UTC−05</span>
+        </div>
+      </main>
+
+      <div class="zone-labels" id="zone-labels" aria-hidden="true">
+        <div class="zone-label" data-zone="concourse">
+          <span class="zone-kicker"><i></i> CONCOURSE</span>
+          <strong id="zone-concourse-density">4.2</strong>
+          <span class="zone-unit">PEOPLE / M²</span>
+        </div>
+        <div class="zone-label" data-zone="farehall">
+          <span class="zone-kicker"><i></i> FARE HALL</span>
+          <strong><span id="zone-farehall-flow">92</span><small>/min</small></strong>
+          <span class="zone-unit">FLOW RATE</span>
+        </div>
+        <div class="zone-label" data-zone="northgate">
+          <span class="zone-kicker"><i></i> NORTH GATE</span>
+          <strong><span id="zone-northgate-share">31</span><small>%</small></strong>
+          <span class="zone-unit">ENTRY SHARE</span>
+        </div>
+      </div>
+
+      <aside class="stats-panel" aria-label="Plaza metrics and time controls">
+        <div class="panel-scroll">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">NETWORK OVERVIEW <span class="tiny-live">LIVE</span></span>
+              <h2>Transit Plaza</h2>
+            </div>
+            <button class="icon-button panel-collapse" id="panel-collapse" aria-label="Collapse panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 14 4-4 4 4"/></svg>
+            </button>
+          </div>
+
+          <section class="hero-metric">
+            <div class="metric-topline">
+              <span>Pedestrian volume</span>
+              <span class="delta" id="volume-delta">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 9 9.5 2.5M4 2.5h5.5V8"/></svg>
+                <span>18.4%</span>
+              </span>
+            </div>
+            <div class="hero-value">
+              <strong id="volume-value">4,260</strong>
+              <span>/hr</span>
+            </div>
+            <div class="chart-wrap" aria-label="Pedestrian volume trend">
+              <svg id="sparkline" viewBox="0 0 300 74" preserveAspectRatio="none" role="img">
+                <defs>
+                  <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#66f5da" stop-opacity=".28"/>
+                    <stop offset="100%" stop-color="#66f5da" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="chart-stroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#45c7ff"/>
+                    <stop offset="100%" stop-color="#77f7ca"/>
+                  </linearGradient>
+                </defs>
+                <path id="chart-area" fill="url(#chart-fill)" d=""/>
+                <path id="chart-line" fill="none" stroke="url(#chart-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d=""/>
+                <line class="chart-baseline" x1="0" y1="68" x2="300" y2="68"/>
+                <g id="chart-marker">
+                  <line x1="246" y1="8" x2="246" y2="68"/>
+                  <circle cx="246" cy="25" r="3.5"/>
+                </g>
+              </svg>
+              <div class="chart-labels"><span>06:00</span><span>10:00</span><span>14:00</span><span>18:00</span><span>22:00</span></div>
+            </div>
+          </section>
+
+          <section class="mini-metrics" aria-label="Key metrics">
+            <article>
+              <span class="metric-icon cyan">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.3"/><path d="M12 8.2v4.3l2.7 1.7"/></svg>
+              </span>
+              <div><small>MEAN DWELL</small><strong id="dwell-value">4m 12s</strong></div>
+            </article>
+            <article>
+              <span class="metric-icon coral">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5 9 10l3.4 4 2.7-3.3 5.4 6.8"/><path d="M3.5 5.5v14h17"/></svg>
+              </span>
+              <div><small>PEAK DENSITY</small><strong><span id="density-value">3.8</span> <em>/m²</em></strong></div>
+            </article>
+            <article>
+              <span class="metric-icon warm">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.5c2.5-4.2 5.1-6.2 7.8-6.2 2.2 0 4 1.1 6.2 4.1"/><path d="m15.7 13.4 3.3 3M18.5 5v3.2M14.2 6.5l1.7 2.8M3.5 8.3l2 2.6"/></svg>
+              </span>
+              <div><small>FLOW RATE</small><strong><span id="flow-value">62</span> <em>/min</em></strong></div>
+            </article>
+          </section>
+
+          <section class="period-section">
+            <div class="section-heading">
+              <span>ACTIVITY PERIOD</span>
+              <span class="period-indicator" id="period-indicator">AM PEAK</span>
+            </div>
+            <div class="time-selector" role="group" aria-label="Select time of day">
+              <button data-period="dawn" aria-label="Dawn, 6 AM"><span class="sun-icon sunrise"></span><b>06</b><small>Dawn</small></button>
+              <button data-period="morning" class="is-active" aria-label="Morning peak, 8 AM"><span class="sun-icon"></span><b>08</b><small>AM peak</small></button>
+              <button data-period="midday" aria-label="Midday, 12:30 PM"><span class="sun-icon midday"></span><b>12</b><small>Midday</small></button>
+              <button data-period="evening" aria-label="Evening peak, 5:45 PM"><span class="sun-icon sunset"></span><b>17</b><small>PM peak</small></button>
+              <button data-period="night" aria-label="Night, 9:30 PM"><span class="sun-icon night"></span><b>21</b><small>Night</small></button>
+            </div>
+            <div class="profile-caption">
+              <span class="pulse-ring"></span>
+              <span id="profile-caption">Morning commute is building across the north concourse.</span>
+            </div>
+          </section>
+
+          <section class="zone-breakdown">
+            <div class="section-heading">
+              <span>ZONE DENSITY</span>
+              <span>PEOPLE / M²</span>
+            </div>
+            <div class="zone-row" data-zone-row="concourse">
+              <span class="zone-name"><i class="zone-swatch cyan"></i>Concourse</span>
+              <span class="zone-bar"><i style="width: 76%"></i></span>
+              <strong>4.2</strong>
+            </div>
+            <div class="zone-row" data-zone-row="farehall">
+              <span class="zone-name"><i class="zone-swatch lime"></i>Fare hall</span>
+              <span class="zone-bar"><i style="width: 58%"></i></span>
+              <strong>3.1</strong>
+            </div>
+            <div class="zone-row" data-zone-row="northgate">
+              <span class="zone-name"><i class="zone-swatch orange"></i>North gate</span>
+              <span class="zone-bar"><i style="width: 43%"></i></span>
+              <strong>2.4</strong>
+            </div>
+            <div class="zone-row" data-zone-row="retail">
+              <span class="zone-name"><i class="zone-swatch blue"></i>Retail edge</span>
+              <span class="zone-bar"><i style="width: 29%"></i></span>
+              <strong>1.6</strong>
+            </div>
+          </section>
+
+          <button class="report-button" id="report-button">
+            <span>Open flow analysis</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13.5 5.5 20 12l-6.5 6.5"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="scene-footer">
+        <div class="legend">
+          <span class="legend-title">DENSITY</span>
+          <span class="legend-gradient"></span>
+          <span class="legend-range">LOW</span>
+          <span class="legend-range">HIGH</span>
+        </div>
+        <span class="footer-separator"></span>
+        <div class="camera-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="6.5"/><path d="M12 8v3.3"/></svg>
+          <span>DRAG TO ORBIT</span><span class="hint-dot"></span><span>SCROLL TO ZOOM</span>
+        </div>
+        <div class="footer-spacer"></div>
+        <div class="render-status">
+          <span class="render-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>SIMULATION ACTIVE</span>
+          <strong id="fps-value">1×</strong>
+        </div>
+      </div>
+
+      <button class="panel-tab" id="panel-tab" aria-label="Open metrics panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-6M22 18V3"/></svg>
+        <span>METRICS</span>
+      </button>
+
+      <div class="info-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+        <button class="modal-close" id="modal-close" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <span class="eyebrow">ABOUT THE MODEL</span>
+        <h2 id="info-title">A living picture of movement.</h2>
+        <p>This simulation uses anonymized pedestrian counts, gate throughput and dwell-time samples to visualize congestion across the plaza. Select an activity period to compare commuter patterns in real time.</p>
+        <div class="modal-stats">
+          <span><strong>48</strong><small>Sensor nodes</small></span>
+          <span><strong>2.4M</strong><small>Daily samples</small></span>
+          <span><strong>15s</strong><small>Refresh rate</small></span>
+        </div>
+      </div>
+      <div class="modal-scrim" id="modal-scrim"></div>
+
+      <div class="toast" id="toast" role="status">
+        <span class="toast-dot"></span>
+        <span id="toast-message">View reset</span>
+      </div>
+
+      <div class="loading-screen" id="loading-screen">
+        <div class="loader-mark"><span></span><span></span><span></span></div>
+        <div class="loader-copy">
+          <strong>PULSE / FLOW LAB</strong>
+          <span>CALIBRATING SENSOR MESH</span>
+        </div>
+        <div class="loader-track"><i id="loader-progress"></i></div>
+      </div>
+    </div>
+  </body>
+</html>

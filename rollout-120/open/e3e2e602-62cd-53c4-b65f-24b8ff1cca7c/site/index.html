@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4e9d2" />
+    <title>Aisle 7 — Corner Store Soda</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/e3e2e602-62cd-53c4-b65f-24b8ff1cca7c/site/assets/index-pgeEQHON.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/e3e2e602-62cd-53c4-b65f-24b8ff1cca7c/site/assets/index-BJsXo6Yb.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Aisle 7 home">
+          <span class="brand-mark">A7</span>
+          <span class="brand-word">AISLE SEVEN<small>CORNER STORE SODA</small></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#flavors">Flavors</a>
+          <a href="#story">Our story</a>
+          <a href="#stockists">Stockists</a>
+        </nav>
+        <button class="bag" type="button" aria-label="Shopping bag, 0 items">
+          <span>BAG</span><span class="bag-count">0</span>
+        </button>
+      </header>
+
+      <main class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>COLD, LOUD &amp; CLOSE BY</p>
+          <h1>OPEN A<br /><em>COLD</em> ONE.</h1>
+          <p class="lede">Real fruit. Bright fizz. Six flavors stacked in the back cooler, waiting for the exact moment you need them.</p>
+          <div class="cta-row">
+            <button class="pill pill-dark" id="pick-can" type="button">Pick a flavor <span class="arrow">→</span></button>
+            <span class="price-note">$3.50 <span>/ CAN</span></span>
+          </div>
+          <p class="tip"><span class="crosshair">✛</span> Click a can to inspect. Click again to return it.</p>
+        </div>
+
+        <aside class="flavor-card" id="flavor-card" aria-live="polite">
+          <div class="card-head"><span id="flavor-number">NO. 01</span><span id="flavor-availability">IN STOCK</span></div>
+          <div class="swatch" id="flavor-swatch"></div>
+          <h2 id="flavor-name">Lemon<br />Snap</h2>
+          <p class="flavor-desc" id="flavor-desc">Sun-bright citrus with a sharp little twist.</p>
+          <div class="flavor-meta">
+            <span>TASTE</span><strong id="flavor-taste">TART · CARBONATED</strong>
+          </div>
+          <div class="can-actions">
+            <button class="pill pill-buy" type="button" id="add-can">Add to bag <span class="arrow">→</span></button>
+            <button class="icon-btn" type="button" id="return-can" aria-label="Return can to pyramid" title="Return can">↩</button>
+          </div>
+        </aside>
+      </main>
+
+      <div class="scene-tag tag-left">
+        <span class="tag-rule"></span>
+        <span>FRESH OFF THE TRUCK<br /><b>EST. 2024 · BROOKLYN, NY</b></span>
+      </div>
+
+      <div class="scene-tag tag-right">
+        <span>12 FL OZ / 355 ML<br /><b>100% REAL FRUIT JUICE</b></span>
+        <span class="tag-rule"></span>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="flavor-list" id="flavor-list" aria-label="Flavor picker"></div>
+        <button class="shake-btn" id="shake" type="button">
+          <span class="shake-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 4v7M17 13v7M4 7h6M14 13h6M7 11 4 14M17 13l3-3M5 19c2-4 4-4 6 0M15 5c2 4 4 4 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span class="shake-copy">SHAKE THE COUNTER<small>SEE IF IT HOLDS</small></span>
+          <span class="shake-status" id="shake-status">READY</span>
+        </button>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite">Added to bag.</div>
+    </div>
+  </body>
+</html>

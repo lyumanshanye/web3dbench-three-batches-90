@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta
+      name="description"
+      content="TERRA Series 01 — a mirror-chrome home espresso machine presented in a bright graphic studio. Explore espresso, latte and ristretto configurations."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23161616'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='900' fill='%23f2efe7' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+    <title>TERRA — Chrome Espresso Machine</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/d37b19e9-7ebc-5698-962c-e7726c8a79cf/site/assets/index-DRd_03kQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/d37b19e9-7ebc-5698-962c-e7726c8a79cf/site/assets/index-BqRWIfk_.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="TERRA home">
+          <span class="brand-mark">T</span>
+          <span class="brand-name">TERRA</span>
+          <span class="brand-sub">Milano · 1962</span>
+        </a>
+        <div class="topbar-right">
+          <span class="pill"><i></i>Series 01</span>
+          <span class="topbar-label">The Atelier Collection</span>
+          <button class="menu-btn" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="stage-label" aria-hidden="true">
+        <span class="stage-index">00</span>
+        <span class="stage-rule"></span>
+        <span class="stage-name">Studio<br />West</span>
+      </div>
+
+      <section class="hero-copy">
+        <p class="eyebrow"><span></span>Professional espresso · Reimagined</p>
+        <h1>Chrome<br /><em>in motion.</em></h1>
+        <p class="lede">
+          A hand-finished, mirror-polished body with a 58&nbsp;mm brew group.
+          Every detail tuned for the ritual.
+        </p>
+      </section>
+
+      <aside class="spec-card" id="specCard" aria-live="polite">
+        <div class="spec-top">
+          <span class="mono">Now viewing</span>
+          <span class="spec-step" id="specStep">01 / 03</span>
+        </div>
+        <h2 id="specTitle">Espresso</h2>
+        <p id="specDesc">
+          The purest expression. A compact dose, a quick pull, and nothing to
+          hide behind.
+        </p>
+        <dl class="spec-list">
+          <div><dt>Dose</dt><dd id="specDose">9 g</dd></div>
+          <div><dt>Extraction</dt><dd id="specTime">22 s</dd></div>
+          <div><dt>Basket</dt><dd id="specBasket">Single</dd></div>
+        </dl>
+      </aside>
+
+      <nav class="presets" aria-label="Choose a drink">
+        <button class="preset is-active" data-drink="espresso" aria-pressed="true">
+          <span class="preset-num">01</span>
+          <span class="preset-body">
+            <span class="preset-name">Espresso</span>
+            <span class="preset-meta mono">9 g · 22 s</span>
+          </span>
+          <span class="preset-dot"></span>
+        </button>
+        <button class="preset" data-drink="latte" aria-pressed="false">
+          <span class="preset-num">02</span>
+          <span class="preset-body">
+            <span class="preset-name">Latte</span>
+            <span class="preset-meta mono">18 g · 28 s</span>
+          </span>
+          <span class="preset-dot"></span>
+        </button>
+        <button class="preset" data-drink="ristretto" aria-pressed="false">
+          <span class="preset-num">03</span>
+          <span class="preset-body">
+            <span class="preset-name">Ristretto</span>
+            <span class="preset-meta mono">7 g · 16 s</span>
+          </span>
+          <span class="preset-dot"></span>
+        </button>
+      </nav>
+
+      <div class="hint mono" id="hint">Drag to orbit · Scroll to zoom</div>
+
+      <footer class="bottombar">
+        <span class="mono">© 2026 Terra Macchine</span>
+        <span class="bottombar-center mono">Mirror chrome · Walnut · 1350 W</span>
+        <button class="cta" id="cta">
+          Configure yours
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h13M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </footer>
+    </div>
+  </body>
+</html>

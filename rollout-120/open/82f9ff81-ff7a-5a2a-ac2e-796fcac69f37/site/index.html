@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a08" />
+    <meta name="description" content="The Long Firing — an editorial study of one vessel, made layer by layer in a dim workshop." />
+    <title>The Long Firing — A Study in Clay & Heat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Söhne:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/82f9ff81-ff7a-5a2a-ac2e-796fcac69f37/site/assets/index-ZFeWThMB.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/82f9ff81-ff7a-5a2a-ac2e-796fcac69f37/site/assets/index-CRkC_4r-.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="A ceramic 3D printer building a vessel inside a dim workshop"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <div class="editorial-wash"></div>
+
+      <header class="masthead">
+        <a class="logo" href="#top" aria-label="The Long Firing home">
+          <span class="logo-mark">LF</span>
+          <span class="logo-text">The Long Firing</span>
+        </a>
+        <nav class="nav">
+          <a href="#matter">Matter</a>
+          <a href="#method">Method</a>
+          <a href="#fire">Fire</a>
+        </nav>
+        <div class="issue">Issue 07 &nbsp;/&nbsp; Ceramics</div>
+      </header>
+
+      <aside class="rail" aria-hidden="true">
+        <span class="rail-label">A study in clay &amp; heat</span>
+        <span class="rail-rule"></span>
+        <span class="rail-year">MMXXVI</span>
+      </aside>
+
+      <div class="hud" aria-live="polite">
+        <div class="hud-top">
+          <span class="hud-label">Layer</span>
+          <span class="hud-value" id="layerValue">000</span>
+          <span class="hud-of">/ 240</span>
+        </div>
+        <div class="hud-track"><span id="layerFill"></span></div>
+        <div class="hud-row">
+          <span id="stageName">The Print Bed</span>
+          <span id="tempValue">19°C</span>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <span id="progressFill"></span>
+      </div>
+
+      <div class="scroll-cue" id="scrollCue">
+        <span>Scroll to begin</span>
+        <span class="cue-line"></span>
+      </div>
+
+      <main id="top">
+        <section class="panel hero" data-stage="0">
+          <div class="hero-copy">
+            <p class="kicker">A craft report from the night shift</p>
+            <h1>The Long<br /><em>Firing</em></h1>
+            <p class="standfirst">One vessel, 240 layers of porcelain slip, and the long, silent hours between a machine’s first movement and the kiln’s last glow.</p>
+            <div class="byline">
+              <span>Words &amp; Photography</span>
+              <span>Studio Nocturne</span>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <figcaption>
+              <span class="fig-no">Fig. 01</span>
+              <span>The workshop at 02:14, lit by the kiln door.</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="panel chapter" data-stage="1" id="matter">
+          <div class="spacer"></div>
+          <article class="copy-block left">
+            <p class="chapter-no">01 &mdash; Matter</p>
+            <h2>A ribbon of<br /><em>liquid stone</em></h2>
+            <p class="body-copy">Porcelain slip is heavier than it looks. It leaves the nozzle at a measured pace, 1.2 millimetres wide, bright as wet chalk against the darkness.</p>
+            <p class="body-copy">The machine does not hurry. Each coil must find the one beneath it before the next begins.</p>
+            <span class="caption">The extruder, held at 22°C. A single pass takes ninety seconds.</span>
+          </article>
+          <blockquote class="pullquote right">
+            <p>“The machine has no memory of the last layer. Only the one it is making now.”</p>
+            <cite>— Mara Voss, studio technician</cite>
+          </blockquote>
+        </section>
+
+        <section class="panel chapter" data-stage="2" id="method">
+          <div class="spacer"></div>
+          <blockquote class="pullquote left tall">
+            <p>“A vessel is only a record of the time it took to become one.”</p>
+            <cite>— Notes on the process, 04:40</cite>
+          </blockquote>
+          <article class="copy-block right">
+            <p class="chapter-no">02 &mdash; Method</p>
+            <h2>Forty metres<br />of <em>patience</em></h2>
+            <p class="body-copy">The wall rises in a slow spiral. The gallery is unlit, but the clay catches everything &mdash; the pale spill of the screen, the ember-coloured edge of the kiln behind it.</p>
+            <div class="data-row">
+              <div><span class="data-label">Nozzle</span><span class="data-value">1.2 mm</span></div>
+              <div><span class="data-label">Layers</span><span class="data-value">240</span></div>
+              <div><span class="data-label">Clay</span><span class="data-value">4.8 kg</span></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel chapter" data-stage="3" id="rise">
+          <div class="spacer"></div>
+          <article class="copy-block left">
+            <p class="chapter-no">03 &mdash; Rise</p>
+            <h2>The wall finds<br />its <em>silhouette</em></h2>
+            <p class="body-copy">An hour passes. The form is no longer a question of geometry; it has weight, a centre, a shadow of its own. The extruder begins to lift away.</p>
+            <p class="body-copy">Still soft. Still holding.</p>
+            <span class="caption">Layer 214 of 240. The lip is left deliberately uneven.</span>
+          </article>
+        </section>
+
+        <section class="panel chapter" data-stage="4" id="kiln">
+          <div class="spacer"></div>
+          <article class="copy-block right wide">
+            <p class="chapter-no">04 &mdash; Rest</p>
+            <h2>Soft clay must<br /><em>learn to wait</em></h2>
+            <p class="body-copy">The vessel is lifted from the bed and set on a bat beside the kiln. For twelve hours it dries in the dark, giving up moisture one gram at a time.</p>
+            <span class="caption">Greenware, unglazed. The kiln door is opened for a moment only.</span>
+          </article>
+        </section>
+
+        <section class="panel chapter fire" data-stage="5" id="fire">
+          <div class="spacer"></div>
+          <blockquote class="pullquote left">
+            <p>“At cone six, the clay stops being a shape and becomes a fact.”</p>
+            <cite>— A note pinned above the kiln</cite>
+          </blockquote>
+          <article class="copy-block right">
+            <p class="chapter-no">05 &mdash; Fire</p>
+            <h2>Twelve hundred<br />degrees of <em>light</em></h2>
+            <p class="body-copy">The kiln closes. Heat climbs through the body of the vessel, through the quartz, through the seams between every coiled layer. What enters is soft. What leaves is stone.</p>
+            <div class="data-row">
+              <div><span class="data-label">Cone</span><span class="data-value">6</span></div>
+              <div><span class="data-label">Peak</span><span class="data-value">1222°C</span></div>
+              <div><span class="data-label">Duration</span><span class="data-value">11 h</span></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel finale" data-stage="6">
+          <div class="finale-copy">
+            <p class="chapter-no">06 &mdash; The Vessel</p>
+            <h2>Still warm.<br /><em>Still whole.</em></h2>
+            <p class="body-copy">Morning. The kiln has cooled to a low amber. The vessel is taken out with tongs and set on the bench, where it ticks faintly as it releases its heat.</p>
+            <div class="final-meta">
+              <span>No. 07 &mdash; “Quiet Column”</span>
+              <span>Porcelain, wood ash glaze</span>
+              <span>Ø 184 &times; H 312 mm</span>
+            </div>
+          </div>
+          <div class="colophon">
+            <span>The Long Firing</span>
+            <span>Set in Instrument Serif &amp; Söhne</span>
+            <span>Studio Nocturne, 2026</span>
+          </div>
+        </section>
+      </main>
+
+      <div class="scene-caption" id="sceneCaption">
+        <span class="live-dot"></span>
+        <span>Live workshop view</span>
+      </div>
+    </div>
+  </body>
+</html>

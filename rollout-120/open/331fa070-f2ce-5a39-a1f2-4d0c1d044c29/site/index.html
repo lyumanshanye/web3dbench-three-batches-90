@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e7f5f7" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%2216%22 fill=%22%23173f3a%22/%3E%3Cpath d=%22M16 26V12M16 16c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-5c4 0 7-3 7-7-4 0-7 3-7 7Z%22 fill=%22none%22 stroke=%22%23f5d889%22 stroke-width=%221.6%22/%3E%3C/svg%3E" />
+    <meta name="description" content="Ascend the terraces of Demeter's agricultural command center." />
+    <title>Demeter · Season Command</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/331fa070-f2ce-5a39-a1f2-4d0c1d044c29/site/assets/index-DNbl9Tpu.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/331fa070-f2ce-5a39-a1f2-4d0c1d044c29/site/assets/index-DxZiNDWs.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D tour of Demeter's agricultural command center"></canvas>
+      <div class="atmosphere" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Demeter command center home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V12M16 16c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-5c4 0 7-3 7-7-4 0-7 3-7 7Z"/></svg>
+          </span>
+          <span>
+            <strong>DEMETER</strong>
+            <small>SEASON COMMAND</small>
+          </span>
+        </a>
+        <div class="status"><i></i><span>All mortal grids nominal</span><b id="clock">08:42 UTC</b></div>
+        <button class="sound-toggle" id="sound-toggle" aria-label="Toggle ambient sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="sound-wave" d="M16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12"/></svg>
+        </button>
+      </header>
+
+      <aside class="route-panel">
+        <div class="eyebrow">YOUR ASCENT</div>
+        <nav aria-label="Tour stops">
+          <button class="route-stop active" data-stop="0">
+            <span class="stop-node">01</span>
+            <span><b>Seed vault</b><small>Origins &amp; reserves</small></span>
+          </button>
+          <button class="route-stop" data-stop="1">
+            <span class="stop-node">02</span>
+            <span><b>Irrigation terraces</b><small>Flow &amp; fieldcraft</small></span>
+          </button>
+          <button class="route-stop" data-stop="2">
+            <span class="stop-node">03</span>
+            <span><b>Season observatory</b><small>Weather &amp; dispatch</small></span>
+          </button>
+        </nav>
+        <div class="route-progress"><span id="route-progress"></span></div>
+        <p class="route-hint"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> to ascend <span>·</span> drag to look</p>
+      </aside>
+
+      <section class="chapter-copy" aria-live="polite">
+        <div class="chapter-index"><span id="chapter-number">01</span><i></i><span>03</span></div>
+        <p class="eyebrow" id="chapter-kicker">THE FOUNDATION</p>
+        <h1 id="chapter-title">Seed Vault<br /><em>Atrium</em></h1>
+        <p id="chapter-body">Every mortal harvest begins here. Beneath the living terraces, ten thousand years of seed memory wait in golden stasis.</p>
+        <div class="chapter-meta" id="chapter-meta">
+          <span><small>STORED VARIETIES</small><b>10,482</b></span>
+          <span><small>VIABILITY</small><b>99.8%</b></span>
+        </div>
+      </section>
+
+      <section class="weather-card" id="weather-card" aria-live="polite">
+        <div class="weather-heading">
+          <span class="weather-icon" id="weather-icon"></span>
+          <span><small>SEASON PREVIEW</small><b id="weather-season">Spring</b></span>
+          <span class="live-tag">LIVE MODEL</span>
+        </div>
+        <div class="weather-temp"><b id="weather-temp">18°</b><span id="weather-range">9° / 22°</span></div>
+        <p id="weather-pattern">Gentle rain · 14 day cycle</p>
+        <div class="forecast" id="forecast"></div>
+        <button id="dispatch-button">Dispatch this season <span>→</span></button>
+      </section>
+
+      <div class="globe-label" id="globe-label" aria-hidden="true">
+        <span>SEASON GLOBE</span><b id="globe-label-name">Spring</b><small>hover to preview</small>
+      </div>
+
+      <div class="tour-controls">
+        <button id="prev-stop" aria-label="Previous terrace">
+          <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <div class="stop-pips"><i class="active"></i><i></i><i></i></div>
+        <button id="next-stop" aria-label="Next terrace">
+          <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <button class="explore-toggle" id="explore-toggle" aria-pressed="false">
+        <span class="toggle-icon"><i></i></span>
+        <span><small>NAVIGATION</small><b>Free explore</b></span>
+      </button>
+
+      <div class="compass" aria-hidden="true">
+        <span>N</span><i></i><span class="compass-mark" id="compass-mark">↗</span>
+      </div>
+
+      <div class="summit-hint" id="summit-hint">
+        <span class="hint-orbit"></span>
+        <span><b>Four worlds, one command</b><small>Hover a season globe to read its weather pattern</small></span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-mark"><span></span><i></i></div>
+        <p class="eyebrow">PREPARING THE TERRACES</p>
+        <div class="loading-bar"><span></span></div>
+      </div>
+
+      <div class="toast" id="toast" role="status"></div>
+    </main>
+  </body>
+</html>

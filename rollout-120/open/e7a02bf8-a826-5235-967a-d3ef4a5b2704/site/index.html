@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b13" />
+    <meta
+      name="description"
+      content="Moon Dust — an interactive moonlit powder compact. Brush the surface to wake its hidden constellations."
+    />
+    <title>Moon Dust — Maison Lunaire</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/e7a02bf8-a826-5235-967a-d3ef4a5b2704/site/assets/index-BFEelvZW.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/e7a02bf8-a826-5235-967a-d3ef4a5b2704/site/assets/index-DDSwMb2E.css">
+  </head>
+  <body>
+    <main id="app" aria-label="Interactive moonlit powder compact">
+      <canvas id="scene" aria-hidden="true"></canvas>
+
+      <div class="wash" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <a class="wordmark" href="/" aria-label="Maison Lunaire home">
+          <span class="wordmark__star" aria-hidden="true">✦</span>
+          <span>Maison Lunaire</span>
+        </a>
+        <p class="edition">Compacts pour l'heure bleue</p>
+        <p class="edition edition--right">No. 07 <span>·</span> 12 g ℮</p>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow"><span></span> Pressed moonlight</p>
+        <h1 id="title">Moon <em>Dust</em></h1>
+        <p class="poem">A little night, kept in your pocket.<br />Brush the pale craters and the dark remembers.</p>
+      </section>
+
+      <aside class="product-note" aria-hidden="true">
+        <span class="product-note__line"></span>
+        <p>Édition Minuit</p>
+        <p>Poudre de Lune</p>
+      </aside>
+
+      <div class="hint" id="hint">
+        <span class="hint__mark" aria-hidden="true">
+          <span></span>
+        </span>
+        <span class="hint__copy">
+          <span>Drag the brush across the moon</span>
+          <small>Three constellations are sleeping in the powder.</small>
+        </span>
+      </div>
+
+      <div class="found" id="found" aria-label="Constellations discovered">
+        <p class="found__heading">Found in the dark</p>
+        <ol>
+          <li data-constellation="moth"><span>I</span><b>The Moth</b><i></i></li>
+          <li data-constellation="veil"><span>II</span><b>The Veil</b><i></i></li>
+          <li data-constellation="tide"><span>III</span><b>The Tide</b><i></i></li>
+        </ol>
+        <p class="found__whisper" id="whisper">What the night kept, it now gives back.</p>
+      </div>
+
+      <p class="coordinate" aria-hidden="true">46° 12′ N <span>·</span> 02:13</p>
+
+      <div class="cursor" id="cursor" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <div class="loading" id="loading" aria-live="polite">
+        <div class="loading__moon" aria-hidden="true">
+          <span></span>
+        </div>
+        <p>Opening the compact</p>
+      </div>
+
+      <p class="sr-only" id="status" aria-live="polite"></p>
+      <noscript>This experience needs JavaScript enabled to render the moonlit compact.</noscript>
+    </main>
+
+  </body>
+</html>

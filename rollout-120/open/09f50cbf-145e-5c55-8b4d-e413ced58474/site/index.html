@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪁</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f0eadb" />
+    <meta name="description" content="Wind Atlas: an illustrated field guide to the winds of the world and the kites that read them." />
+    <title>Wind Atlas — A Field Guide to Winds & Kites</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/09f50cbf-145e-5c55-8b4d-e413ced58474/site/assets/index-uaNuY_Lg.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/09f50cbf-145e-5c55-8b4d-e413ced58474/site/assets/index-9Q7a6U66.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <a class="brand" href="#atlas" aria-label="Wind Atlas home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none"><path d="M22 3.5 37 20.5 22 40.5 7 20.5 22 3.5Z" stroke="currentColor"/><path d="M22 3.5v37M7 20.5h30M22 20.5l-8 8m8-8 8 8" stroke="currentColor"/></svg>
+          </span>
+          <span>WIND<br/><i>ATLAS</i></span>
+        </a>
+        <div class="edition">A field guide to moving air<br/><span>Vol. 01 · 2026</span></div>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="#atlas" class="active">The atlas</a>
+          <a href="#reading">Reading the wind</a>
+          <a href="#colophon">About</a>
+        </nav>
+        <button class="menu-toggle" aria-label="Open contents" aria-expanded="false"><span></span><span></span></button>
+      </header>
+
+      <main>
+        <section class="hero" id="atlas">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>Expedition no. 09</span><span>32°N — 35°S</span></p>
+            <h1>Follow the wind.<br/><em>Read the sky.</em></h1>
+            <p class="intro">Kites are among our oldest instruments for the air. Across coastlines, plateaus, and mountain valleys, their shapes hold generations of weather knowledge.</p>
+          </div>
+          <div class="hero-aside">
+            <span class="orbit-label">A study in six winds</span>
+            <p>Turn the page of the atmosphere. Select a marker on the map to enter a region.</p>
+            <div class="wind-key"><span class="wind-key-line"></span><span>Prevailing flow</span><span class="wind-key-arrow">→</span></div>
+          </div>
+
+          <div class="atlas-stage" id="atlas-stage">
+            <div class="scene-wrap" aria-hidden="true">
+              <canvas id="atlas-canvas"></canvas>
+            </div>
+            <div class="map-chrome" aria-hidden="true">
+              <span class="coord coord-n">90° N</span>
+              <span class="coord coord-s">90° S</span>
+              <span class="coord coord-w">180° W</span>
+              <span class="coord coord-e">180° E</span>
+              <span class="compass"><b>N</b><i></i></span>
+              <span class="scale-bar"><i></i><span>3,000 km</span></span>
+              <span class="graticule-label">Plate 01 · The World in Motion</span>
+            </div>
+            <div class="map-toolbar">
+              <button class="icon-btn" id="zoom-out" aria-label="Zoom out">−</button>
+              <button class="icon-btn" id="zoom-in" aria-label="Zoom in">+</button>
+              <button class="icon-btn compass-btn" id="reset-view" aria-label="Reset view">
+                <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 3 7-3 11-3-11 3-7Z" stroke="currentColor"/><path d="M9 10h6" stroke="currentColor"/></svg>
+              </button>
+            </div>
+            <div class="region-label" id="region-label" aria-hidden="true">
+              <span>NOW VIEWING</span><strong>Global circulation</strong>
+            </div>
+            <div class="map-hint">Drag to explore <span>·</span> Select a station</div>
+            <div class="marker-labels" id="marker-labels"></div>
+          </div>
+
+          <aside class="index-panel" aria-label="Regional index">
+            <div class="index-head">
+              <span>Regional index</span><span>06 stations</span>
+            </div>
+            <div class="index-list" id="index-list"></div>
+            <div class="index-foot">
+              <span class="live-dot"></span>
+              <span>Live wind field<br/><b id="utc-clock">00:00 UTC</b></span>
+              <button aria-label="View field notes">↗</button>
+            </div>
+          </aside>
+        </section>
+
+        <section class="field-notes" id="field-notes" aria-live="polite">
+          <div class="notes-rule">
+            <span class="chapter-no" id="chapter-no">— 01 / 06</span>
+            <span class="rule"></span>
+            <span class="mini-coord" id="mini-coord">51.5°N · 0.1°W</span>
+          </div>
+          <div class="notes-grid">
+            <div class="notes-title">
+              <p class="eyebrow" id="region-kicker">Station 01 · England</p>
+              <h2 id="region-name">Hampstead<br/><em>Heath</em></h2>
+              <p class="region-subtitle" id="region-subtitle">London, United Kingdom</p>
+              <svg class="kite-illustration" viewBox="0 0 220 270" fill="none" aria-hidden="true">
+                <g id="kite-drawing">
+                  <path d="M110 20 195 108 110 235 25 108 110 20Z" fill="#e7b977" fill-opacity=".2" stroke="#223a3d" stroke-width="1.4"/>
+                  <path d="m110 20 22 88-22 127-22-127 22-88Z" stroke="#223a3d" stroke-width="1"/>
+                  <path d="M25 108h170M110 20v88" stroke="#223a3d" stroke-width="1"/>
+                  <path d="M110 235c18 4 18 18 30 20" stroke="#223a3d" stroke-width="1.2"/>
+                  <path d="M132 248c5-7 13-3 11 3-2 7 5 7 8 3" stroke="#223a3d" stroke-width="1.2"/>
+                  <path d="M148 260c4-6 11-3 10 3" stroke="#223a3d" stroke-width="1.2"/>
+                  <path d="M110 20v-14M71 55l8 8M149 55l-8 8M56 91l11 3M164 91l-11 3" stroke="#c26043" stroke-width="1"/>
+                </g>
+              </svg>
+              <p class="drawing-caption">Fig. <span id="figure-no">01</span> — <span id="kite-name">The Eddy Bow</span></p>
+            </div>
+            <article class="notes-copy">
+              <p class="lede" id="region-lede">On the high ground above London, a box kite made from paper and ash became a weather instrument before it became a pastime.</p>
+              <p id="region-body">In the 1890s, meteorologist Archibald McAdie and others flew box kites from open ridges to sample the upper air. The Hampstead kite grounds taught a simple lesson: the wind is not uniform. It bends around trees, gathers along ridgelines, and changes character only a few hundred feet above the city.</p>
+              <div class="note-cards">
+                <div><span class="card-label">Wind character</span><strong id="wind-character">A shifting southwesterly</strong><p id="wind-text">Atlantic air, lifted and combed by the Heath, arrives in quick changes of direction.</p></div>
+                <div><span class="card-label">The kite</span><strong id="kite-type">The Eddy Bow</strong><p id="kite-text">A tall, cellular box kite with bowed cross-spars, built for a steady lift in gusty inland air.</p></div>
+              </div>
+              <blockquote id="quote">“The kite was a small observatory, hoisted by string.”<cite id="quote-cite">— Notes from the Heath, 1894</cite></blockquote>
+            </article>
+            <aside class="notes-stats">
+              <div class="stat"><span>Typical season</span><strong id="season">Oct — Mar</strong></div>
+              <div class="stat"><span>Mean wind</span><strong id="wind-speed">14 <small>km/h</small></strong></div>
+              <div class="stat"><span>Best hour</span><strong id="best-hour">09:00 — 15:00</strong></div>
+              <div class="stat compass-stat"><span>Prevailing</span><div class="compass-rose"><i id="wind-needle"></i><b>N</b><b>E</b><b>S</b><b>W</b></div><strong id="direction">SW</strong></div>
+              <button class="next-station" id="next-station"><span>Next station</span><strong id="next-name">Shibam, Yemen →</strong></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="reading" id="reading">
+          <div class="reading-head">
+            <p class="eyebrow">Field method · 03</p>
+            <h2>How to read<br/>a moving <em>page.</em></h2>
+            <p>Every wind carries its birthplace with it. These three signs help you find the story in the air.</p>
+          </div>
+          <div class="reading-cards">
+            <article><span class="num">I</span><svg viewBox="0 0 80 80" fill="none"><path d="M4 60c15-22 25-22 36 0 10-22 22-22 36 0M4 46c15-22 25-22 36 0 10-22 22-22 36 0M4 32c15-22 25-22 36 0 10-22 22-22 36 0" stroke="currentColor" stroke-width="1.2"/></svg><h3>Watch the ripples</h3><p>Long, parallel lines on water mean steady wind. Short, dark chop signals gusts and a shifting boundary.</p></article>
+            <article><span class="num">II</span><svg viewBox="0 0 80 80" fill="none"><path d="M40 7v66M20 24l20-10 20 10M12 54h56M20 40h40" stroke="currentColor" stroke-width="1.2"/><circle cx="40" cy="40" r="5" fill="currentColor"/></svg><h3>Face the breeze</h3><p>Stand with the wind at your back. The kite rises ahead of you; the string pulls low and even when the air is ready.</p></article>
+            <article><span class="num">III</span><svg viewBox="0 0 80 80" fill="none"><path d="M6 67 25 45l12 9 18-30 19 14" stroke="currentColor" stroke-width="1.2"/><path d="M6 24h20M6 34h36M6 44h12" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 4"/></svg><h3>Notice the terrain</h3><p>Hills speed the wind; valleys slow and turn it. Follow the contours until the air’s path becomes visible.</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer id="colophon">
+        <span class="brand-mark small"><svg viewBox="0 0 44 44" fill="none"><path d="M22 3.5 37 20.5 22 40.5 7 20.5 22 3.5Z" stroke="currentColor"/><path d="M22 3.5v37M7 20.5h30" stroke="currentColor"/></svg></span>
+        <span>Wind Atlas · An illustrated field guide</span>
+        <span>Plates drawn from meteorological and cultural records</span>
+        <a href="#atlas">Return to map ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>

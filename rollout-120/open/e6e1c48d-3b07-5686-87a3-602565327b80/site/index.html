@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/web3dbench-three-batches-90/rollout-120/open/e6e1c48d-3b07-5686-87a3-602565327b80/site/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5d355e" />
+    <meta name="description" content="Stillwater Shrine — a quiet place for reflection. Drop a pebble, watch the ripples, and let your thoughts settle." />
+    <title>Stillwater Shrine</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/e6e1c48d-3b07-5686-87a3-602565327b80/site/assets/index-BAOpY9Hm.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/e6e1c48d-3b07-5686-87a3-602565327b80/site/assets/index-rN3DA1pc.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="A torii shrine beside still water at sunset"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="wordmark"><span class="seal" aria-hidden="true">静</span><span>Stillwater Shrine</span></div>
+        <div class="masthead-note">A place to pause</div>
+      </header>
+
+      <main class="intro">
+        <p class="eyebrow">A quiet sanctuary</p>
+        <h1>Let the water<br /><em>carry it.</em></h1>
+        <p class="lede">Hold what weighs on you. When you are ready, let it go —<br class="wide" /> the water will remember for a moment, then return to stillness.</p>
+      </main>
+
+      <aside class="reflection-card" aria-live="polite">
+        <span class="card-label">Your reflection</span>
+        <p id="intention">What are you setting down today?</p>
+        <button id="change-intention" type="button">Change intention</button>
+      </aside>
+
+      <div class="guide" id="guide">
+        <span class="mouse" aria-hidden="true"><span class="mouse-dot"></span></span>
+        <span>Tap the water to release a pebble</span>
+      </div>
+
+      <div class="hud">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="sound-label">Sound on</span>
+        </button>
+        <span class="ripple-count" id="ripple-count">0 ripples</span>
+      </div>
+
+      <div class="veil" id="veil" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>

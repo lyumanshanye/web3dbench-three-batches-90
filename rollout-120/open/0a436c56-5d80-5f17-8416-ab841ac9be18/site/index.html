@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RIZE ONE — Court Lab</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/0a436c56-5d80-5f17-8416-ab841ac9be18/site/assets/index-CZo3abkU.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/0a436c56-5d80-5f17-8416-ab841ac9be18/site/assets/index-CKD1DVTo.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div class="motion-fx"></div>
+      <div class="speed-lines"></div>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><span>R</span></div>
+          <div class="brand-text">
+            <b>RIZE<span>ONE</span></b>
+            <small>PERFORMANCE LAB / 01</small>
+          </div>
+        </div>
+        <div class="top-meta">
+          <div class="meta-chip"><i class="live"></i> COURT CAM <em id="fps">60</em> FPS</div>
+          <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">
+            <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside class="perf">
+        <div class="perf-title"><span>LIVE TELEMETRY</span><b id="perfState">IDLE / READY</b></div>
+        <div class="stat" data-stat="speed">
+          <div class="stat-head"><label>VELOCITY</label><b><span id="speedVal">0.0</span><small>M/S</small></b></div>
+          <div class="bar"><i id="speedBar"></i></div>
+        </div>
+        <div class="stat" data-stat="boost">
+          <div class="stat-head"><label>ENERGY BOOST</label><b><span id="boostVal">100</span><small>%</small></b></div>
+          <div class="bar"><i id="boostBar"></i></div>
+        </div>
+        <div class="stat" data-stat="grip">
+          <div class="stat-head"><label>COURT GRIP</label><b><span id="gripVal">100</span><small>%</small></b></div>
+          <div class="bar"><i id="gripBar"></i></div>
+        </div>
+        <div class="perf-foot">
+          <div><label>BEST AIR</label><b id="airVal">0.00<span>s</span></b></div>
+          <div><label>TOP SPEED</label><b id="topVal">0.0<span>m/s</span></b></div>
+        </div>
+        <div class="combo" id="combo"><span>COMBO</span><b id="comboVal">0</b><small>x</small></div>
+      </aside>
+
+      <div class="toast" id="toast"><span id="toastLabel">JUMP</span><b id="toastTitle">LOCKED IN</b><small id="toastSub">Max air reached</small></div>
+      <div class="popup-layer" id="popups"></div>
+
+      <section class="info">
+        <div class="eyebrow"><i></i> MODEL 04 · "COURT RUNNER"</div>
+        <h1>RIZE<span>ONE</span></h1>
+        <p class="tag">Built to break ankles.<br/><em>Not the other way around.</em></p>
+        <div class="spec-row">
+          <div><b>BOUNCE</b><span>94</span></div>
+          <div><b>SPEED</b><span>88</span></div>
+          <div><b>GRIP</b><span>96</span></div>
+        </div>
+      </section>
+
+      <nav class="dock" id="dock">
+        <div class="dock-head">
+          <span>TEST THE SHOE</span>
+          <small>KEYS <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></small>
+        </div>
+        <div class="dock-btns">
+          <button class="action" data-action="jump" data-key="1" style="--c:#c9ff3d">
+            <span class="num">01</span>
+            <svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg>
+            <div class="lbl"><b>JUMP</b><small>AIR TIME</small></div>
+            <span class="key">1</span>
+          </button>
+          <button class="action" data-action="sprint" data-key="2" style="--c:#ff6b2c">
+            <span class="num">02</span>
+            <svg viewBox="0 0 24 24"><path d="M5 6l7 6-7 6M12 6l7 6-7 6"/></svg>
+            <div class="lbl"><b>SPRINT</b><small>0 → 10.4 M/S</small></div>
+            <span class="key">2</span>
+          </button>
+          <button class="action" data-action="pivot" data-key="3" style="--c:#4d7cff">
+            <span class="num">03</span>
+            <svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 1114 4M4 14v-4M4 14h4"/><circle cx="18" cy="18" r="2"/></svg>
+            <div class="lbl"><b>PIVOT</b><small>GRIP CHECK</small></div>
+            <span class="key">3</span>
+          </button>
+        </div>
+        <div class="dock-track"><i id="energyTrack"></i></div>
+        <div class="dock-foot"><span>RIZE LABS · SS26</span><span id="dockHint">TAP A MOVE TO ACTIVATE THE SHOE</span></div>
+      </nav>
+
+      <div class="camera-pill">
+        <span class="dot"></span> ORBIT · DRAG TO ROTATE
+      </div>
+
+      <div class="loader" id="loader">
+        <div class="loader-inner">
+          <div class="loader-mark">R</div>
+          <div class="loader-bar"><i></i></div>
+          <div class="loader-text">WARMING UP THE COURT</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

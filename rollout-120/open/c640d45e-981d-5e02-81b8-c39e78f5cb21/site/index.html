@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Pavilions of Vanished Sound</title>
+    <meta name="theme-color" content="#080b0c" />
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/c640d45e-981d-5e02-81b8-c39e78f5cb21/site/assets/index-z0Q6v4Az.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/c640d45e-981d-5e02-81b8-c39e78f5cb21/site/assets/index-DJptnZX0.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="veil" class="veil">
+      <svg class="veil-sigil" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="3" />
+        <circle cx="50" cy="50" r="13" />
+        <circle cx="50" cy="50" r="24" />
+        <circle cx="50" cy="50" r="36" opacity="0.5" />
+        <circle cx="50" cy="50" r="49" opacity="0.22" />
+      </svg>
+      <p class="eyebrow">A small museum at night</p>
+      <h1>The Pavilions<br />of Vanished Sound</h1>
+      <p class="initiation">
+        Four chambers hold what the world no longer makes:<br />
+        the last calls of birds, the iron hum of streetcars,<br />
+        and the warm breath of old radios.
+      </p>
+      <button id="enter" class="enter"><span>Enter quietly</span></button>
+      <p class="hint">W A S D to walk &nbsp;·&nbsp; drag to look &nbsp;·&nbsp; headphones</p>
+    </div>
+
+    <div id="hud" class="hud">
+      <div class="masthead">
+        <span class="monogram">P·V·S</span>
+        <span class="location" id="location">The Court</span>
+      </div>
+      <div class="crosshair" id="crosshair"></div>
+      <div class="approach" id="approach">
+        <span class="approach-line"></span>
+        <span class="approach-word">listen</span>
+        <span class="approach-line"></span>
+      </div>
+      <div class="controls">
+        <span>W A S D &nbsp; walk</span>
+        <span>drag &nbsp; look</span>
+        <span id="sound-label">sound on</span>
+      </div>
+      <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound">
+        <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+
+  </body>
+</html>

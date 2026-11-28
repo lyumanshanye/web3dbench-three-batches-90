@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="400" viewBox="0 0 512 400">
+<rect width="512" height="400" fill="#f4ded7"/><rect x="30" y="30" width="5" height="357" fill="#7f473b"/>
+<path d="M30 31h452" stroke="#26463a" stroke-width="1.4" opacity=".4"/>
+<g font-family="monospace" font-size="8" fill="#26463a" letter-spacing="1"><text x="31" y="21">SOTTO / BOTANICAL SERIES</text><text x="481" y="21" text-anchor="end">NO. 04</text></g>
+<g font-family="Arial" font-size="11" fill="#26463a" letter-spacing="1.5"><text x="37" y="71">GREEN TOMATO LEAF</text></g>
+<text x="35" y="147" font-family="Georgia" font-style="italic" font-size="48" fill="#613b32">Tomato</text>
+<text x="35" y="186" font-family="Georgia" font-style="italic" font-size="48" fill="#613b32">Leaf</text>
+<path d="M35 270h442" stroke="#26463a" opacity=".35"/>
+<g font-family="monospace" font-size="7" fill="#7f473b"><text x="35" y="291">THE NOTE</text><text x="183" y="291">NOTES</text><text x="330" y="291">USE</text></g>
+<g font-family="Arial" font-size="9.5" fill="#4c4538"><text x="35" y="309">A green, snapped</text><text x="35" y="322">stem in a sunlit</text><text x="35" y="335">garden.</text><text x="183" y="309">Tomato leaf</text><text x="183" y="322">Basil / Galbanum</text><text x="183" y="335">Vetiver</text><text x="330" y="309">Lather, rinse,</text><text x="330" y="322">and keep the</text><text x="330" y="335">bottle by the sink.</text></g>
+<g font-family="monospace" font-size="6.5" fill="#26463a"><text x="35" y="360">INGREDIENTS &amp; CAUTIONS</text><text x="481" y="372" text-anchor="end" font-family="Arial" font-size="14" fill="#7f473b">↗</text></g>
+<text x="35" y="374" font-family="Arial" font-size="7" fill="#52655d">Aqua, cocamidopropyl betaine, parfum, solanum lycopersicum leaf extract. 75 ml.</text>
+</svg>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#153a2d" />
+    <meta name="description" content="Sort Yard — an interactive city recycling and sanitation hub." />
+    <title>Sort Yard · City Recycling Hub</title>
+    <link rel="preload" href="./assets/archivo-black-BTVu2TQR.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/dm-mono-Du9W-GAy.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/space-grotesk-5PZORFv8.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DYpMQxqZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5gvjc0v.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D recycling facility"></canvas>
+
+      <header class="masthead">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><path d="M18 4 5 26h9l-4 7h16l-4-7h9L18 4Zm0 9 5.4 8h-3.6l3 5h-9.6l3-5h-3.6L18 13Z" fill="currentColor"/></svg>
+          </div>
+          <div>
+            <div class="brand-name">SORT YARD</div>
+            <div class="brand-sub">CITY RECYCLING &amp; SANITATION</div>
+          </div>
+        </div>
+        <div class="top-status">
+          <span class="live-dot"></span>
+          <span id="shift-label">DAY SHIFT · LIVE</span>
+          <span class="status-sep"></span>
+          <span>08:42</span>
+        </div>
+        <button class="sound-btn" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="sound-wave" d="M16 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>
+        </button>
+      </header>
+
+      <aside class="scorecard">
+        <div class="eyebrow"><span class="ticker-chip">STREAM 01</span><span>FACILITY SCORECARD</span></div>
+        <h1 id="stream-title">Bottles<br><em>&amp; Cans</em></h1>
+        <p id="stream-desc" class="stream-desc">Lightweight packaging gets a fast track through optical sorting.</p>
+
+        <div class="score-row">
+          <div class="score-label">DIVERTED TODAY</div>
+          <div class="score"><span id="score-value">24.8</span><span class="unit">t</span></div>
+          <div class="score-trend" id="score-trend">▲ 12.4% VS. LAST TUE</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-icon">↗</span><strong id="stat-trucks">18</strong><span>TRUCKS IN</span></div>
+          <div class="stat"><span class="stat-icon">◒</span><strong id="stat-contam">2.1%</strong><span>CONTAMINATION</span></div>
+        </div>
+
+        <div class="score-lines" aria-label="Line status">
+        <div><span><i class="line-dot"></i>PKG <b id="line-pkg">94%</b></span><span class="line-rail"><i id="bar-pkg" style="width:94%"></i></span></div>
+        <div><span><i class="line-dot"></i>ORG <b id="line-org">88%</b></span><span class="line-rail"><i id="bar-org" style="width:88%"></i></span></div>
+        <div><span><i class="line-dot"></i>PAP <b id="line-pap">91%</b></span><span class="line-rail"><i id="bar-pap" style="width:91%"></i></span></div>
+      </div>
+
+      <div class="system-status"><span><i></i>OPTICAL SORTER</span><span><i></i>BELT DRIVE</span><span><i></i>CHUTE LOCK</span><strong>ALL SYSTEMS GO</strong></div>
+
+      <div class="route-card">
+          <div class="route-heading"><span>NOW ROUTING</span><span class="route-code" id="route-code">PKG → BAY 03</span></div>
+          <div class="route-line"><span class="route-node active"></span><span class="route-rail"></span><span class="route-node"></span><span class="route-rail"></span><span class="route-node"></span></div>
+          <div class="route-labels"><span>INTAKE</span><span>OPTICAL</span><span>BALER</span></div>
+        </div>
+      </aside>
+
+      <section class="stream-picker" aria-label="Choose a waste stream">
+        <div class="picker-inner">
+          <div class="picker-title"><span>SELECT</span> WASTE STREAM</div>
+          <div class="stream-tabs" role="tablist" id="stream-tabs"></div>
+        </div>
+      </section>
+
+      <div class="view-controls">
+        <button id="reset-view" class="round-btn" title="Reset camera" aria-label="Reset camera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11a9 9 0 1 1 2.6 6.4"/><path d="M3 5v6h6"/></svg>
+        </button>
+        <div class="drag-hint"><span class="mouse-icon"></span>DRAG TO ORBIT</div>
+      </div>
+
+      <div class="legend">
+        <span><i class="legend-dot dot-a"></i><span id="legend-a">PET / HDPE</span></span>
+        <span><i class="legend-dot dot-b"></i><span id="legend-b">ALUMINUM</span></span>
+        <span><i class="legend-dot dot-c"></i><span id="legend-c">RESIDUE</span></span>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite">
+        <span class="toast-icon">✓</span>
+        <div><strong id="toast-title">STREAM SWITCHED</strong><span id="toast-text">Optical sorters recalibrated</span></div>
+      </div>
+    </div>
+  </body>
+</html>

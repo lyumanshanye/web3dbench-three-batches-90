@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1b1712" />
+    <meta
+      name="description"
+      content="Silt is a scroll-driven Three.js journey following one grain of sediment from eroding peaks to a growing delta."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1712'/%3E%3Cpath d='M19 38c8-4 16-4 26 0M23 28c6-2 12-2 18 0M29 18c2-1 5-1 7 0' fill='none' stroke='%23e7b47f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>Silt — The Long Way Down</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/7c5038be-71a8-5c77-b352-77d5bca292ed/site/assets/index-CRGA_dJm.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/7c5038be-71a8-5c77-b352-77d5bca292ed/site/assets/index-CuKblWk6.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#top" data-jump="0" aria-label="Silt, return to the beginning">
+          <span class="brand__name">Silt</span>
+          <span class="brand__line"></span>
+          <span class="brand__descriptor">A sediment story</span>
+        </a>
+        <div class="topbar__meta" aria-hidden="true">
+          <span>Field study no. 01</span>
+          <span class="topbar__divider"></span>
+          <span>Summit to sea</span>
+        </div>
+        <div class="chapter-counter" aria-live="polite">
+          <span id="chapter-number">00</span>
+          <span class="chapter-counter__slash">/</span>
+          <span>04</span>
+        </div>
+      </header>
+
+      <main class="narrative" id="top">
+        <article class="chapter chapter--hero is-active" data-panel="0">
+          <p class="eyebrow"><span></span> An interactive field note</p>
+          <h1>The Long<br /><em>Way Down</em></h1>
+          <p class="lede">
+            One grain of feldspar. A thousand storms. A journey measured not in
+            miles, but in millennia.
+          </p>
+          <button class="scroll-cue" type="button" data-jump="1">
+            <span class="scroll-cue__disc"><i></i></span>
+            <span>Begin the descent</span>
+          </button>
+        </article>
+
+        <article class="chapter chapter--story" data-panel="1">
+          <p class="kicker"><span>01</span> Source · 2,400 m</p>
+          <h2>Born in<br /><em>stone.</em></h2>
+          <p class="body-copy">
+            Frost opens a hairline crack. Water enters, freezes, and widens it.
+            After a hundred winters, a fragment of mountain becomes a grain.
+          </p>
+          <div class="field-note">
+            <span class="field-note__label">Field note</span>
+            <p>Frost wedging can move a boulder farther in one season than a river moves it in a day.</p>
+          </div>
+        </article>
+
+        <article class="chapter chapter--story chapter--right" data-panel="2">
+          <p class="kicker"><span>02</span> Passage · 1,120 m</p>
+          <h2>The braided<br /><em>way.</em></h2>
+          <p class="body-copy">
+            Meltwater takes hold. The grain is rolled, lifted, and dropped again
+            as channels divide around islands of their own making.
+          </p>
+          <div class="field-note">
+            <span class="field-note__label">Field note</span>
+            <p>A grain can travel hundreds of kilometres in suspension—or less than a metre in a single flood.</p>
+          </div>
+        </article>
+
+        <article class="chapter chapter--story" data-panel="3">
+          <p class="kicker"><span>03</span> Floodplain · 80 m</p>
+          <h2>A slow<br /><em>settling.</em></h2>
+          <p class="body-copy">
+            The valley opens. Water slows, spreads, and surrenders its load in
+            fine layers that will become soil, terrace, and field.
+          </p>
+          <div class="field-note">
+            <span class="field-note__label">Field note</span>
+            <p>Floodplains are temporary archives. Every layer records a water level, a season, a changed climate.</p>
+          </div>
+        </article>
+
+        <article class="chapter chapter--story chapter--right" data-panel="4">
+          <p class="kicker"><span>04</span> Deposition · Sea level</p>
+          <h2>Land from<br /><em>water.</em></h2>
+          <p class="body-copy">
+            At the coast, the current loses its argument with gravity. Channels
+            fan outward, sandbars gather, and new land rises from the shallows.
+          </p>
+          <div class="field-note">
+            <span class="field-note__label">Field note</span>
+            <p>A river delta is built from billions of arrivals, each one too small to see.</p>
+          </div>
+        </article>
+
+        <article class="chapter chapter--final" data-panel="5">
+          <p class="eyebrow eyebrow--center"><span></span> The arrival <span></span></p>
+          <h2>Every delta<br />is an <em>archive.</em></h2>
+          <p class="lede lede--center">
+            The mountain is not lost. It is only rewritten—layer by patient
+            layer—into the ground beneath us.
+          </p>
+          <button class="return-cue" type="button" data-jump="0">
+            <span aria-hidden="true">↟</span> Return to the peaks
+          </button>
+        </article>
+      </main>
+
+      <nav class="timeline" aria-label="Chapter navigation">
+        <div class="timeline__track"><span id="timeline-progress"></span></div>
+        <button class="timeline__item" type="button" data-jump="1" aria-label="Go to chapter 1, Source">
+          <span class="timeline__dot"></span><span class="timeline__label">Source</span>
+        </button>
+        <button class="timeline__item" type="button" data-jump="2" aria-label="Go to chapter 2, Passage">
+          <span class="timeline__dot"></span><span class="timeline__label">Passage</span>
+        </button>
+        <button class="timeline__item" type="button" data-jump="3" aria-label="Go to chapter 3, Floodplain">
+          <span class="timeline__dot"></span><span class="timeline__label">Plain</span>
+        </button>
+        <button class="timeline__item" type="button" data-jump="4" aria-label="Go to chapter 4, Delta">
+          <span class="timeline__dot"></span><span class="timeline__label">Delta</span>
+        </button>
+      </nav>
+
+      <div id="hotspots" class="hotspots" aria-label="Sediment transport facts"></div>
+
+      <div class="scroll-progress" aria-hidden="true">
+        <span id="progress-label">00</span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading__inner">
+          <span class="loading__brand">Silt</span>
+          <span class="loading__rule"><i></i></span>
+          <span class="loading__text">Reading the strata</span>
+        </div>
+      </div>
+
+      <div class="scroll-space" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>

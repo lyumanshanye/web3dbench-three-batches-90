@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a1319%22/><path d=%22M10 44 26 20l8 12 6-8 14 20Z%22 fill=%22%239db9aa%22/><circle cx=%2232%22 cy=%2237%22 r=%225%22 fill=%22%23f4c27a%22/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1319" />
+    <meta name="description" content="A slow, hand-built night railway through a mountain valley." />
+    <title>Hollow Light — A Night Funicular</title>
+    <script type="module" crossorigin src="/web3dbench-three-batches-90/rollout-120/open/20c109d8-ba92-5966-bdaa-b1eb83cb9b06/site/assets/index-BO98I580.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-three-batches-90/rollout-120/open/20c109d8-ba92-5966-bdaa-b1eb83cb9b06/site/assets/index-2ZbhFFkm.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="A miniature alpine valley at night with a funicular railway"></canvas>
+
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="19" />
+            <path d="M8 30 18 16l5 7 4-6 9 13Z" />
+            <circle cx="23" cy="26" r="2.6" class="spark" />
+          </svg>
+          <div>
+            <div class="brand-name">Hollow Light</div>
+            <div class="brand-sub">The Night Funicular</div>
+          </div>
+        </div>
+        <div class="night-readout">
+          <span class="star">✦</span>
+          <span id="clock">00:00</span>
+          <span class="readout-rule"></span>
+          <span>−8° · still</span>
+        </div>
+        <button class="icon-button" id="sound-toggle" aria-label="Toggle mountain sound" title="Mountain sound">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+            <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" class="wave" />
+          </svg>
+          <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+            <path d="m17 9 4 6m0-6-4 6" class="wave" />
+          </svg>
+        </button>
+      </header>
+
+      <aside class="intro" id="intro">
+        <div class="eyebrow"><span></span> Volume I · The Long Quiet</div>
+        <h1>Some journeys<br /><em>take their time.</em></h1>
+        <p>
+          Above the sleeping village, a little railway waits. Rebuild the line,
+          light the carriage, and wander between peaks.
+        </p>
+        <button class="text-link" id="begin">Begin the descent <span>→</span></button>
+      </aside>
+
+      <section class="route-panel glass" id="route-panel" aria-label="Route controls">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow small">The line</div>
+            <h2>Route board</h2>
+          </div>
+          <button class="icon-button close-panel" id="close-panel" aria-label="Hide route board">×</button>
+        </div>
+
+        <div class="progress-row">
+          <div class="line-progress"><span id="progress-fill"></span></div>
+          <div class="progress-copy"><span id="station-label">Mossgate</span><span id="station-count">1 / 5</span></div>
+        </div>
+
+        <div class="signal-row">
+          <span class="signal-dot" id="signal-dot"></span>
+          <span id="signal-text">All switches set</span>
+          <span class="route-length" id="route-length">42 m</span>
+        </div>
+
+        <div class="button-row">
+          <button class="primary-button" id="ride">
+            <span class="button-icon">
+              <svg viewBox="0 0 16 16"><path d="m5 3 7 5-7 5Z" /></svg>
+            </span>
+            <span id="ride-label">Begin the journey</span>
+          </button>
+          <button class="ghost-button" id="reset" title="Reset the route">
+            <svg viewBox="0 0 18 18"><path d="M4 6a6 6 0 1 1-.6 5M4 6V2m0 4H8" /></svg>
+            Reset
+          </button>
+        </div>
+
+        <p class="hint">Select a dotted gap, then choose a piece from the tray. Click a switch to turn the line.</p>
+      </section>
+
+      <div class="station-tooltip" id="station-tooltip" aria-hidden="true">
+        <div class="tooltip-type" id="tooltip-type"></div>
+        <div class="tooltip-name" id="tooltip-name"></div>
+        <div class="tooltip-note" id="tooltip-note"></div>
+      </div>
+
+      <div class="discover-card" id="discover-card">
+        <div class="discover-art" id="discover-art"></div>
+        <div>
+          <div class="eyebrow small">Discovered <span id="discover-number">01 / 05</span></div>
+          <h2 id="discover-title">The Hushed Spring</h2>
+          <p id="discover-copy"></p>
+        </div>
+      </div>
+
+      <nav class="place-index glass" aria-label="Discovered places">
+        <div class="place-label">Places found</div>
+        <div class="place-list" id="place-list"></div>
+      </nav>
+
+      <div class="tray glass" id="tray" aria-label="Track pieces">
+        <div class="tray-head">
+          <div class="eyebrow small">Track tray</div>
+          <span id="tray-hint">Choose a piece</span>
+        </div>
+        <div class="piece-list">
+          <button class="piece" data-piece="straight" title="Straight track">
+            <svg viewBox="0 0 56 36"><path d="M4 19h48M4 14h48" /><path d="M9 10v18M18 10v18M27 10v18M36 10v18M45 10v18" class="sleepers" /></svg>
+            <span>Straight</span>
+          </button>
+          <button class="piece" data-piece="curve" title="Curve track">
+            <svg viewBox="0 0 56 36"><path d="M4 28c0-13 10-23 23-23h25M4 23c0-15 11-27 26-27" transform="translate(0 5)" /><path d="M9 24v7M14 15v10M25 9h10M38 8v9M48 9v10" class="sleepers" /></svg>
+            <span>Curve</span>
+          </button>
+          <button class="piece" data-piece="switch" title="Switch track">
+            <svg viewBox="0 0 56 36"><path d="M4 18h15c8 0 9-10 16-10h17M20 18c9 0 9 10 17 10h15" /><path d="M8 13v10M17 13v10M27 10v8M36 9v7M46 10v6M27 23v7M37 24v7M47 24v7" class="sleepers" /></svg>
+            <span>Switch</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="legend" id="legend">
+        <span><i class="legend-line"></i> track</span>
+        <span><i class="legend-gap"></i> open gap</span>
+        <span><i class="legend-switch"></i> switch</span>
+      </div>
+
+      <div class="toast" id="toast" role="status"></div>
+
+      <div class="mobile-actions">
+        <button class="icon-button" id="toggle-panel" aria-label="Show route board">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
